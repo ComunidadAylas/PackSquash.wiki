@@ -1,3 +1,3 @@
 This wiki documents relevant information about using PackSquash.
 
-Use the list on the right to navigate between pages of this wiki.
+Use the "Pages" list on the right to select the topic you are interested in.
