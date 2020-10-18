@@ -5,9 +5,10 @@ The only required element in a settings file is [resource_pack_directory](https:
 ## General settings
 General settings ([key and value pairs](https://toml.io/en/v0.5.0#keyvalue-pair)) that affect global PackSquash operation are put outside of any table (i.e. before any table begins). Currently, PackSquash accepts the following general options:
 
-#### resource_pack_directory
-##### Type: [String](https://toml.io/en/v0.5.0#string)
-##### Default value: none (required)
+### resource_pack_directory
+**Type**: [String](https://toml.io/en/v0.5.0#string)
+
+**Default value**: none (required)
 
 The absolute or relative path to the resource pack directory that will be compressed. If your path contains quotations, backslashes and other special characters defined by the TOML specification, you will need to escape them.
 
@@ -17,9 +18,10 @@ Example:
 resource_pack_directory = "C:\\path\\to\\resource\\pack"
 ```
 
-#### skip_pack_icon
-##### Type: [Boolean](https://toml.io/en/v0.5.0#boolean)
-##### Default value: `false`
+### skip_pack_icon
+**Type**: [Boolean](https://toml.io/en/v0.5.0#boolean)
+
+**Default value**: `false`
 
 If true, the `pack.png` file that contains the resource pack icon will not be included in the result ZIP file. As of Minecraft 1.16.3, the icon of server resource packs is not displayed, so this optimization does not have any drawbacks in this case.
 
@@ -29,9 +31,10 @@ Example:
 skip_pack_icon = true
 ```
 
-#### strict_zip_spec_compliance
-##### Type: [Boolean](https://toml.io/en/v0.5.0#boolean)
-##### Default value: `true`
+### strict_zip_spec_compliance
+**Type**: [Boolean](https://toml.io/en/v0.5.0#boolean)
+
+**Default value**: `true`
 
 If false, PackSquash will generate ZIP files that, while readable as normal by the current Minecraft resource pack ZIP file parser and not outright forbidden by the ZIP specification, are rather unconventional and may be rejected by some programs.
 
@@ -43,9 +46,10 @@ Example:
 strict_zip_spec_compliance = false
 ```
 
-#### compress_already_compressed_files
-##### Type: [Boolean](https://toml.io/en/v0.5.0#boolean)
-##### Default value: `false`
+### compress_already_compressed_files
+**Type**: [Boolean](https://toml.io/en/v0.5.0#boolean)
+
+**Default value**: `false`
 
 If true, PackSquash will try to recompress files that are already compressed by design when adding them to the result ZIP file. The default behavior is not doing this, because this usually wastes both in-game loading time and PackSquash processing time when compared to the marginal savings achieved. Currently, the "already compressed by design" file formats that PackSquash generates are OGG and PNG.
 
@@ -55,9 +59,10 @@ Example:
 compress_already_compressed_files = true
 ```
 
-#### ignore_system_and_hidden_files
-##### Type: [Boolean](https://toml.io/en/v0.5.0#boolean)
-##### Default value: `true`
+### ignore_system_and_hidden_files
+**Type**: [Boolean](https://toml.io/en/v0.5.0#boolean)
+
+**Default value**: `true`
 
 If false, PackSquash will skip and not print progress messages for system (i.e. clearly not for use with Minecraft) and hidden (i.e. whose name starts with a dot) files and folders. If disabled, PackSquash will try to process them anyway, skipping them from the result ZIP file with a message if they do not match a recognized resource pack file type.
 
@@ -67,9 +72,10 @@ Example:
 ignore_system_and_hidden_files = false
 ```
 
-#### allowed_mods
-##### Type: [Array](https://toml.io/en/v0.5.0#array) of [String](https://toml.io/en/v0.5.0#string)
-##### Default value: `[]` (empty array)
+### allowed_mods
+**Type**: [Array](https://toml.io/en/v0.5.0#array) of [String](https://toml.io/en/v0.5.0#string)
+
+**Default value**: `[]` (empty array)
 
 The list of Minecraft modifications for which PackSquash should process the files they add on resource packs, instead of just treat them as unknown "junk" files and discard them. By default, because the allowed mods array is empty, no files added by modifications will be stored in the output ZIP file. The following modifications are supported:
 
@@ -81,9 +87,10 @@ Example:
 allowed_mods = ["OptiFine"]
 ```
 
-#### threads
-##### Type: [Integer](https://toml.io/en/v0.5.0#integer)
-##### Default value: system dependent
+### threads
+**Type**: [Integer](https://toml.io/en/v0.5.0#integer)
+
+**Default value**: system dependent
 
 The maximum number of concurrent threads that PackSquash will use to process the resource pack files. Higher numbers can spawn more threads, so if your computer has enough physical CPU threads, several files can be processed at once, improving the speed substantially. However, you might want to use a lower number of threads due to memory or power consumption concerns. By default PackSquash uses as many threads as physical CPU threads.
 
@@ -93,9 +100,10 @@ Example:
 threads = 1
 ```
 
-#### output_file_path
-##### Type: [String](https://toml.io/en/v0.5.0#string)
-##### Default value: `resource_pack.zip`
+### output_file_path
+**Type**: [String](https://toml.io/en/v0.5.0#string)
+
+**Default value**: `resource_pack.zip`
 
 The absolute or relative path to the ZIP file that PackSquash will generate. By default a file named `resource_pack.zip` is generated on the current working directory, which normally is the directory PackSquash was launched from.
 
@@ -103,4 +111,142 @@ Example:
 
 ```toml
 output_file_path = "C:\\path\\to\\result\\resource\\pack\\zip\\file"
+```
+
+## Per-file settings
+PackSquash supports customizing how several resource pack file types are compressed, in a per-file basis, via [tables](https://toml.io/en/v0.5.0#table). Tables represent a group of settings that are applied to files whose relative path matches a [extended glob pattern syntax](https://docs.rs/globset/0.4.5/globset/#syntax) contained in the table name.
+
+For matching, the path component separator is normalized to a forward slash (/), so the configuration files are operating system agnostic. Also, the `*` and `?` metacharacters can never match a path separator, and backslash escaping is disabled.
+
+For example, you can match any files inside a "music" or "ambience" folder that have a non empty name and an audio file extension with the following pattern:
+
+```glob
+**/{music,ambience}/?*.{og[ga],mp3,wav,flac}
+```
+
+Another example that matches the same files as before, but only when they are in the "music" or "ambience" folders of a Minecraft resource pack assets folder is:
+
+```glob
+assets/*/sounds/{music,ambience}/?*.{og[ga],mp3,wav,flac}
+```
+
+Keep in mind that, if your pattern contains a dot, or characters that are not ASCII letters, ASCII digits, underscores, and dashes (A-Za-z0-9_-), you will need to put them in a string (i.e. between quotations) when specifying the table name in the settings file.
+
+Of course, different file types require different settings. PackSquash will detect on the fly the file type the configuration you write is intended for. If several patterns match a single file, PackSquash will use the first one that customizes settings appropriate for the file type, and if no pattern is appropriate or no pattern matches, use default settings. There is a list of settings you can change per file type below.
+
+### Audio files
+You can customize how PackSquash transcodes the audio files of a resource pack with the following [key and value pairs](https://toml.io/en/v0.5.0#keyvalue-pair).
+
+#### transcode_ogg
+**Type**: [Boolean](https://toml.io/en/v0.5.0#boolean)
+
+**Default value**: `true`
+
+When true, OGG files will be reencoded again, to apply resampling, channel mixing and bitrate reduction, which may degrade their quality, but normally saves significant space. If you change this setting, OGG files will be passed through to the result ZIP file, without any reencoding or modification. Non-OGG audio files will be reencoded no matter the value of this setting.
+
+Example:
+
+```toml
+transcode_ogg = false
+```
+
+#### channels
+**Type**: [Integer](https://toml.io/en/v0.5.0#integer)
+
+**Default value**: `1`
+
+Specifies the number of audio channels that the processed audio file will have in the result ZIP file. Values different to 1 (mono) or 2 (stereo) make little sense to use with current versions of Minecraft. As per [MC-146721](https://bugs.mojang.com/browse/MC-146721), Minecraft treats mono and stereo sounds differently when it comes to computing positional sound effects, so even though mono sounds are more efficient (because they contain half the samples), downmixing stereo sounds to mono or upmixing mono sounds to stereo has side effects. The rationale of the default choice of downmixing all sounds to mono is that the space savings are significant enough to justify the side effects.
+
+Example:
+
+```toml
+channels = 2
+```
+
+#### sampling_frequency
+**Type**: [Integer](https://toml.io/en/v0.5.0#integer)
+
+**Default value**: `32000`
+
+Specifies the sampling frequency (i.e. number of samples per second) to which the input audio file will be resampled, in Hertz (Hz). As per the Nyquist-Shannon theorem, for a given sampling frequency of 𝑥 Hz only frequencies up to 𝑥 ÷ 2 Hz can be recreated without aliasing artifacts. Human speech typically employs frequencies up to 6 kHz, so a sampling frequency of 12 kHz saves space while still providing acceptable audio quality. However, other sounds (e.g. music) have a broader frequency spectrum, which goes up to 20 kHz (generally accepted upper limit of the human hearing range). Therefore, in any case, a frequency greater than 40 kHz (or 44.1 kHz, due to technical reasons) is wasteful for encoding audio that is going to be heard by humans and not meant to be edited further. The default value, 32000 Hz, is meant to sound faithful to original sounds that have a wide frequency spectrum while still providing significant savings, and to also sound vanilla-like (vanilla sounds are also sampled at 32 kHz).
+
+Example:
+
+```toml
+sampling_frequency = 12000
+```
+
+#### minimum_bitrate
+**Type**: [Integer](https://toml.io/en/v0.5.0#integer)
+
+**Default value**: `40000`
+
+Specifies the minimum bits per second (bps, kbps or kbit/s) that the OGG encoder will try to use to represent the audio signal. Higher values mean higher quality, but also bigger size.
+
+Example:
+
+```toml
+minimum_bitrate = 32000
+```
+
+#### maximum_bitrate
+**Type**: [Integer](https://toml.io/en/v0.5.0#integer)
+
+**Default value**: `96000`
+
+Specifies the maximum bits per second (bps, bps or bit/s) that the OGG encoder will try to use to represent the audio signal. Higher values mean higher quality, but also bigger size. The default value, 96 kbit/s, is a [somewhat common conservative threshold](https://news.ycombinator.com/item?id=16262530) for [transparent quality](https://en.wikipedia.org/wiki/Transparency_(data_compression)).
+
+Example:
+
+```toml
+maximum_bitrate = 48000
+```
+
+### PNG files
+You can customize how PackSquash transcodes the PNG files of a resource pack with the following [key and value pairs](https://toml.io/en/v0.5.0#keyvalue-pair).
+
+#### quantize_image
+**Type**: [Boolean](https://toml.io/en/v0.5.0#boolean)
+
+**Default value**: `true`
+
+When true, [libimagequant](https://pngquant.org/lib/) will perform palette quantization on PNG images to reduce the number of different colors to a maximum of 256, in order to save space. This will be a lossy process if the input image has more than 256 colors. Note that this setting has no effect in textures that are 16x16 pixels or less (as they have at most 256 different colors). Due to the use of dithering and a palette specific to the input image, quality will normally be very good even when textures are big and have plenty of color variety.
+
+Example:
+
+```toml
+quantize_image = false
+```
+
+## Full examples
+This is a complete example settings file that can be used with PackSquash.
+
+```
+# PackSquash settings for my resource pack
+
+resource_pack_directory = "C:\\path\\to\\resource\\pack"
+skip_pack_icon = true
+strict_zip_spec_compliance = false
+compress_already_compressed_files = true
+ignore_system_and_hidden_files = false
+allowed_mods = ["OptiFine"]
+threads = 1
+output_file_path = "C:\\path\\to\\result\\resource\\pack\\zip\\file"
+
+["assets/*/sounds/{music,ambience}/?*.{og[ga],mp3,wav,flac}"]
+transcode_ogg = false
+channels = 2
+sampling_frequency = 12000
+minimum_bitrate = 32000
+maximum_bitrate = 48000
+quantize_image = false
+
+["**/*.png"]
+quantize_image = false
+```
+
+This is a the minimal valid settings file. It only specifies the resource pack directory, and leaves the rest of settings set to their defaults.
+
+```
+resource_pack_directory = "C:\\path\\to\\resource\\pack"
 ```
