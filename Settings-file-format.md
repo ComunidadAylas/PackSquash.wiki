@@ -7,7 +7,7 @@ General settings ([key and value pairs](https://toml.io/en/v0.5.0#keyvalue-pair)
 
 #### resource_pack_directory
 ##### Type: [String](https://toml.io/en/v0.5.0#string)
-##### Default: none (required)
+##### Default value: none (required)
 
 The absolute or relative path to the resource pack directory that will be compressed. If your path contains quotations, backslashes and other special characters defined by the TOML specification, you will need to escape them.
 
@@ -73,7 +73,7 @@ ignore_system_and_hidden_files = false
 
 The list of Minecraft modifications for which PackSquash should process the files they add on resource packs, instead of just treat them as unknown "junk" files and discard them. By default, because the allowed mods array is empty, no files added by modifications will be stored in the output ZIP file. The following modifications are supported:
 
-* OptiFine: adds `.properties` files
+* `OptiFine`: adds `.properties` files
 
 Example:
 
