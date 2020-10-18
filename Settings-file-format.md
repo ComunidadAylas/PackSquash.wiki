@@ -1,6 +1,6 @@
 The settings files accepted by PackSquash are [TOML v0.5.0](https://toml.io/en/v0.5.0) documents that contain specific [keys](https://toml.io/en/v0.5.0#keys) and [tables](https://toml.io/en/v0.5.0#table). TOML is meant to be easy for humans to write and shares some similarities with the more well-known format INI, with the advantages that TOML has an authoritative specification and is more expressive.
 
-The only required element in a PackSquash configuration file is [resource_pack_directory](https://github.com/ComunidadAylas/PackSquash/wiki/Settings-file-format#resource_pack_directory). Unless otherwise noted, the rest of settings are optional, and if not specified PackSquash will use default values, which should be fine for most cases.
+The only required element in a PackSquash configuration file is [resource_pack_directory](https://github.com/ComunidadAylas/PackSquash/wiki/Settings-file-format#resource_pack_directory). The next sections cover all the settings you can put in a PackSquash settings file.
 
 ## General settings
 General settings ([key and value pairs](https://toml.io/en/v0.5.0#keyvalue-pair)) that affect global PackSquash operation are put outside of any table (i.e. before any table begins). Currently, PackSquash accepts the following general options:
