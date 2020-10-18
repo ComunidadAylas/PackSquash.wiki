@@ -239,7 +239,6 @@ channels = 2
 sampling_frequency = 12000
 minimum_bitrate = 32000
 maximum_bitrate = 48000
-quantize_image = false
 
 ["**/*.png"]
 quantize_image = false
