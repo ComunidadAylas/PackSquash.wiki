@@ -181,7 +181,7 @@ sampling_frequency = 12000
 
 **Default value**: `1.0`
 
-Available since version: `0.2.1`
+**Available since version**: `0.2.1`
 
 Sets the in-game pitch shift coefficient that will result in the audio being played back at the original speed, affecting the perceived pitch and tempo. This coefficient is specified as an argument to the [`playsound`](https://minecraft.gamepedia.com/Commands/playsound#Arguments) command and in other places where Minecraft accepts a pitch modifier number. For values smaller than 1, the audio stored in the resource pack ZIP will be sped up, so it has less duration and the generated file is smaller. Conversely, for values larger than 1, the audio file will be slowed down, be longer and thus bigger. A value that is exactly one does not modify the audio.
 
