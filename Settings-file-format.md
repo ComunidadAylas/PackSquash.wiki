@@ -38,7 +38,7 @@ skip_pack_icon = true
 
 If false, PackSquash will generate ZIP files that, while readable as normal by the current Minecraft resource pack ZIP file parser and not outright forbidden by the ZIP specification, are rather unconventional and may be rejected by some programs.
 
-Currently, the effects of disabling this setting are obfuscating some metadata in a way that intentionally confuses WinRAR, 7-Zip and other common extraction programs, with the expectation of slowing down casual ripping attempts and very slightly improve compressibility of the ZIP file. In the future, this might be used to improve how duplicate files are compressed.
+Currently, the effects of disabling this setting are obfuscating some metadata in a way that intentionally confuses WinRAR, 7-Zip and other common extraction programs, with the expectation of slowing down casual ripping attempts and very slightly improve compressibility of the ZIP file. In the future, this setting may also allow improving how duplicate files are compressed.
 
 Example:
 
