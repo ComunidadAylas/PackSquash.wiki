@@ -198,7 +198,7 @@ target_pitch = 0.5
 
 **Default value**: `40000`
 
-Specifies the minimum bits per second (bps, kbps or kbit/s) that the OGG encoder will try to use to represent the audio signal. Higher values mean higher quality, but also bigger size.
+Specifies the minimum bits per second (bps or bit/s) that the OGG encoder will try to use to represent the audio signal. Higher values mean higher quality, but also bigger size.
 
 Example:
 
@@ -211,7 +211,7 @@ minimum_bitrate = 32000
 
 **Default value**: `96000`
 
-Specifies the maximum bits per second (bps, bps or bit/s) that the OGG encoder will try to use to represent the audio signal. Higher values mean higher quality, but also bigger size. The default value, 96 kbit/s, is a [somewhat common optimistic threshold](https://news.ycombinator.com/item?id=16262530) for [transparent quality](https://en.wikipedia.org/wiki/Transparency_(data_compression)).
+Specifies the maximum bits per second (bps or bit/s) that the OGG encoder will try to use to represent the audio signal. Higher values mean higher quality, but also bigger size. The default value, 96 kbit/s, is a [somewhat common optimistic threshold](https://news.ycombinator.com/item?id=16262530) for [transparent quality](https://en.wikipedia.org/wiki/Transparency_(data_compression)).
 
 Example:
 
