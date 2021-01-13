@@ -1,4 +1,4 @@
-The settings files accepted by PackSquash are [TOML v0.5.0](https://toml.io/en/v0.5.0) documents that contain specific [keys](https://toml.io/en/v0.5.0#keys) and [tables](https://toml.io/en/v0.5.0#table). TOML is meant to be easy for humans to read and easy for programs to parse, and shares some similarities with the more well-known format INI, but TOML has an authoritative specification and is more expressive.
+The settings files accepted by PackSquash are [TOML v0.5.0](https://toml.io/en/v0.5.0) documents that contain specific [keys](https://toml.io/en/v0.5.0#keys) and [tables](https://toml.io/en/v0.5.0#table). TOML is meant to be easy for humans to read and easy for programs to parse. It shares some similarities with the more well-known format INI, but TOML has an authoritative specification and is more expressive.
 
 The only required element in a settings file is [resource_pack_directory](https://github.com/ComunidadAylas/PackSquash/wiki/Settings-file-format#resource_pack_directory). The next sections cover all the settings you can customize.
 
