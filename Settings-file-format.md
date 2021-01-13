@@ -64,7 +64,7 @@ compress_already_compressed_files = true
 
 **Default value**: `true`
 
-If false, PackSquash will skip and not print progress messages for system (i.e. clearly not for use with Minecraft) and hidden (i.e. whose name starts with a dot) files and folders. If disabled, PackSquash will try to process them anyway, skipping them from the result ZIP file with a message if they do not match a recognized resource pack file type.
+If true, PackSquash will skip and not print progress messages for system (i.e. clearly not for use with Minecraft) and hidden (i.e. whose name starts with a dot) files and folders. If false, PackSquash will try to process those files and folders anyway, skipping them from the result ZIP file with a message if they do not match a recognized resource pack file type.
 
 Example:
 
