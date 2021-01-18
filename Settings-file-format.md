@@ -241,7 +241,13 @@ quantize_image = false
 This is a complete example settings file that can be used with PackSquash.
 
 ```
-# PackSquash settings for my resource pack
+# PackSquash settings for my resource pack. Some settings are changed
+# just for the sake of doing so and may not be what you want
+# (normally you don't want to change the number of threads, for instance)
+
+# Lines that start with # are comments, and PackSquash ignores them.
+# You can also start a comment in the middle of a line with #, that
+# spans until the end of the line
 
 resource_pack_directory = "C:\\path\\to\\resource\\pack"
 skip_pack_icon = true
