@@ -241,7 +241,7 @@ quantize_image = false
 This is a complete example settings file that can be used with PackSquash.
 
 ```
-# PackSquash settings for my resource pack. Some settings are changed
+# PackSquash settings for a resource pack. Some settings are changed
 # just for the sake of doing so and may not be what you want
 # (normally you don't want to change the number of threads, for instance)
 
