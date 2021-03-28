@@ -94,7 +94,7 @@ allowed_mods = ["OptiFine"]
 
 **Default value**: number of available physical CPU threads
 
-The maximum number of concurrent threads that PackSquash will use to process the resource pack files. Higher numbers can spawn more threads, so if your computer has enough physical CPU threads, several files can be processed at once, improving the speed substantially. However, you might want to use a lower number of threads due to memory, power consumption or CPU time limitation concerns.
+The maximum number of concurrent threads that PackSquash will use to process the resource pack files. Higher numbers can spawn more threads, so if your computer has enough physical CPU threads, several files can be processed at once, improving the speed substantially. However, you might want to use a lower number of threads due to memory, power consumption or CPU time limitation concerns. This number is tentative, meaning that PackSquash or a library it uses might spawn extra threads for internal purposes.
 
 Example:
 
