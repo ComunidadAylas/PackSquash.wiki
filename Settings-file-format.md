@@ -161,7 +161,7 @@ You can customize how PackSquash transcodes the audio files of a resource pack w
 
 **Default value**: `true`
 
-When true, OGG files will be reencoded again, to apply resampling, channel mixing and bitrate reduction, which may degrade their quality, but normally saves significant space. If you change this setting, OGG files will be passed through to the result ZIP file, without any reencoding or modification. Non-OGG audio files will be reencoded no matter the value of this setting.
+When true, OGG files will be reencoded again, to apply resampling, channel mixing, pitch shifting and bitrate reduction, which may degrade their quality, but normally saves significant space. If you change this setting, OGG files will be passed through to the result ZIP file, without any reencoding or modification. Non-OGG audio files will be reencoded no matter the value of this setting.
 
 Example:
 
