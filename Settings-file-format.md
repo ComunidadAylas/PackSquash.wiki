@@ -276,7 +276,6 @@ ignore_system_and_hidden_files = false
 allowed_mods = ["OptiFine"]
 threads = 1
 output_file_path = "C:\\path\\to\\result\\resource\\pack\\zip\\file"
-output_file_spooling_buffer_size = 64
 
 ["assets/*/sounds/{music,ambience}/?*.{og[ga],mp3,wav,flac}"]
 transcode_ogg = false
