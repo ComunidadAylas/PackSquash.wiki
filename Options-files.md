@@ -204,7 +204,7 @@ The following table summarizes and compares what each available conformance leve
 | Improved internal ZIP file structures compressibility<sup>*2</sup>       |        ✘      |          ✘          |          ✘          |      ✔      |
 | Programs that can manipulate the output ZIP file                         | Virtually any | Every known program |   Select programs   | As few as possible |
 | Levels whose output ZIP files can be reused with this level<sup>*3</sup> |        —      | `high`, `balanced`  | `high`, `balanced`  | `disregard` |
-| Appropriate for | Using PackSquash for the first time, permissively licensed packs, trusting the users of your pack and fostering collaboration and innovation | Similar use cases as `pedantic`, but you want to take advantage of reusing previous ZIP files | Similar use cases as `high`, but you want file deduplication too | Propietary packs whose usage you want to limit, especially for public server resource packs; just getting the best optimization possible |
+| Appropriate for | Using PackSquash for the first time, doing backups, permissively licensed packs, trusting the users of your pack and fostering collaboration and innovation | Similar use cases as `pedantic`, but you want to take advantage of reusing previous ZIP files | Similar use cases as `high`, but you want file deduplication too | Propietary packs whose usage you want to limit, especially for public server resource packs; just getting the best optimization possible |
 
 <sup>*1</sup> Metadata removal includes non-critical PNG headers, Vorbis comments and ID3 tags, and filesystem metadata such as creation time, modification time, permissions and propietary user. This improves privacy and reduces file sizes.
 
