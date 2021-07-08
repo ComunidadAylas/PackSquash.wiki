@@ -532,7 +532,7 @@ packsquash C:\path\to\your\settings\file.toml
 
 Alternatively, if you don't like using ugly text-only interfaces and are on Windows, you can create a shortcut that does this for you, or drag and drop the file to the executable.
 
-Of course, you are free (and even encouraged!) to modify these examples to suit your needs better, and even create your own option files from scratch.
+Of course, you are free (and even encouraged!) to modify these examples to suit your needs better, or even create your own option files from scratch.
 
 ### Basic options file
 
