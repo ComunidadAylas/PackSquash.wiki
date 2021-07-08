@@ -81,7 +81,7 @@ ignore_system_and_hidden_files = false
 
 The list of Minecraft modifications for which PackSquash should process the files they add on resource packs, instead of just treat them as unknown "junk" files and discard them. By default, because the allowed mods array is empty, no files added by modifications will be stored in the output ZIP file. The following modifications are supported:
 
-* `OptiFine`: adds `.properties` files. From version 0.3.0 onwards, it also adds `.jpm` and `.jem` for proper Custom Entity Models support.
+* `OptiFine`: adds `.properties` files.
 
 Example:
 
@@ -113,23 +113,6 @@ Example:
 
 ```toml
 output_file_path = "C:\\path\\to\\result\\resource\\pack\\zip\\file"
-```
-
-### output_file_spooling_buffer_size
-**Type**: [Integer](https://toml.io/en/v0.5.0#integer)
-
-**Default value**: half of the available main memory reported by the operating system
-
-**Available since version**: `0.3.0`
-
-The size of the in-memory buffer that holds the generated output file, in MiB. Ideally, this buffer allows generating the output file with the least amount of disk operations possible, which normally are slower than working with main memory. However, if the output file grows bigger than this buffer, its contents will be rolled over to disk, and any successive operations in the buffer will be done on the disk. This avoids out of memory conditions, so that PackSquash can execute even under high memory pressure, at the cost of performance. The default value is meant to be an educated guess of the optimum value, taking into account the installed physical memory (RAM), the size of the pagination file or swap, the amount of memory currently used by other applications and that other applications may spawn or increase their memory demands while PackSquash executes.
-
-If you run into out of memory errors while executing PackSquash, try decrementing this value to be able to use PackSquash. Conversely, if you observe that PackSquash disk usage suddenly rises notably and have enough available memory to spare, try incrementing this value for maximum performance. Older versions of PackSquash used a constant 64 MiB buffer, which should be a conservative amount nowadays for plenty of devices.
-
-Example:
-
-```toml
-output_file_spooling_buffer_size = 64
 ```
 
 ## Per-file settings
@@ -172,11 +155,9 @@ transcode_ogg = false
 #### channels
 **Type**: [Integer](https://toml.io/en/v0.5.0#integer)
 
-**Default value**: number of channels of the input audio stream (before version 0.3.0: `1`)
+**Default value**: `1`
 
 Specifies the number of audio channels that the processed audio file will have in the result ZIP file. Values different to 1 (mono) or 2 (stereo) make little sense to use with current versions of Minecraft. As per [MC-146721](https://bugs.mojang.com/browse/MC-146721), Minecraft treats mono and stereo sounds differently when it comes to computing positional sound effects, so even though mono sounds are more space-efficient (because they contain half the samples), downmixing stereo sounds to mono or upmixing mono sounds to stereo has side effects.
-
-Versions before 0.3.0 downmixed all sounds to mono by default, because it was thought that the space savings were significant enough to outweigh the side effects. However, further insights on the Vorbis codec used by PackSquash changed that perception, due to the high efficiency that [joint encoding](https://en.wikipedia.org/wiki/Joint_encoding) normally has, and it was decided that, following the [principle of least astonishment](https://en.wikipedia.org/wiki/Principle_of_least_astonishment), no channel mixing should be done by default. Nevertheless, this setting remains useful when extreme space savings are pursued, or the the side effects of this change are desired.
 
 Example:
 
@@ -201,8 +182,6 @@ sampling_frequency = 12000
 **Type**: [Float](https://toml.io/en/v0.5.0#float) (decimal number)
 
 **Default value**: `1.0`
-
-**Available since version**: `0.2.1`
 
 Sets the in-game pitch shift coefficient that will result in the audio being played back at the original speed, affecting the perceived pitch and tempo. This coefficient is specified as an argument to the [`playsound`](https://minecraft.gamepedia.com/Commands/playsound#Arguments) command and in other places where Minecraft accepts a pitch modifier number. For values smaller than 1, the audio stored in the resource pack ZIP will be sped up, so it has less duration and the generated file is smaller. Conversely, for values larger than 1, the audio file will be slowed down, be longer and thus bigger. A value that is exactly one does not modify the audio.
 
