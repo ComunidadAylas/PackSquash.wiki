@@ -1,8 +1,8 @@
 **This document is for PackSquash version v0.3.0**. Different versions may use a different set of options that are not compatible with each other. If for some reason you are using an older version, please refer to the documentation appropriate for that version, as listed in the table below:
 
-| Version  |                                      Options files documentation                                        |
-| :------: | :-----------------------------------------------------------------------------------------------------: |
-|  v0.2.1  | https://github.com/ComunidadAylas/PackSquash/wiki/Options-file/ba9eb71a23ba0e446f8aec7ba0e2aa092641b6b0 |
+| Version  |                                      Options files documentation                                         |
+| :------: | :------------------------------------------------------------------------------------------------------: |
+|  v0.2.1  | https://github.com/ComunidadAylas/PackSquash/wiki/Options-files/ba9eb71a23ba0e446f8aec7ba0e2aa092641b6b0 |
 
 ## Table of contents
 
