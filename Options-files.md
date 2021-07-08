@@ -573,7 +573,7 @@ open_files_limit = 256
 # Per-file options below
 
 # Ogg files do not get transcoded
-['**/*?.og[ga]']
+['**/*?.ogg']
 transcode_ogg = false
 
 # Lossless music files get pitch shifted and compressed with good quality
