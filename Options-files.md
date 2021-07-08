@@ -1,31 +1,165 @@
-The settings files accepted by PackSquash are [TOML v0.5.0](https://toml.io/en/v0.5.0) documents that contain specific [keys](https://toml.io/en/v0.5.0#keys) and [tables](https://toml.io/en/v0.5.0#table). TOML is meant to be easy for humans to read and easy for programs to parse. It shares some similarities with the more well-known format INI, but TOML has an authoritative specification and is more expressive.
+**This document is for PackSquash version v0.3.0**. Different versions may use a different set of options that are not compatible with each other. If for some reason you are using an older version, please refer to the documentation appropriate for that version, as listed in the table below:
 
-The only required element in a settings file is [resource_pack_directory](https://github.com/ComunidadAylas/PackSquash/wiki/Settings-file-format#resource_pack_directory). The next sections cover all the settings you can customize.
+| Version  |                                      Options files documentation                                        |
+| :------: | :-----------------------------------------------------------------------------------------------------: |
+|  v0.2.1  | https://github.com/ComunidadAylas/PackSquash/wiki/Options-file/ba9eb71a23ba0e446f8aec7ba0e2aa092641b6b0 |
 
-If this is too dense for you, or you aren't sure about how does some setting work, you may find the [examples](https://github.com/ComunidadAylas/PackSquash/wiki/Settings-file-format#full-examples) at the end of this document useful.
+## Table of contents
 
-## General settings
-General settings ([key and value pairs](https://toml.io/en/v0.5.0#keyvalue-pair)) that affect global PackSquash operation are put outside of any table (i.e. before any table begins). Currently, PackSquash accepts the following general options:
+- [Introduction](#introduction)
+- [Global options](#global-options)
+	- [`pack_directory`](#pack_directory)
+	- [`output_file_path`](#output_file_path)
+	- [`recompress_compressed_files`](#recompress_compressed_files)
+	- [`zip_compression_iterations`](#zip_compression_iterations)
+	- [`work_around_minecraft_quirks`](#work_around_minecraft_quirks)
+	- [`allow_mods`](#allow_mods)
+	- [`skip_pack_icon`](#skip_pack_icon)
+	- [`ignore_system_and_hidden_files`](#ignore_system_and_hidden_files)
+	- [`zip_spec_conformance_level`](#zip_spec_conformance_level)
+	- [`size_increasing_zip_obfuscation`](#size_increasing_zip_obfuscation)
+	- [`percentage_of_zip_structures_tuned_for_obfuscation_discretion`](#percentage_of_zip_structures_tuned_for_obfuscation_discretion)
+	- [`never_store_squash_times`](#never_store_squash_times)
+	- [`threads`](#threads)
+	- [`spooling_buffers_size`](#spooling_buffers_size)
+	- [`open_files_limit`](#open_files_limit)
+- [Per-file options](#per-file-options)
+	- [Audio files](#audio-files)
+		- [`transcode_ogg`](#transcode_ogg)
+		- [`channels`](#channels)
+		- [`sampling_frequency`](#sampling_frequency)
+		- [`target_pitch`](#target_pitch)
+		- [`minimum_bitrate`](#minimum_bitrate)
+		- [`maximum_bitrate`](#maximum_bitrate)
+	- [JSON files](#json-files)
+		- [`minify_json`](#minify_json)
+		- [`delete_bloat_keys`](#delete_bloat_keys)
+	- [PNG files](#png-files)
+		- [`color_quantization_target`](#color_quantization_target)
+		- [`maximum_width_and_height`](#maximum_width_and_height)
+	- [Shader files](#shader-files)
+		- [`minify_shader`](#minify_shader)
+	- [Properties files](#properties-files)
+		- [`minify_properties`](#minify_properties)
+- [Examples](#examples)
+	- [Basic options file](#basic-options-file)
+	- [Complex options file](#complex-options-file)
 
-### resource_pack_directory
+## Introduction
+
+The options files accepted by PackSquash are [TOML v0.5.0](https://toml.io/en/v0.5.0) documents that contain specific [keys](https://toml.io/en/v0.5.0#keys) and [tables](https://toml.io/en/v0.5.0#table). TOML is meant to be easy for humans to read and easy for programs to parse and generate. It shares some similarities with the well-known format INI, but TOML has an authoritative specification and is more expressive.
+
+The only required element in a options file is [`pack_directory`](#pack_directory). The next sections describe in detail all the options you can customize.
+
+If this is too dense for you, or you aren't sure about how does some option work, you may find the [examples](#examples) at the end of this document useful to get started.
+
+## Global options
+The global options are [key and value pairs](https://toml.io/en/v0.5.0#keyvalue-pair) that control what pack is processed and how. They belong outside of any table (i.e. before any table begins). PackSquash rejects options files which contain key and value pairs outside of any table that are not a global option described in this section, because new options may be added in the future, and doing so makes it easier to upgrade and move development forward. This section describes such available options.
+
+### `pack_directory`
 **Type**: [String](https://toml.io/en/v0.5.0#string)
 
 **Default value**: none (**required**)
 
-The absolute or relative path to the resource pack directory that will be compressed. If your path contains quotations, backslashes and other special characters defined by the TOML specification, you will need to escape them.
+The absolute or relative path to the directory where the pack that will be compressed and optimized resides.
+
+If you use a literal string (i.e. sorround the path by single quotes, `'like this'`) you won't need to escape any characters, but you won't be able to write paths that contain a single quote. On the other hand, if you use basic strings (i.e. sorround the path by double quotes, `"like this"`), you will need to escape double quotes, backslashes and other special characters defined by the TOML specification, but you will be able to write paths that contain a single quote. For more details about how strings are parsed, please read the TOML specification.
 
 Example:
 
 ```toml
-resource_pack_directory = "C:\\path\\to\\resource\\pack"
+pack_directory = 'C:\path\to\pack'
 ```
 
-### skip_pack_icon
+### `output_file_path`
+**Type**: [String](https://toml.io/en/v0.5.0#string)
+
+**Default value**: `pack.zip` (file `pack.zip` in the current working directory)
+
+The absolute or relative path to the ZIP file that contains the optimized pack that PackSquash will generate. This path must point to a file that may already exist or not, but never to a directory.
+
+If the ZIP file indicated by this path already exists, PackSquash may try to open and use it to generate a new version, depending on the values of the [`zip_spec_conformance`](#zip_spec_conformance) and [`never_store_squash_times`](#never_store_squash_times) options. Please read their description for more details.
+
+Example:
+
+```toml
+output_file_path = 'C:\path\to\result\pack\zip\file\my_pack.zip'
+```
+
+### `recompress_compressed_files`
 **Type**: [Boolean](https://toml.io/en/v0.5.0#boolean)
 
 **Default value**: `false`
 
-If true, the `pack.png` file that contains the resource pack icon will not be included in the result ZIP file. As of Minecraft 1.16.3, the icon of server resource packs is not displayed, so this optimization does not have any drawbacks in this case.
+If `true`, this option makes PackSquash try to compress files whose contents are already compressed just before adding them to the generated ZIP file, after all the file type specific optimizations have been applied. This can squeeze in some extra savings, at the cost of noticeably increased pack processing times. Ogg and PNG files are the only ones affected by this option, because their contents are already compressed.
+
+Example:
+
+```toml
+recompress_compressed_files = true
+```
+
+### `zip_compression_iterations`
+**Type**: [Integer](https://toml.io/en/v0.5.0#integer) in the [0, 255] interval
+
+**Default value**: `20`
+
+The number of Zopfli compression iterations that PackSquash will do when compressing a file of magnitude 1 MiB just before it is added to the generated ZIP file. This affects files whose contents are not already compressed, or all files if [`recompress_compressed_files`](#recompress_compressed_files) is enabled.
+
+A higher number of iterations means that bigger files will be subject to more compression iterations, which can lead to higher space savings, but is slower. Lower numbers mean that, in general, less compression iterations will be done, which is quicker, but reduces space savings.
+
+Note that PackSquash calculates the exact number of iterations for a file depending on its size, so this number of iterations only guides that computation. More precisely, PackSquash targets a reference compression time, so smaller files will be compressed more, and larger files will be compressed less. Also, the file size is converted into a non-linear magnitude that grows slower than the file size itself (in mathematical terms, the order of the function is that of a fractional power, which is less than linear), and this magnitude is what is really used to compute the number of iterations. A consequence of this design is that PackSquash will be "hesitant" to reduce the number of iterations for bigger files to meet the target time, so it will exceed it, but not by too much.
+
+Unless set to zero, the number of iterations is clamped to the [1, 20] interval, so using values outside that interval for this option will only change the magnitude threshold where iterations start being reduced to meet a target time.
+
+Zero is a special case, because no file will be compressed, no matter its size. This is useful to speed up the process without sacrificing file specific optimization techniques, while usually speeding up the loading speed of your pack by Minecraft clients (because they won't have to decompress any file, which is a bottleneck, especially with the advent of fast storage devices in these years). The obvious downside is that the generated ZIP files may take more space, which increases bandwidth requirements. Also, if the decompression speed is much greater than the storage device speed (i.e. a beefy CPU is paired with a slow HDD, for example), Minecraft clients may actually take longer to load the pack.
+
+Example:
+
+```toml
+zip_compression_iterations = 5
+```
+
+### `work_around_minecraft_quirks`
+**Type**: [Array](https://toml.io/en/v0.5.0#array) of [String](https://toml.io/en/v0.5.0#string)
+
+**Default value**: `[]` (empty array; no quirks worked around)
+
+Some Minecraft versions have some quirks that limit how some files can be compressed before they stop being interpreted correctly by the game. PackSquash can work around these quirks, but doing so may come at the cost of reduced space savings, increased processing times or other undesirable consequences, so that should only be done if a pack is affected by them. This option specifies the comma-separated list of quirks that will be worked around. The following quirks are supported:
+
+* `grayscale_textures_gamma_miscorrection`: older versions of Minecraft (1.12.2 was confirmed to be affected and 1.16.3 was confirmed not to be; probably all versions until 1.13 are affected) assume that grayscale images are in a rather uncommon color space, instead of the more common sRGB space that is assumed for the rest of color types. Because PackSquash can compress full color images that only have gray pixels to actual grayscale format to save space, affected Minecraft versions display those images with colors that look "washed out". The workaround implemented for this quirk stops PackSquash from trying to reduce color images to grayscale format under any circumstances, which may hurt compression.
+
+Example:
+
+```toml
+work_around_minecraft_quirks = ['grayscale_textures_gamma_miscorrection']
+```
+
+### `allow_mods`
+**Type**: [Array](https://toml.io/en/v0.5.0#array) of [String](https://toml.io/en/v0.5.0#string)
+
+**Default value**: `[]` (empty array; skip all mod-specific files)
+
+PackSquash supports pack files that are only consumed by certain Minecraft mods, but, in the interest of optimizing packs as much as possible, by default it assumes that mod-specific files will not be used by the game, and as such discards (skips) them from the generated ZIP file. This will break your pack unless you tell PackSquash about the involved mods via this option, whose value is a comma-separated list of mod identifiers. The following mods are supported:
+
+* `OptiFine`: allows PackSquash to process Java properties files (`.properties`) and Custom Entity Model files (`.jem` and `.jpm`).
+
+Example:
+
+```toml
+allow_mods = ['OptiFine']
+```
+
+<sub><sup>This option is only supported if PackSquash was compiled with support for mods, which always is the case if you use a PackSquash build downloaded from this repository.</sup></sub>
+
+### `skip_pack_icon`
+**Type**: [Boolean](https://toml.io/en/v0.5.0#boolean)
+
+**Default value**: `false`
+
+Under some circumstances, the `pack.png` pack icon won't be shown in the Minecraft UI, even if it is present. Therefore, skipping it will save space without any side effects if the pack is to be used only under these circumstances. If this option is set to  `true`, the `pack.png` file that contains the pack icon will not be added to the generated ZIP file.
+
+As of Minecraft 1.16.3, pack icons are not shown for server resource packs.
 
 Example:
 
@@ -33,40 +167,12 @@ Example:
 skip_pack_icon = true
 ```
 
-### strict_zip_spec_compliance
+### `ignore_system_and_hidden_files`
 **Type**: [Boolean](https://toml.io/en/v0.5.0#boolean)
 
 **Default value**: `true`
 
-If false, PackSquash will generate ZIP files that, while readable as normal by the current Minecraft resource pack ZIP file parser and not outright forbidden by the ZIP specification, are rather unconventional and may be rejected by some programs.
-
-Currently, the effects of disabling this setting are obfuscating some metadata in a way that intentionally confuses WinRAR, 7-Zip and other common extraction programs, with the expectation of slowing down casual ripping attempts and very slightly improve compressibility of the ZIP file. In the future, this setting may also allow improving how duplicate files are compressed.
-
-Example:
-
-```toml
-strict_zip_spec_compliance = false
-```
-
-### compress_already_compressed_files
-**Type**: [Boolean](https://toml.io/en/v0.5.0#boolean)
-
-**Default value**: `false`
-
-If true, PackSquash will try to recompress files that are already compressed by design when adding them to the result ZIP file. The default behavior is not doing this, because this usually wastes both in-game loading time and PackSquash processing time when compared to the marginal savings achieved. Currently, the "already compressed by design" file formats that PackSquash generates are OGG and PNG.
-
-Example:
-
-```toml
-compress_already_compressed_files = true
-```
-
-### ignore_system_and_hidden_files
-**Type**: [Boolean](https://toml.io/en/v0.5.0#boolean)
-
-**Default value**: `true`
-
-If true, PackSquash will skip and not print progress messages for system (i.e. clearly not for use with Minecraft) and hidden (i.e. whose name starts with a dot) files and folders. If false, PackSquash will try to process those files and folders anyway, skipping them from the result ZIP file with a message if they do not match a recognized resource pack file type.
+This option controls whether PackSquash will ignore system (i.e. whose name signals they were generated by a ubiquitous and well known program that is clearly not related with a Minecraft pack) and hidden files (i.e. whose name starts with a dot), not printing status messages about them, nor even trying to process them. If `true`, these files will be ignored. If `false`, these files will not be treated in any special way, and will be processed as normal. Ignoring these files is usually a good thing to do, unless your pack really contains files that are filtered out by this option.
 
 Example:
 
@@ -74,51 +180,140 @@ Example:
 ignore_system_and_hidden_files = false
 ```
 
-### allowed_mods
-**Type**: [Array](https://toml.io/en/v0.5.0#array) of [String](https://toml.io/en/v0.5.0#string)
+### `zip_spec_conformance_level`
+**Type**: [String](https://toml.io/en/v0.5.0#string)
 
-**Default value**: `[]` (empty array)
+**Default value**: `pedantic`
 
-The list of Minecraft modifications for which PackSquash should process the files they add on resource packs, instead of just treat them as unknown "junk" files and discard them. By default, because the allowed mods array is empty, no files added by modifications will be stored in the output ZIP file. The following modifications are supported:
+PackSquash uses a custom ZIP compressor that is able to balance ZIP file specification conformance and interoperability with increased performance, space savings, compressibility and protection against external programs being able to extract files from it. This option lets you choose the ZIP specification conformance level that is most suitable to your pack and situation. The following levels are available:
 
-* `OptiFine`: adds `.properties` files.
+* `pedantic`: the generated ZIP files will follow the ZIP file specification to the letter, with the objective that they can be used with virtually any ZIP file manipulation program. This is a safe and user-friendly default, but it has a big downside: PackSquash can't do anything that may render the ZIP files it generates unconventional. This means that files that are identical after file type specific optimizations will not be stored only once (i.e. deduplicated), the generated ZIP files will not contain the metadata needed to reuse them in future runs to speed up execution, files will be able to be extracted from them as normal, and compressibility of the ZIP file internal structures will not be improved. Anyway, you still get file type specific optimizations, Zopfli compression and metadata removal in both the generated ZIP and the pack file, which usually have a big impact on pack sizes.
+* `high`: similar to `pedantic`, but it allows storing the metadata needed to reuse the generated ZIP files in future PackSquash runs. This metadata is stored in a way that is compatible with every known ZIP file manipulation program, and although that way technically does not conform to the ZIP file specification, so that there could exist a program that rejects the file, in practice this does not matter.
+* `balanced`: like `high`, but allows deduplicating identical files in the generated ZIP file. This yields significant space savings if somewhat big files are repeated in your pack, like textures or sounds, although it also helps with smaller files. Some ZIP file manipulation programs will stop working properly when files are deduplicated, while others not, so while this has a significant impact in interoperability, how that matters to you depends on what programs you expect to use with the ZIP file.
+* `disregard`: PackSquash will use every trick up its sleeve to give you every feature it offers, including extraction protection and improved internal ZIP file structures compressibility, without any consideration for interoperability whatsoever. The only constraint is that the pack works as usual within Minecraft.
+
+The following table summarizes and compares what each available conformance level offers.
+
+|                                                                          |   `pedantic`  |       `high`        |      `balanced`     | `disregard` |
+| :----------------------------------------------------------------------: | :-----------: | :-----------------: | :-----------------: | :---------: |
+| File type specific optimizations                                         |        ✔      |          ✔          |          ✔          |      ✔      |
+| Zopfli compression                                                       |        ✔      |          ✔          |          ✔          |      ✔      |
+| Metadata removal<sup>*1</sup>                                            |        ✔      |          ✔          |          ✔          |      ✔      |
+| Identical file deduplication                                             |        ✘      |          ✘          |          ✔          |      ✔      |
+| Extraction protection                                                    |        ✘      |          ✘          |          ✘          |      ✔      |
+| Improved internal ZIP file structures compressibility<sup>*2</sup>       |        ✘      |          ✘          |          ✘          |      ✔      |
+| Programs that can manipulate the output ZIP file                         | Virtually any | Every known program |   Select programs   | As few as possible |
+| Levels whose output ZIP files can be reused with this level<sup>*3</sup> |        —      | `high`, `balanced`  | `high`, `balanced`  | `disregard` |
+| Appropriate for | Using PackSquash for the first time, permissively licensed packs, trusting the users of your pack and fostering collaboration and innovation | Similar use cases as `pedantic`, but you want to take advantage of reusing previous ZIP files | Similar use cases as `high`, but you want file deduplication too | Propietary packs whose usage you want to limit, especially for public server resource packs; just getting the best optimization possible |
+
+<sup>*1</sup> Metadata removal includes non-critical PNG headers, Vorbis comments and ID3 tags, and filesystem metadata such as creation time, modification time, permissions and propietary user. This improves privacy and reduces file sizes.
+
+<sup>*2</sup> Compressibility improvements do not reduce the actual size of the generated ZIP files. However, they do indeed allow for higher savings if the generated ZIP files are compressed again. This is especially useful when serving packs over a HTTP server with static compression enabled, because it reduces bandwidth requirements and the pack file is transparently decompressed by clients while it is being downloaded.
+
+<sup>*3</sup> In general, **you should be careful when you try to reuse a generated ZIP file to speed up the optimization of a pack if you do any modification to the options file**. Failure to follow this advice may lead to incorrect ZIP files being generated in ways that may not be inmediately obvious. Just changing the conformance level to another that is compatible with the level used in the previous run is fine, however. It is also fine to reuse a generated ZIP file as many times as you want if you don't change any options. These are the gotchas you should keep in mind:
+* First of all, you may set the [`never_store_squash_times`](#never_store_squash_times) option to a value that does not save the metadata needed to reuse ZIP files, independently of the conformance level. You should not reuse ZIP files that were generated with this option enabled (i.e. set to `true`) after you disable it (i.e. set it to `false`). Doing the opposite thing (i.e. from `false` to `true`) is fine, but that will end up not reusing the ZIP file.
+* Any change to an option that affects how files are compressed or optimized will not be applied for non-modified files, because they will not be processed again.
+* PackSquash quickly detects whether a file was modified or not by looking at the modification timestamp provided by the filesystem and comparing it with an encrypted timestamp that is stored in the ZIP file. The encryption key used is device-specific (see the wiki article on [system identifiers](https://github.com/ComunidadAylas/PackSquash/wiki/System-identifiers) for more information), and if modification timestamps are not available or reliable, this detection may not work as expected (this usually is not the case unless you copy files between partitions or devices, though).
+* You should not modify otherwise reusable generated ZIP files outside of PackSquash. Doing so may change the file structure or timestamp metadata in ways that PackSquash doesn't expect. You can read or extract files from the generated file and copy it around.
+
+With these gotchas out of the way, to reuse a ZIP file that was previously generated by PackSquash, it suffices to set [`output_file_path`](#output_file_path) to the path of that file. The previous version of the file will be overwritten after the pack is processed.
 
 Example:
 
 ```toml
-allowed_mods = ["OptiFine"]
+zip_spec_conformance_level = 'high'
 ```
 
-### threads
-**Type**: [Integer](https://toml.io/en/v0.5.0#integer)
+### `size_increasing_zip_obfuscation`
+**Type**: [Boolean](https://toml.io/en/v0.5.0#boolean)
+
+**Default value**: `false`
+
+If [`zip_conformance_level`](#zip_conformance_level) is set to `disregard`, enabling this option will add more protections against inspecting, extracting or tampering with the generated ZIP file that will slightly increase its size. This option does not affect whether protections that do not increase the file size are added or not, and does not have any effect if the conformance level does not feature protection.
+
+Example:
+
+```toml
+size_increasing_zip_obfuscation = true
+```
+
+### `percentage_of_zip_structures_tuned_for_obfuscation_discretion`
+**Type**: [Integer](https://toml.io/en/v0.5.0#integer) in the [0, 100] interval
+
+**Default value**: `0`
+
+If [`zip_conformance_level`](#zip_conformance_level) is set to `disregard`, this option sets the approximate probability for each internal generated ZIP file structure to be stored in a way that favors additional discretion of the fact that protection techniques were used, as opposed to a way that favors increased compressibility of the result ZIP file. This option is ignored for other conformance levels.
+
+When this option is set to 0 (minimum value), every ZIP record will be stored favoring increased compressibility. Conversely, when it is set to 100 (maximum value), every ZIP record will be stored favoring increased discretion instead. Values in the middle combine increased discretion and compressibility.
+
+Example:
+
+```toml
+percentage_of_zip_structures_tuned_for_obfuscation_discretion = 100
+```
+
+### `never_store_squash_times`
+**Type**: [Boolean](https://toml.io/en/v0.5.0#boolean)
+
+**Default value**: `false`
+
+This option controls whether PackSquash will refuse to store the metadata needed to reuse previously generated ZIP files, and likewise not expect such data if the output ZIP file already exists, thus not reusing its contents to speed up the process in any way, no matter what the [`zip_conformance_level`](#zip_conformance_level) is.
+
+You might want to set this to `true` if you are concerned about the presence of encrypted metadata in the generated ZIP files, do not care about potential speedups in later runs and/or file modification timestamps are unreliable for some reason. In fact, if PackSquash will not be run anymore on this pack, because for example you will distribute its final version to end players, it is a good idea to do a last run with this option set this to `true`, as this improves compressibility a bit and removes the now unnecessary metadata.
+
+Example:
+
+```toml
+never_store_squash_times = true
+```
+
+### `threads`
+**Type**: [Integer](https://toml.io/en/v0.5.0#integer) greater than zero
 
 **Default value**: number of available physical CPU threads
 
-The maximum number of concurrent threads that PackSquash will use to process the resource pack files. Higher numbers can spawn more threads, so if your computer has enough physical CPU threads, several files can be processed at once, improving the speed substantially. However, you might want to use a lower number of threads due to memory, power consumption or CPU time limitation concerns. This number is tentative, meaning that PackSquash or a library it uses might spawn extra threads for internal purposes.
+The maximum number of concurrent threads that PackSquash will use to process the pack files. Higher numbers can spawn more threads, so if your computer has enough physical CPU threads, several files can be processed at once, improving the speed substantially. However, you might want to use a lower number of threads due to memory, power consumption or CPU time limitation concerns. This number is tentative, meaning that PackSquash may spawn extra threads for internal purposes.
 
 Example:
 
 ```toml
-threads = 1
+threads = 4
 ```
 
-### output_file_path
-**Type**: [String](https://toml.io/en/v0.5.0#string)
+### `spooling_buffers_size`
+**Type**: [Integer](https://toml.io/en/v0.5.0#integer) greater than or equal to zero
 
-**Default value**: `resource_pack.zip`
+**Default value**: half of the available main memory reported by the operating system / (number of available physical CPU threads + 1)
 
-The absolute or relative path to the ZIP file that PackSquash will generate. By default a file named `resource_pack.zip` is generated on the current working directory, which normally is the directory PackSquash was launched from.
+The maximum size of the in-memory buffers that temporarily hold data to be written to the generated ZIP file, in MiB. Ideally, if the buffers are big enough to hold the entire ZIP file and any additional scratch data, PackSquash will work almost entirely in memory and not do any disk operation, which is pretty fast. However, if some buffer grows bigger than this size threshold, it has to be rolled over to disk, which usually is much slower to operate with than main memory, because otherwise PackSquash could run out of available memory and be forced to abort its execution, which is a bad thing. The default value is meant to be an educated guess of the optimum value, taking into account the installed physical memory (RAM), the size of the pagination file or swap, the amount of memory currently used by other applications, that other applications may be launched or increase their memory demands while PackSquash executes, and the fact that PackSquash uses a buffer for each thread that processes packs + one for the generated ZIP file.
+
+If you run into out of memory errors while executing PackSquash, try decrementing this value to be able to use it without such problems. Conversely, if you observe that PackSquash disk usage suddenly rises notably and have enough available memory to spare, try incrementing this value for maximum performance.
 
 Example:
 
 ```toml
-output_file_path = "C:\\path\\to\\result\\resource\\pack\\zip\\file"
+spooling_buffers_size = 128
 ```
 
-## Per-file settings
-PackSquash supports customizing how several resource pack file types are compressed, in a per-file basis, via [tables](https://toml.io/en/v0.5.0#table). Tables represent a group of settings that are applied to files whose relative path matches a [extended glob pattern syntax](https://docs.rs/globset/0.4.5/globset/#syntax) contained in the table name.
+### `open_files_limit`
+**Type**: [Integer](https://toml.io/en/v0.5.0#integer) greater than zero
 
-For matching, the path component separator is normalized to a forward slash (/), so the configuration files are operating system agnostic. Also, the `*` and `?` metacharacters can never match a path separator, and backslash escaping is disabled.
+**Default value**: 512
+
+The tentative maximum number of files that PackSquash will keep open at the same time. The default value is a conservative limit that should be almost always fine, but if lots of threads are spawned to process lots of pack files there can be problems, because most operating systems limit the number of open files a process can have at the same time.
+
+Under normal circumstances, you should only reduce this value if you hit an open file limit. Conversely, you should only increase it if you are sure that your operating system is fine with that fact and [`threads`](#threads) is smaller than or equal to this value, because otherwise the concurrency will be effectively limited by the maximum number of files that can be opened.
+
+Example:
+
+```toml
+open_files_limit = 256
+```
+
+## Per-file options
+PackSquash supports customizing how several pack file types are compressed, in a per-file basis, via [tables](https://toml.io/en/v0.5.0#table). Tables represent a group of options that are applied to the files whose relative path matches a [extended glob pattern syntax](https://docs.rs/globset/0.4.8/globset/index.html#syntax) contained in the table name.
+
+For matching, the path component separator is normalized to a forward slash (/), so the configuration files are operating system agnostic. Also, the `*` and `?` metacharacters can never match a path separator. The backslash character may be used to escape special characters.
 
 For example, you can match any files inside a "music" or "ambience" folder that have a non empty name and an audio file extension with the following pattern:
 
@@ -126,25 +321,25 @@ For example, you can match any files inside a "music" or "ambience" folder that 
 **/{music,ambience}/?*.{og[ga],mp3,wav,flac}
 ```
 
-Another example that matches the same files as before, but only when they are in the "music" or "ambience" folders of a Minecraft resource pack assets folder is:
+Another example that matches the same files as before, but only when they are in the "music" or "ambience" folders of a resource pack assets folder is:
 
 ```glob
 assets/*/sounds/{music,ambience}/?*.{og[ga],mp3,wav,flac}
 ```
 
-Keep in mind that, if your pattern contains a dot, or characters that are not ASCII letters, ASCII digits, underscores, and dashes (A-Za-z0-9_-), you will need to put them in a string (i.e. between quotations) when specifying the table name in the settings file.
+Keep in mind that, if your pattern contains a dot, or characters that are not ASCII letters, ASCII digits, underscores, and dashes (A-Za-z0-9_-), you will need to put them in a string (i.e. between single quotes, like `'this'`) when writing the table name in the options file.
 
-Of course, different file types require different settings. PackSquash will detect on the fly the file type the configuration you write is intended for. If several patterns match a single file, PackSquash will use the first one that customizes settings appropriate for the file type, and if no pattern is appropriate or no pattern matches, use default settings. There is a list of settings you can change per file type below.
+Of course, different file types require different options. PackSquash will detect on the fly the file type the configuration you write is intended for. If several patterns match a single file, PackSquash will use the first one that customizes options appropriate for the file type, and if no pattern is appropriate or no pattern matches, use default options. There is a list of options you can change per file type below.
 
 ### Audio files
-You can customize how PackSquash transcodes the audio files of a resource pack with the following [key and value pairs](https://toml.io/en/v0.5.0#keyvalue-pair).
+You can customize how PackSquash transcodes the audio files of a pack via the following [key and value pairs](https://toml.io/en/v0.5.0#keyvalue-pair).
 
-#### transcode_ogg
+#### `transcode_ogg`
 **Type**: [Boolean](https://toml.io/en/v0.5.0#boolean)
 
 **Default value**: `true`
 
-When true, OGG files will be reencoded again, to apply resampling, channel mixing, pitch shifting and bitrate reduction, which may degrade their quality, but normally saves significant space. If you change this setting, OGG files will be passed through to the result ZIP file, without any reencoding or modification. Non-OGG audio files will be reencoded no matter the value of this setting.
+When `true`, Ogg files will be reencoded again, to apply resampling, channel mixing, pitch shifting and bitrate reduction, which may degrade their quality, but commonly saves quite a bit of space. If you change it to `false`, Ogg files will be added to the generated ZIP file without being reencoded or modified. Non-Ogg audio files will be reencoded no matter the value of this option.
 
 Example:
 
@@ -152,123 +347,258 @@ Example:
 transcode_ogg = false
 ```
 
-#### channels
-**Type**: [Integer](https://toml.io/en/v0.5.0#integer)
+#### `channels`
+**Type**: [Integer](https://toml.io/en/v0.5.0#integer) greater than zero
 
-**Default value**: `1`
+**Default value**: number of channels of the input audio data
 
-Specifies the number of audio channels that the processed audio file will have in the result ZIP file. Values different to 1 (mono) or 2 (stereo) make little sense to use with current versions of Minecraft. As per [MC-146721](https://bugs.mojang.com/browse/MC-146721), Minecraft treats mono and stereo sounds differently when it comes to computing positional sound effects, so even though mono sounds are more space-efficient (because they contain half the samples), downmixing stereo sounds to mono or upmixing mono sounds to stereo has side effects.
+Specifies the number of audio channels that the processed audio file will have in the generated ZIP file. Values different to 1 (mono) or 2 (stereo) make little sense to use with current versions of Minecraft. As per [MC-146721](https://bugs.mojang.com/browse/MC-146721), Minecraft treats mono and stereo sounds differently when it comes to computing positional sound effects, so even though mono sounds are more space-efficient (because they contain half the samples), downmixing stereo sounds to mono or upmixing mono sounds to stereo has side effects.
+
+It should be noted that, although mono files contain half the audio data that stereo ones, this does not necessarily translate to half the space savings. The Vorbis codec used in Ogg files employs [joint encoding](https://en.wikipedia.org/wiki/Joint_encoding), which encodes several audio signals as the data needed to reconstruct them from one main signal, and that is pretty efficient for common sounds.
 
 Example:
 
 ```toml
-channels = 1
+channels = 2
 ```
 
-#### sampling_frequency
-**Type**: [Integer](https://toml.io/en/v0.5.0#integer)
+#### `sampling_frequency`
+**Type**: [Integer](https://toml.io/en/v0.5.0#integer) greater than zero
 
 **Default value**: `32000`
 
-Specifies the sampling frequency (i.e. number of samples per second) to which the input audio file will be resampled, in Hertz (Hz). As per the Nyquist-Shannon theorem, for a given sampling frequency of 𝑥 Hz only frequencies up to 𝑥 ÷ 2 Hz can be recreated without aliasing artifacts. Human speech typically employs frequencies up to 6 kHz, so a sampling frequency of 12 kHz saves space while still providing acceptable audio quality. However, other sounds (e.g. music) have a broader frequency spectrum, which goes up to 20 kHz (generally accepted upper limit of the human hearing range). Therefore, in any case, a frequency greater than 40 kHz (or 44.1 kHz, due to technical reasons) is wasteful for encoding audio that is going to be heard by humans and is not meant to be edited any further. The default value, 32000 Hz, is meant to sound faithful to original sounds that have a wide frequency spectrum while still providing significant savings, and to also sound vanilla-like (vanilla sounds are also sampled at 32 kHz).
+Specifies the sampling frequency (i.e. number of samples per second) to which the input audio file will be resampled, in Hertz (Hz).
+
+As per the Nyquist-Shannon theorem, for a given sampling frequency of 𝑥 Hz only frequencies up to 𝑥 ÷ 2 Hz can be recreated without aliasing artifacts. Human speech typically employs frequencies up to 6 kHz, so a sampling frequency of 12 kHz saves space while still providing acceptable audio quality. However, other sounds (e.g. music) have a broader frequency spectrum, which goes up to 20 kHz (generally accepted upper limit of the human hearing range). Therefore, in any case, a frequency greater than 40 kHz (or 44.1 kHz, due to technical reasons) is wasteful for encoding audio that is going to be heard by humans and is not meant to be edited any further. The default value, 32000 Hz, is meant to sound faithful to original sounds that have a wide frequency spectrum while still providing significant savings, and to also sound vanilla-like (vanilla sounds are also sampled at 32 kHz).
 
 Example:
 
 ```toml
-sampling_frequency = 12000
+sampling_frequency = 44100
 ```
 
-#### target_pitch
-**Type**: [Float](https://toml.io/en/v0.5.0#float) (decimal number)
+#### `target_pitch`
+**Type**: [Float](https://toml.io/en/v0.5.0#float)
 
 **Default value**: `1.0`
 
-Sets the in-game pitch shift coefficient that will result in the audio being played back at the original speed, affecting the perceived pitch and tempo. This coefficient is specified as an argument to the [`playsound`](https://minecraft.gamepedia.com/Commands/playsound#Arguments) command and in other places where Minecraft accepts a pitch modifier number. For values smaller than 1, the audio stored in the resource pack ZIP will be sped up, so it has less duration and the generated file is smaller. Conversely, for values larger than 1, the audio file will be slowed down, be longer and thus bigger. A value that is exactly one does not modify the audio.
+Sets the in-game pitch shift coefficient that will result in the audio being played back at its original speed, affecting the perceived pitch and tempo. This coefficient is specified as an argument to the [`playsound`](https://minecraft.gamepedia.com/Commands/playsound#Arguments) command and in other places where Minecraft accepts a sound pitch number. For values smaller than 1, the audio stored in the generated ZIP file will be sped up, so it has less duration and the generated file is smaller. Conversely, for values larger than 1, the audio file will be slowed down, be longer and thus bigger. A value that is exactly one does not modify the audio.
 
-Changing the sampling frequency is a better way to save space than using this setting, and the effect on audio quality and file size that this setting has is similar to lowering or increasing the sampling rate by the same factor. However, because this setting requires the playback to be pitch shifted to sound at the original speed, the value of this setting can be used as a shared secret, which can slown down ripping attempts. Nevertheless, the offered protection is weak: there is a theoretical maximum of 2<sup>30</sup> keys (i.e. 32-bit IEEE 754 floating point numbers in (0, 2], the interval accepted by Minecraft), which by itself is not difficult to brute force, and further practical considerations reduce the key space significantly. Also, for people who have the know-how, it is not difficult to get the exact value used and bypass the brute forcing directly.
+Changing the sampling frequency is a better way to save space than using this option, and the effect on audio quality and file size that this option has is similar to lowering or increasing the sampling rate by the same factor. However, because this option requires the playback to be pitch shifted to sound at the original speed, its value can be used as a shared secret, which can slown down ripping attempts. Nevertheless, the offered protection is weak: there is a theoretical maximum of 2<sup>30</sup> keys (i.e. 32-bit IEEE 754 floating point numbers in (0, 2], the interval accepted by Minecraft), which by itself is not difficult to brute force, and further practical considerations reduce the key space significantly. Also, for people who have the know-how, it is not difficult to get the exact value used and bypass brute force.
 
 Example:
 
 ```toml
-target_pitch = 0.5
+target_pitch = 1.5
 ```
 
-#### minimum_bitrate
-**Type**: [Integer](https://toml.io/en/v0.5.0#integer)
+#### `minimum_bitrate`
+**Type**: [Integer](https://toml.io/en/v0.5.0#integer) greater than zero
 
 **Default value**: `40000`
 
-Specifies the minimum bits per second (bps or bit/s) that the OGG encoder will try to use to represent the audio signal. Higher values mean higher quality, but also bigger size.
+Specifies the minimum bits per second (bps or bit/s) that the Ogg Vorbis encoder will try to use to represent the audio signal. Higher values mean higher quality, but also bigger size.
 
 Example:
 
 ```toml
-minimum_bitrate = 32000
+minimum_bitrate = 64000
 ```
 
-#### maximum_bitrate
-**Type**: [Integer](https://toml.io/en/v0.5.0#integer)
+#### `maximum_bitrate`
+**Type**: [Integer](https://toml.io/en/v0.5.0#integer) greater than zero
 
 **Default value**: `96000`
 
-Specifies the maximum bits per second (bps or bit/s) that the OGG encoder will try to use to represent the audio signal. Higher values mean higher quality, but also bigger size. The default value, 96 kbit/s, is a [somewhat common optimistic threshold](https://news.ycombinator.com/item?id=16262530) for [transparent quality](https://en.wikipedia.org/wiki/Transparency_(data_compression)).
+Specifies the maximum bits per second (bps or bit/s) that the Ogg Vorbis encoder will try to use to represent the audio signal. Higher values mean higher quality, but also bigger size. The default value, 96 kbit/s, is a [somewhat common optimistic threshold](https://news.ycombinator.com/item?id=16262530) for [transparent quality](https://en.wikipedia.org/wiki/Transparency_(data_compression)).
 
 Example:
 
 ```toml
-maximum_bitrate = 48000
+maximum_bitrate = 128000
 ```
 
-### PNG files
-You can customize how PackSquash transcodes the PNG files of a resource pack with the following [key and value pairs](https://toml.io/en/v0.5.0#keyvalue-pair).
+### JSON files
+You can customize how PackSquash optimizes the .json, .jsonc (JSON with comments) and .mcmeta files of a pack with the following [key and value pairs](https://toml.io/en/v0.5.0#keyvalue-pair). If [`allow_mods`](#allow_mods) includes `OptiFine`, these options also apply to .jem and .jpm files.
 
-#### quantize_image
+#### `minify_json`
 **Type**: [Boolean](https://toml.io/en/v0.5.0#boolean)
 
 **Default value**: `true`
 
-When true, [libimagequant](https://pngquant.org/lib/) will perform palette quantization on PNG images to reduce the number of different colors to a maximum of 256, in order to save space. This will be a lossy process if the input image has more than 256 colors. Note that this setting has no effect in textures that are 16x16 pixels or less (as they have at most 256 different colors). Due to the use of dithering and a palette specific to the input image, quality will normally be very good even when textures are big and have plenty of color variety.
+When `true`, the JSON data will be minified, which removes comments and unnecessary white space, to improve space savings. If this is changed to `false`, the JSON will be prettified instead, reindenting it and adding spaces that make the content easier to read by humans, which takes more space, but may be a nice thing to ensure consistent formatting for open source packs. In any case the JSON file will be validated by PackSquash.
 
 Example:
 
 ```toml
-quantize_image = false
+minify_json = false
 ```
 
-## Full examples
-This is a complete example settings file that can be used with PackSquash.
+#### `delete_bloat_keys`
+**Type**: [Boolean](https://toml.io/en/v0.5.0#boolean)
+
+**Default value**: `true`
+
+If this option is set to `true`, PackSquash will delete known-superfluous keys from JSON files, like credits added by pack authoring tools, that are completely ignored by Minecraft. This improves privacy and space savings. When set to `false`, however, those keys will be left as-is in the JSON file.
+
+Example:
+
+```toml
+delete_bloat_keys = false
+```
+
+### PNG files
+You can customize how PackSquash optimizes the PNG files of a pack with the following [key and value pairs](https://toml.io/en/v0.5.0#keyvalue-pair).
+
+#### `color_quantization_target`
+**Type**: [String](https://toml.io/en/v0.5.0#string)
+
+**Default value**: `eight_bit_depth`
+
+Sets the color quantization target for an image, which affects whether the lossy color quantization process is performed and how. Quantization is useful because it guarantees that every color in the image can fit in a certain bit depth, which helps saving space considerably. Higher bit depths can represent more color variety, but take more space. Lower bit depths are more space efficient, but may reduce color fidelity because fewer different colors can be represented. The supported color quantization targets are as follows:
+
+* `none`: no color color quantization will be done at all. This means that PackSquash will only apply lossless optimizations to the image, not changing any colors in any way.
+* `eight_bit_depth`: the image will be reduced to at most 256 colors, which fit in 8 bits. This can only effectively be a lossy process if the input texture is more than 16x16 pixels, because 16x16 pixels images contain at most 256 colors.
+* `four_bit_depth`: the image will be reduced to at most 16 colors, which fit in 4 bits. This halves the per-color storage requirements compared with 8 bits. However, there is only so much you can do with just 16 colors. Textures that are bigger than 4x4 pixels and have some color variety will be susceptible to quality loss.
+* `two_bit_depth`: the image will be reduced to at most 4 colors, which fit in 2 bits. This halves the per-color storage requirements compared with 4 bits. This quantization target is only practical for extremely simple textures, or if you find posterization effects artistically fitting.
+* `one_bit_depth`: the image will be reduced to at most 2 colors, which fit in 1 bit. This quantization target is only practical for extremely simple textures, or if you find posterization effects artistically fitting.
+
+With the exception of `none`, all of the above targets use [dithering](https://en.wikipedia.org/wiki/Dither) and a image specific palette, so quality will normally be reasonably good, given the constraints. In fact, `eight_bit_depth` usually provides excellent results for textures that are pretty big and have plenty of color variety.
+
+Example:
+
+```toml
+color_quantization_target = 'none'
+```
+
+#### `maximum_width_and_height`
+**Type**: [Integer](https://toml.io/en/v0.5.0#integer) greater than or equal to zero
+
+**Default value**: `4096`
+
+Sets the maximum width and height of the images that PackSquash will accept without throwing an error. The rationale behind this option is that limiting the size of the images that PackSquash can deal with sets a high bound of memory usage and image processing time, helps authoring efficient packs, and may improve the compatibility of the pack with players whose GPUs only support smaller texture sizes.
+
+In relation to the last point, Minecraft internally builds texture atlases with textures of resource packs, for efficiency reasons (a texture atlas is generated by stitching individual textures together, so that they become part of a single larger texture). Assuming a maximum texture size of 65536x65536 (which as of 2021 is an upper bound for consumer GPUs), 256 individual textures of 4096x4096 would fit in such an atlas, which is a fairly low number and not enough to hold all vanilla textures. Resource packs that replace only a few atlased textures may get away with textures that are even bigger than 4096x4096, but that only might be the case on "beefy" GPUs, and in general it does not make much sense to mix small textures with such big textures.
+
+It only makes sense to increase the default value if you know what you are doing or use mods that somehow relax the need for GPUs to support such big textures. If you do not plan on pushing Minecraft to its limits or making high definition resource packs, setting this to an even lower value than the default is a good thing.
+
+Example:
+
+```toml
+maximum_width_and_height = 2048
+```
+
+### Shader files
+You can customize how PackSquash optimizes the .vsh and .fsh files of a pack with the following [key and value pairs](https://toml.io/en/v0.5.0#keyvalue-pair).
+
+#### `minify_shader`
+**Type**: [Boolean](https://toml.io/en/v0.5.0#boolean)
+
+**Default value**: `true`
+
+When `true`, the shader source code will be minified, which removes comments and unnecessary white space, to improve space savings. If you change this option to `false`, the shader source code will just be added to the generated ZIP file after being validated, without changing its contents at all.
+
+Example:
+
+```toml
+minify_shader = false
+```
+
+### Properties files
+You can customize how PackSquash optimizes the .properties files of a pack with the following [key and value pairs](https://toml.io/en/v0.5.0#keyvalue-pair). Please note that these files only are processed if [`allow_mods`](#allow_mods) includes `OptiFine`.
+
+<sub><sup>These options are only supported if PackSquash was compiled with support for the OptiFine mod, which always is the case if you use a PackSquash build downloaded from this repository.</sup></sub>
+
+#### `minify_properties`
+**Type**: [Boolean](https://toml.io/en/v0.5.0#boolean)
+
+**Default value**: `true`
+
+When `true`, the properties will be minified, which removes comments and unnecessary white space, to improve space savings. If you change this option to `false`, the properties will not be changed at all, but they will still be validated by PackSquash.
+
+Example:
+
+```toml
+minify_properties = false
+```
+
+## Examples
+
+You can run the examples proposed in this section by copying their contents to a text file, saving it wherever you like, and then launching PackSquash with the path to your settings file as the first parameter. To do so, you can use a command prompt or terminal, and type something like:
 
 ```
-# PackSquash settings for a resource pack. Some settings are changed
-# just for the sake of doing so and may not be what you want
-# (normally you don't want to change the number of threads, for instance)
+packsquash C:\path\to\your\settings\file.toml
+```
 
+Alternatively, if you don't like using ugly text-only interfaces and are on Windows, you can create a shortcut that does this for you, or drag and drop the file to the executable.
+
+Of course, you are free (and even encouraged!) to modify these examples to suit your needs better, and even create your own option files from scratch.
+
+### Basic options file
+
+This is a minimal valid options file, useful to get started with PackSquash. It only specifies the pack directory, and leaves the rest of options set to their defaults. The generated ZIP file will be saved at `pack.zip` in the current directory.
+
+```toml
+pack_directory = 'C:\path\to\pack'
+```
+
+### Complex options file
+
+This example options file changes every option that PackSquash offers, just for the sake of doing so. You will probably not need to do this in practice, and some values may be outright inappropriate for you, but nevertheless this is useful to see how everything is grouped together.
+
+```toml
 # Lines that start with # are comments, and PackSquash ignores them.
 # You can also start a comment in the middle of a line with #, that
 # spans until the end of the line
 
-resource_pack_directory = "C:\\path\\to\\resource\\pack"
+# Global options
+pack_directory = 'C:\path\to\pack'
+output_file_path = 'C:\path\to\result\pack\zip\file\my_pack.zip'
+recompress_compressed_files = true
+zip_compression_iterations = 5
+work_around_minecraft_quirks = ['grayscale_textures_gamma_miscorrection']
+allow_mods = ['OptiFine']
 skip_pack_icon = true
-strict_zip_spec_compliance = false
-compress_already_compressed_files = true
 ignore_system_and_hidden_files = false
-allowed_mods = ["OptiFine"]
-threads = 1
-output_file_path = "C:\\path\\to\\result\\resource\\pack\\zip\\file"
+zip_spec_conformance_level = 'high'
+# These two are actually ignored due to the ZIP spec conformance level
+size_increasing_zip_obfuscation = true
+percentage_of_zip_structures_tuned_for_obfuscation_discretion = 100
+never_store_squash_times = true
+# System dependent values
+threads = 4
+spooling_buffers_size = 128 # MiB
+open_files_limit = 256
 
-["assets/*/sounds/{music,ambience}/?*.{og[ga],mp3,wav,flac}"]
+# Per-file options below
+
+# Ogg files do not get transcoded
+['**/*?.og[ga]']
 transcode_ogg = false
-channels = 1
-sampling_frequency = 12000
-minimum_bitrate = 32000
-maximum_bitrate = 48000
 
-["**/*.png"]
-quantize_image = false
-```
+# Lossless music files get pitch shifted and compressed with good quality
+['**/*?.{flac,wav}']
+channels = 2
+sampling_frequency = 44100
+target_pitch = 1.5
+minimum_bitrate = 64000
+maximum_bitrate = 128000
 
-This is a the minimal valid settings file. It only specifies the resource pack directory, and leaves the rest of settings set to their defaults.
+# JSON files with comments get prettified and nothing is removed from them
+['**/*.jsonc']
+minify_json = false
+delete_bloat_keys = false
 
-```
-resource_pack_directory = "C:\\path\\to\\resource\\pack"
+# Compress textures losslessly no matter what. Keep them small
+['**/*.png']
+color_quantization_target = 'none'
+maximum_width_and_height = 2048
+
+# Don't minify shaders
+['**/*.{fsh,vsh}']
+minify_shader = false
+
+# Don't minify properties files
+['**/*.properties']
+minify_properties = false
 ```
