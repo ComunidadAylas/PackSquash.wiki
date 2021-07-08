@@ -229,7 +229,7 @@ zip_spec_conformance_level = 'high'
 
 **Default value**: `false`
 
-If [`zip_conformance_level`](#zip_conformance_level) is set to `disregard`, enabling this option will add more protections against inspecting, extracting or tampering with the generated ZIP file that will slightly increase its size. This option does not affect whether protections that do not increase the file size are added or not, and does not have any effect if the conformance level does not feature protection.
+If [`zip_spec_conformance_level`](#zip_spec_conformance_level) is set to `disregard`, enabling this option will add more protections against inspecting, extracting or tampering with the generated ZIP file that will slightly increase its size. This option does not affect whether protections that do not increase the file size are added or not, and does not have any effect if the conformance level does not feature protection.
 
 Example:
 
@@ -242,7 +242,7 @@ size_increasing_zip_obfuscation = true
 
 **Default value**: `0`
 
-If [`zip_conformance_level`](#zip_conformance_level) is set to `disregard`, this option sets the approximate probability for each internal generated ZIP file structure to be stored in a way that favors additional discretion of the fact that protection techniques were used, as opposed to a way that favors increased compressibility of the result ZIP file. This option is ignored for other conformance levels.
+If [`zip_spec_conformance_level`](#zip_spec_conformance_level) is set to `disregard`, this option sets the approximate probability for each internal generated ZIP file structure to be stored in a way that favors additional discretion of the fact that protection techniques were used, as opposed to a way that favors increased compressibility of the result ZIP file. This option is ignored for other conformance levels.
 
 When this option is set to 0 (minimum value), every ZIP record will be stored favoring increased compressibility. Conversely, when it is set to 100 (maximum value), every ZIP record will be stored favoring increased discretion instead. Values in the middle combine increased discretion and compressibility.
 
@@ -257,7 +257,7 @@ percentage_of_zip_structures_tuned_for_obfuscation_discretion = 100
 
 **Default value**: `false`
 
-This option controls whether PackSquash will refuse to store the metadata needed to reuse previously generated ZIP files, and likewise not expect such data if the output ZIP file already exists, thus not reusing its contents to speed up the process in any way, no matter what the [`zip_conformance_level`](#zip_conformance_level) is.
+This option controls whether PackSquash will refuse to store the metadata needed to reuse previously generated ZIP files, and likewise not expect such data if the output ZIP file already exists, thus not reusing its contents to speed up the process in any way, no matter what the [`zip_spec_conformance_level`](#zip_spec_conformance_level) is.
 
 You might want to set this to `true` if you are concerned about the presence of encrypted metadata in the generated ZIP files, do not care about potential speedups in later runs and/or file modification timestamps are unreliable for some reason. In fact, if PackSquash will not be run anymore on this pack, because for example you will distribute its final version to end players, it is a good idea to do a last run with this option set this to `true`, as this improves compressibility a bit and removes the now unnecessary metadata.
 
