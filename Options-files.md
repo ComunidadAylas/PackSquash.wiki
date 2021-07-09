@@ -78,7 +78,7 @@ pack_directory = 'C:\path\to\pack'
 
 The absolute or relative path to the ZIP file that contains the optimized pack that PackSquash will generate. This path must point to a file that may already exist or not, but never to a directory.
 
-If the ZIP file indicated by this path already exists, PackSquash may try to open and use it to generate a new version, depending on the values of the [`zip_spec_conformance`](#zip_spec_conformance) and [`never_store_squash_times`](#never_store_squash_times) options. Please read their description for more details.
+If the ZIP file indicated by this path already exists, PackSquash may try to open and use it to generate a new version, depending on the values of the [`zip_spec_conformance_level`](#zip_spec_conformance_level) and [`never_store_squash_times`](#never_store_squash_times) options. Please read their description for more details.
 
 Example:
 
