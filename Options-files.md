@@ -304,7 +304,7 @@ spooling_buffers_size = 128
 
 The tentative maximum number of files that PackSquash will keep open at the same time. The default value is a conservative limit that should be almost always fine, but if lots of threads are spawned to process lots of pack files there can be problems, because most operating systems limit the number of open files a process can have at the same time.
 
-Under normal circumstances, you should only reduce this value if you hit an open file limit. Conversely, you should only increase it if you are sure that your operating system is fine with that fact and [`threads`](#threads) is smaller than or equal to this value, because otherwise the concurrency will be effectively limited by the maximum number of files that can be opened.
+Under normal circumstances, you should only reduce this value if you hit the open files limit. Conversely, you should only increase it if you are sure that your operating system is fine with that fact and [`threads`](#threads) is smaller than or equal to this value, because otherwise the concurrency will be effectively limited by the maximum number of files that can be opened.
 
 Example:
 
