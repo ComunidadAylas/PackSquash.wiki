@@ -356,7 +356,7 @@ transcode_ogg = false
 
 Specifies the number of audio channels that the processed audio file will have in the generated ZIP file. Values different to 1 (mono) or 2 (stereo) make little sense to use with current versions of Minecraft. As per [MC-146721](https://bugs.mojang.com/browse/MC-146721), Minecraft treats mono and stereo sounds differently when it comes to computing positional sound effects, so even though mono sounds are more space-efficient (because they contain half the samples), downmixing stereo sounds to mono or upmixing mono sounds to stereo has side effects.
 
-It should be noted that, although mono files contain half the audio data that stereo ones, this does not necessarily translate to half the space savings. The Vorbis codec used in Ogg files employs [joint encoding](https://en.wikipedia.org/wiki/Joint_encoding), which encodes several audio signals as the data needed to reconstruct them from one main signal, and that is pretty efficient for common sounds.
+It should be noted that, although mono files contain half the audio data than stereo ones, this does not necessarily translate to half the space savings. The Vorbis codec used in Ogg files employs [joint encoding](https://en.wikipedia.org/wiki/Joint_encoding), which encodes several audio signals as the data needed to reconstruct them from one main signal, and that is pretty efficient for common sounds.
 
 Example:
 
