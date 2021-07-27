@@ -13,8 +13,8 @@ Of course, if you have found an error that you believe that may be common and is
 PackSquash couldn't find the signature bytes (i.e. data) that mark a PNG file as being encoded in the PNG format.
 
 ### Probable causes
-* The file is not an actual PNG image. For instance, the file could be a JPEG image, but with its extension changed to `.png`. Although many image viewers will automatically detect the image type and display it without problems, PackSquash and Minecraft are **only** able to deal with PNG files.
-* If the file is indeed a PNG image, it could be corrupt, or encoded in a very unconventional way.
+* The file is not an actual PNG image. For instance, the file could be a JPEG image, but with its extension changed to `.png`. Although many image viewers will automatically detect the image type and display it without problems, PackSquash and Minecraft are **only** able to deal with PNG files. You can check whether an image is encoded in PNG by opening it with a PNG file manipulation program, using a website like [checkfiletype.com](https://checkfiletype.com/), running the Unix `file` command on it, or any other method you prefer.
+* If the file is indeed a PNG image, it is corrupt, or encoded in a very unconventional way.
 
 ### Possible solutions
 * Re-export the image to PNG with a program that generates known-good PNG files.
