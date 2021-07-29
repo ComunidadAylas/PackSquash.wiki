@@ -41,7 +41,7 @@ The design of the current PackSquash implementation for this feature revolves ar
 
 The following flowchart shows how these items relate to each other in a high-level overview of the pack file processing algorithm, focusing on the aspects relevant to the feature at hand.
 
-<center><img src="https://svgshare.com/i/Zf7.svg" alt="Flowchart for the pack file processing algorithm"></center>
+<p align="center"><img src="https://svgshare.com/i/Zf7.svg" alt="Flowchart for the pack file processing algorithm"></p>
 
 This design satisfies the requirements stated above for the following reasons:
 
@@ -102,7 +102,7 @@ Squash Times are the count of quarter-seconds since Monday, 22 December 2014 0:0
 
 Mathematically, a Squash Time is defined as follows. Let ![U](https://render.githubusercontent.com/render/math?math=U) be the [POSIX time](https://pubs.opengroup.org/onlinepubs/9699919799/xrat/V4_xbd_chap04.html#tag_21_04_16) that is to be converted to a Squash Time, with millisecond precision (but not necessarily accuracy). Let ![E](https://render.githubusercontent.com/render/math?math=E) be the POSIX time value for the Squash Time epoch, which is a constant whose value is ![1419206400000](https://render.githubusercontent.com/render/math?math=1419206400000). The Squash Time ![T](https://render.githubusercontent.com/render/math?math=T) is:
 
-<center><img src="https://render.githubusercontent.com/render/math?math=T%20=%20\frac{U%20-%20E}{250}" alt="T = (U - E) / 250"></center>
+<p align="center"><img src="https://render.githubusercontent.com/render/math?math=T%20=%20\frac{U%20-%20E}{250}" alt="T = (U - E) / 250"></p>
 
 Squash Times are always stored as unsigned 32-bit integers. So the highest date that can be represented is Wednesday, 30 December 2048 13:37:03 (UTC). The reasons for using Squash Times over second precision POSIX times are:
 
