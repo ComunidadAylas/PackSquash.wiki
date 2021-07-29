@@ -100,7 +100,7 @@ Another interesting remark is that PackSquash assumes that files with a modifica
 
 Squash Times are the count of quarter-seconds since Monday, 22 December 2014 0:00:00 (UTC), excluding leap seconds.
 
-Mathematically, a Squash Time is defined as follows. Let ![U](https://render.githubusercontent.com/render/math?math=U) be the [POSIX time](https://pubs.opengroup.org/onlinepubs/9699919799/xrat/V4_xbd_chap04.html#tag_21_04_16) that is to be converted to a Squash Time, with millisecond precision (but not necessarily accuracy). Let ![E](https://render.githubusercontent.com/render/math?math=E) be the POSIX time value for the Squash Time epoch, which is a constant whose value is ![1419206400000](https://render.githubusercontent.com/render/math?math=1419206400000). The Squash Time ![T](https://render.githubusercontent.com/render/math?math=T) is:
+Mathematically, a Squash Time is defined as follows. Let ![U](https://render.githubusercontent.com/render/math?math=U) be the [POSIX time](https://pubs.opengroup.org/onlinepubs/9699919799/xrat/V4_xbd_chap04.html#tag_21_04_16) that is to be converted to a Squash Time, with millisecond precision (but not necessarily accuracy). Let ![E](https://render.githubusercontent.com/render/math?math=E) be the POSIX time value with millisecond precision for the Squash Time epoch, which is a constant whose value is ![1419206400000](https://render.githubusercontent.com/render/math?math=1419206400000). The Squash Time ![T](https://render.githubusercontent.com/render/math?math=T) is:
 
 <p align="center"><img src="https://render.githubusercontent.com/render/math?math=T%20=%20\frac{U%20-%20E}{250}" alt="T = (U - E) / 250"></p>
 
