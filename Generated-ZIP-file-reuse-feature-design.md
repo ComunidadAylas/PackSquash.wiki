@@ -90,7 +90,7 @@ Finally, on every platform, the `PACKSQUASH_SYSTEM_ID` environment variable can 
 
 ### Filesystem-provided file modification timestamps
 
-Explaining the details of how filesystems store file modification timestamps is out of the scope of this document.
+Explaining the details of how filesystems store file modification timestamps is out of scope for this document.
 
 It suffices to remark that different filesystems may store this time data with varying precision, accuracy and reliability. Some filesystems may not provide suitable modification timestamps at all. In their default configuration, the most common non-distributed filesystems (NTFS, ext2, ext3, ext4, AFS, HFS+, etc.) store suitable modification timestamps, but it is advised to double check that this holds true if you use less common filesystems or configurations.
 
