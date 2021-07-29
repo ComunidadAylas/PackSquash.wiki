@@ -94,7 +94,7 @@ Explaining the details of how filesystems store file modification timestamps is 
 
 It suffices to remark that different filesystems may store this time data with varying precision, accuracy and reliability. Some filesystems may not provide suitable modification timestamps at all. In their default configuration, the most common non-distributed filesystems (NTFS, ext2, ext3, ext4, AFS, HFS+, etc.) store suitable modification timestamps, but it is advised to double check that this holds true if you use less common filesystems or configurations.
 
-Another interesting remark is that PackSquash assumes that files with a modification time before their Squash Time were not changed in any way. This is usually a reasonable assumption, but it may not hold true of file modification timestamps are modified.
+Another interesting remark is that PackSquash assumes that files with a modification time before their Squash Time were not changed in any way. This is usually a reasonable assumption, but it may not hold true if file modification timestamps are modified.
 
 ### Squash Times
 
