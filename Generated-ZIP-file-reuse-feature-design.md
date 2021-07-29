@@ -111,4 +111,4 @@ Squash Times are always stored as unsigned 32-bit integers. So the highest date 
 
 ### Format-preserving encryption
 
-Explaining the details of FPE is out of scope for this document. However, it is interesting to note that the CRC32 of a pack file is used as a tweak for the FF1 mode of operation of the used AES-128 block cipher. This way, two files with different CRC32 will have different ciphertexts for the same plaintext.
+Explaining the details of FPE is out of scope for this document. However, it is interesting to note that the CRC32 of a pack file is used as a tweak for the FF1 mode of operation of the AES-128 block cipher, so two files with different CRC32 will have different ciphertexts for the same plaintext.
