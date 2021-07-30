@@ -14,6 +14,7 @@ If you just are an end user, please consider that you probably are better off re
 - [Design overview](#design-overview)
 - [Description of key design elements](#description-of-key-design-elements)
 	- [System identifiers](#system-identifiers)
+	- [Application salt](#application-salt)
 	- [Filesystem-provided file modification timestamps](#filesystem-provided-file-modification-timestamps)
 	- [Squash Times](#squash-times)
 	- [Format-preserving encryption](#format-preserving-encryption)
@@ -35,6 +36,7 @@ Obviously, for a feature like this to work, it is necessary to store data somewh
 The design of the current PackSquash implementation for this feature revolves around the following key functional blocks and concepts:
 
 - System identifiers.
+- Application salt.
 - Filesystem-provided file modification timestamps.
 - Squash Times.
 - [Format-preserving encryption](https://en.wikipedia.org/wiki/Format-preserving_encryption) (FPE), also known as _sanitization_ in some technical literature.
@@ -87,6 +89,10 @@ On macOS, PackSquash retrieves candidate system identifiers from the following s
 - The [`gethostid()`](https://pubs.opengroup.org/onlinepubs/9699919799/functions/gethostid.html) C function, defined by POSIX.1-2017 as an extension to the ISO C standard.
 
 Finally, on every platform, the `PACKSQUASH_SYSTEM_ID` environment variable can be set to a [RFC4122 UUID string](https://www.ietf.org/rfc/rfc4122.txt) that will be parsed as the system identifier, ignoring any other candidates. This is meant to support use cases where it is necessary to use a fixed system identifier, be it because PackSquash is not capable of getting a suitable one or because it is expected to be used accross environments that may have different identifiers. Suitable values for this environment variable can be generated [in this web page](https://comunidadaylas.github.io/PackSquash/system_id_generator), which is provided by the PackSquash authors as an example of a good and convenient way to generate such UUIDs.
+
+### Application salt
+
+The application salt is a hardcoded 128-bit number, generated at build time using a CSPRNG. Because it is hardcoded, it is guaranteed to remain constant for every execution of a given PackSquash executable. Different builds may have a different application salt.
 
 ### Filesystem-provided file modification timestamps
 
