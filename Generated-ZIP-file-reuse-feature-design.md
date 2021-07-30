@@ -5,6 +5,8 @@
 
 If you just are an end user, please consider that you probably are better off reading other documentation that uses simpler terms, unless you really want to read the nitty-gritty details, or are looking for some very specific fact about the topic.
 
+Moreover, for PackSquash versioning, the details contained in this document are not considered a public contract in any way. They could change in any version in a breaking way without any notice.
+
 ---
 
 
