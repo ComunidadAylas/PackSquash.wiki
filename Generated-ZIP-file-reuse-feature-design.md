@@ -43,7 +43,7 @@ The design of the current PackSquash implementation for this feature revolves ar
 
 The following flowchart shows how these items relate to each other in a high-level overview of the pack file processing algorithm, focusing on the aspects relevant to the feature at hand.
 
-<p align="center"><img src="https://svgshare.com/i/Zf7.svg" alt="Flowchart for the pack file processing algorithm"></p>
+<p align="center"><img src="https://svgshare.com/i/ZgV.svg" alt="Flowchart for the pack file processing algorithm"></p>
 
 This design satisfies the requirements stated above for the following reasons:
 
