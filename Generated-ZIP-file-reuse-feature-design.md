@@ -1,7 +1,7 @@
 
 ---
 
-<h3>⚠️ 🔧 This wiki article contains technical design specifications intended for a technical audience 🔧 ⚠️</h3>
+<h3>⚠️ 🔧 This wiki article contains design specifications intended for a technical audience 🔧 ⚠️</h3>
 
 If you just are an end user, please consider that you probably are better off reading other documentation that uses simpler terms, unless you really want to read the nitty-gritty details, or are looking for some very specific fact about the topic.
 
