@@ -112,7 +112,7 @@ Mathematically, a Squash Time is defined as follows. Let ![U](https://render.git
 
 <p align="center"><img src="https://render.githubusercontent.com/render/math?math=T%20=%20\frac{U%20-%20E}{500}" alt="T = (U - E) / 500"></p>
 
-Squash Times are always stored as unsigned 32-bit integers. However, the most significant bit is a stick parity bit that is always set to zero, whose purpose is to detect Squash Times that were tampered with or decrypted with unintended cryptographic parameters with 50% probability. So the highest date that can be represented is Wednesday, 30 December 2048 13:37:03 (UTC). The reasons for using Squash Times over standard second precision POSIX times are:
+Squash Times are always stored as unsigned 32-bit integers. However, the most significant bit is a stick parity bit that is always set to zero, whose purpose is to detect Squash Times that were tampered with or decrypted with unintended cryptographic parameters. So the highest date that can be represented is Wednesday, 30 December 2048 13:37:03 (UTC). The reasons for using Squash Times over standard second precision POSIX times are:
 
 - They avert [the year 2038 problem](https://en.wikipedia.org/wiki/Year_2038_problem) while being twice as precise, thanks to the choice of a much more recent epoch.
 - Because they always need 4 bytes to be stored, they fit in the 4 bytes that the ZIP file records dedicate to the modification time and date fields, where they are stored after encryption.
