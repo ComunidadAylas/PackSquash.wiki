@@ -106,16 +106,16 @@ Another interesting remark is that PackSquash assumes that files with a modifica
 
 ### Squash Times
 
-Squash Times are the count of quarter-seconds since Monday, 22 December 2014 0:00:00 (UTC), excluding leap seconds.
+Squash Times are the count of half-seconds since Monday, 22 December 2014 0:00:00 (UTC), excluding leap seconds.
 
 Mathematically, a Squash Time is defined as follows. Let ![U](https://render.githubusercontent.com/render/math?math=U) be the [POSIX time](https://pubs.opengroup.org/onlinepubs/9699919799/xrat/V4_xbd_chap04.html#tag_21_04_16) that is to be converted to a Squash Time, with millisecond precision (but not necessarily accuracy). Let ![E](https://render.githubusercontent.com/render/math?math=E) be the POSIX time value with millisecond precision for the Squash Time epoch, which is a constant whose value is ![1419206400000](https://render.githubusercontent.com/render/math?math=1419206400000). The Squash Time ![T](https://render.githubusercontent.com/render/math?math=T) is:
 
-<p align="center"><img src="https://render.githubusercontent.com/render/math?math=T%20=%20\frac{U%20-%20E}{250}" alt="T = (U - E) / 250"></p>
+<p align="center"><img src="https://render.githubusercontent.com/render/math?math=T%20=%20\frac{U%20-%20E}{500}" alt="T = (U - E) / 500"></p>
 
-Squash Times are always stored as unsigned 32-bit integers. So the highest date that can be represented is Wednesday, 30 December 2048 13:37:03 (UTC). The reasons for using Squash Times over second precision POSIX times are:
+Squash Times are always stored as unsigned 32-bit integers. However, the most significant bit is a stick parity bit that is always set to zero, whose purpose is to detect Squash Times that were tampered with or decrypted with unintended cryptographic parameters with 50% probability. So the highest date that can be represented is Wednesday, 30 December 2048 13:37:03 (UTC). The reasons for using Squash Times over standard second precision POSIX times are:
 
-- They avert [the year 2038 problem](https://en.wikipedia.org/wiki/Year_2038_problem) while having 4 times more precision, thanks to the choice of a much more recent epoch.
-- Because they always are 4 bytes wide, they fit in the 4 bytes that the ZIP file records dedicate to the modification time and date fields, where they are stored after encryption.
+- They avert [the year 2038 problem](https://en.wikipedia.org/wiki/Year_2038_problem) while being twice as precise, thanks to the choice of a much more recent epoch.
+- Because they always need 4 bytes to be stored, they fit in the 4 bytes that the ZIP file records dedicate to the modification time and date fields, where they are stored after encryption.
 
 ### Format-preserving encryption
 
