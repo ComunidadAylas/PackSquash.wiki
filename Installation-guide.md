@@ -1,4 +1,4 @@
-You can install PackSquash on a device you have control of. Alternatively, if your pack lives in a GitHub repository and you only want to integrate PackSquash in a GitHub Actions workflow, you may use [an alternative method](#on-a-github-actions-workflow).
+You can install PackSquash on a device you have control of. Alternatively, if your pack lives in a GitHub repository and you only want to integrate PackSquash in a GitHub Actions workflow, you may use [its GitHub Action](#on-a-github-actions-workflow).
 
 # On your device
 
