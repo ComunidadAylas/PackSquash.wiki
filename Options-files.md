@@ -261,7 +261,7 @@ percentage_of_zip_structures_tuned_for_obfuscation_discretion = 100
 
 This option controls whether PackSquash will refuse to store the metadata needed to reuse previously generated ZIP files, and likewise not expect such data if the output ZIP file already exists, thus not reusing its contents to speed up the process in any way, no matter what the [`zip_spec_conformance_level`](#zip_spec_conformance_level) is.
 
-You might want to set this to `true` if you are concerned about the presence of encrypted metadata in the generated ZIP files, do not care about potential speedups in later runs and/or file modification timestamps are unreliable for some reason. In fact, if PackSquash will not be run anymore on this pack, because for example you will distribute its final version to end players, it is a good idea to do a last run with this option set this to `true`, as this improves compressibility a bit and removes the now unnecessary metadata.
+You might want to set this to `true` if you are concerned about the presence of encrypted metadata in the generated ZIP files, do not care about potential speedups in later runs, file modification timestamps are unreliable for some reason, or do not want PackSquash to get and use a system ID in any way. In fact, if PackSquash will not be run anymore on this pack, because for example you will distribute its final version to end players, it is a good idea to do a last run with this option set this to `true`, as this improves compressibility a bit and removes the now unnecessary metadata.
 
 Example:
 
