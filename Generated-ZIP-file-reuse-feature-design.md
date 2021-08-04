@@ -90,7 +90,9 @@ On macOS, PackSquash retrieves candidate system identifiers from the following s
 - The `IOPlatformSerialNumber` of the `IOPlatformExpertDevice` [I/O Kit](https://developer.apple.com/library/archive/documentation/DeviceDrivers/Conceptual/IOKitFundamentals/Features/Features.html) device.
 - The [`gethostid()`](https://pubs.opengroup.org/onlinepubs/9699919799/functions/gethostid.html) C function, defined by POSIX.1-2017 as an extension to the ISO C standard.
 
-Finally, on every platform, the `PACKSQUASH_SYSTEM_ID` environment variable can be set to a [RFC4122 UUID string](https://www.ietf.org/rfc/rfc4122.txt) that will be parsed as the system identifier, ignoring any other candidates. This is meant to support use cases where it is necessary to use a fixed system identifier, be it because PackSquash is not capable of getting a suitable one or because it is expected to be used accross environments that may have different identifiers. Suitable values for this environment variable can be generated [in this web page](https://comunidadaylas.github.io/PackSquash/system_id_generator), which is provided by the PackSquash authors as an example of a good and convenient way to generate such UUIDs.
+On every platform, the `PACKSQUASH_SYSTEM_ID` environment variable can be set to a [RFC4122 UUID string](https://www.ietf.org/rfc/rfc4122.txt) that will be parsed as the system identifier, ignoring any other candidates. This is meant to support use cases where it is necessary to use a fixed system identifier, be it because PackSquash is not capable of getting a suitable one or because it is expected to be used accross environments that may have different identifiers. Suitable values for this environment variable can be generated [in this web page](https://comunidadaylas.github.io/PackSquash/system_id_generator), which is provided by the PackSquash authors as an example of a good and convenient way to generate such UUIDs.
+
+Finally, it should be noted that PackSquash will not attempt to get a system ID unless it is necessary. So, if the storage of Squash Times is disabled, no system ID will ever be computed and used for anything.
 
 ### Application salt
 
