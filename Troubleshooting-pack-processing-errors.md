@@ -22,7 +22,7 @@ PackSquash couldn't find the signature bytes (i.e. data) that mark a PNG file as
 
 ## `! Pack processing error: Error while performing a ZIP file operation: ZIP file timestamp error: Invalid stick parity bit. Did the system ID or PackSquash build change?`
 ### Meaning
-PackSquash is allowed to reuse previously generated ZIP files according to its settings, and while reading such a ZIP file to set up the cache it found that the some timestamp metadata it contains is invalid.
+The options allow PackSquash to reuse previously generated ZIP files, and while reading such a ZIP file to set up the cache it found that the some timestamp metadata it contains is invalid.
 
 ### Probable causes
 * As the error message points out, maybe the system identifier was changed, or you have updated or downgraded PackSquash. Any of these circumstances may end up generating a different encryption key for the timestamp metadata, and this renders the timestamps unreadable. The system identifier may change if you use PackSquash in different environments, or certain system changes are done. You can read the [system identifiers documentation](https://github.com/ComunidadAylas/PackSquash/wiki/Generated-ZIP-file-reuse-feature-design#system-identifiers) for more details.
