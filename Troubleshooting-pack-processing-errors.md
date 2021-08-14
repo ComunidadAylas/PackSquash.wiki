@@ -18,3 +18,20 @@ PackSquash couldn't find the signature bytes (i.e. data) that mark a PNG file as
 
 ### Possible solutions
 * Re-export the image to PNG with a program that generates known-good PNG files.
+
+
+## `! Pack processing error: Error while performing a ZIP file operation: ZIP file timestamp error: Invalid stick parity bit. Did the system ID or PackSquash build change?`
+### Meaning
+PackSquash is allowed to reuse previously generated ZIP files according to its settings, and while reading such a ZIP file to set up the cache it found that the some timestamp metadata it contains is invalid.
+
+### Probable causes
+* As the error message points out, maybe the system identifier was changed, or you have updated or downgraded PackSquash. Any of these circumstances may end up generating a different encryption key for the timestamp metadata, and this renders the timestamps unreadable. The system identifier may change if you use PackSquash in different environments, or certain system changes are done. You can read the [system identifiers documentation](https://github.com/ComunidadAylas/PackSquash/wiki/Generated-ZIP-file-reuse-feature-design#system-identifiers) for more details.
+* Some ZIP obfuscation options were changed, and those changes rendered the ZIP file unable to be read back as expected.
+* The ZIP file has been modified by an external program, and the timestamp metadata can no longer be reliably used by PackSquash.
+
+### Possible solutions
+* Make sure that the system identifier is kept constant across executions: do not optimize a pack with the same ZIP file across different devices, do not perform any action that may change the system identifier of your device, and discard any generated ZIP files if you update or downgrade PackSquash.
+* If the ZIP file was modified by an external program, make sure it is no longer modified, and discard the ZIP file.
+* Revert any changes to the options that may change how the ZIP file is generated.
+* Move, rename or delete the generated ZIP file, so PackSquash no longer can use it as a cache and will generate a ZIP file from scratch. This will not necessarily prevent this error from happening in the future, however. Changing the output ZIP file path to another value also has the same effect.
+* Avoid using the cache feature, by changing the appropriate options. This will trivially avoid this error, but the performance hit can be huge.
