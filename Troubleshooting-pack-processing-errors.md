@@ -32,6 +32,6 @@ The options allow PackSquash to reuse previously generated ZIP files, and while 
 ### Possible solutions
 * Make sure that the system identifier is kept constant across executions: do not optimize a pack with the same ZIP file across different devices, do not perform any action that may change the system identifier of your device, and discard any generated ZIP files if you update or downgrade PackSquash.
 * If the ZIP file was modified by an external program, make sure it is no longer modified, and discard the ZIP file.
-* Revert any changes to the options that may change how the ZIP file is generated.
+* Revert any modifications to the options that may have changed how the ZIP file is generated.
 * Move, rename or delete the generated ZIP file, so PackSquash no longer can use it as a cache and will generate a ZIP file from scratch. This will not necessarily prevent this error from happening in the future, however. Changing the output ZIP file path to another value also has the same effect.
 * Avoid using the cache feature, by changing the appropriate options. This will trivially avoid this error, but the performance hit can be huge.
