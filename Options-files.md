@@ -399,7 +399,7 @@ target_pitch = 1.5
 #### `minimum_bitrate`
 **Type**: [Integer](https://toml.io/en/v0.5.0#integer) greater than zero
 
-**Default value**: `40000`
+**Default value**: `32000`
 
 Specifies the minimum bits per second (bps or bit/s) that the Ogg Vorbis encoder will try to use to represent the audio signal. Higher values mean higher quality, but also bigger size.
 
