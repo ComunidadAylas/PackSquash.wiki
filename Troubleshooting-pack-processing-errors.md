@@ -20,7 +20,7 @@ PackSquash couldn't find the signature bytes (i.e. data) that mark a PNG file as
 * Re-export the image to PNG with a program that generates known-good PNG files.
 
 
-## `! Pack processing error: Error while performing a ZIP file operation: ZIP file timestamp error: Invalid stick parity bit. Did the system ID or PackSquash build change?`
+## `Pack processing error: Error while performing a ZIP file operation: ZIP file timestamp error: Invalid stick parity bit. Did the system ID or PackSquash build change?`
 ### Meaning
 The options allow PackSquash to reuse previously generated ZIP files, and while reading such a ZIP file to set up the cache it found that the some timestamp metadata it contains is invalid.
 
