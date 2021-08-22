@@ -12,9 +12,11 @@
 	- [`output_file_path`](#output_file_path)
 	- [`recompress_compressed_files`](#recompress_compressed_files)
 	- [`zip_compression_iterations`](#zip_compression_iterations)
+	- [`automatic_minecraft_quirks_detection`](#automatic_minecraft_quirks_detection)
 	- [`work_around_minecraft_quirks`](#work_around_minecraft_quirks)
 	- [`allow_mods`](#allow_mods)
 	- [`skip_pack_icon`](#skip_pack_icon)
+	- [`validate_pack_metadata_file`](#validate_pack_metadata_file)
 	- [`ignore_system_and_hidden_files`](#ignore_system_and_hidden_files)
 	- [`zip_spec_conformance_level`](#zip_spec_conformance_level)
 	- [`size_increasing_zip_obfuscation`](#size_increasing_zip_obfuscation)
@@ -35,8 +37,10 @@
 		- [`minify_json`](#minify_json)
 		- [`delete_bloat_keys`](#delete_bloat_keys)
 	- [PNG files](#png-files)
+		- [`image_data_compression_iterations`](#image_data_compression_iterations)
 		- [`color_quantization_target`](#color_quantization_target)
 		- [`maximum_width_and_height`](#maximum_width_and_height)
+		- [`skip_alpha_optimizations`](#skip_alpha_optimizations)
 	- [Shader files](#shader-files)
 		- [`minify_shader`](#minify_shader)
 	- [Properties files](#properties-files)
@@ -120,19 +124,39 @@ Example:
 zip_compression_iterations = 5
 ```
 
-### `work_around_minecraft_quirks`
-**Type**: [Array](https://toml.io/en/v0.5.0#array) of [String](https://toml.io/en/v0.5.0#string)
+### `automatic_minecraft_quirks_detection`
+**Type**: [Boolean](https://toml.io/en/v0.5.0#boolean)
 
-**Default value**: `[]` (empty array; no quirks worked around)
+**Default value**: `true`
 
-Some Minecraft versions have some quirks that limit how some files can be compressed before they stop being interpreted correctly by the game. PackSquash can work around these quirks, but doing so may come at the cost of reduced space savings, increased processing times or other undesirable consequences, so that should only be done if a pack is affected by them. This option specifies the comma-separated list of quirks that will be worked around. The following quirks are supported:
+When this option is set to `true`, PackSquash will try to automatically deduce an appropriate set of Minecraft quirks that affect how pack files can be optimized, by looking at the pack files. This automatic detection works fine in most circumstances, but because quirks affect specific Minecraft versions, and maybe only under some conditions, it might be inexact.
 
-* `grayscale_textures_gamma_miscorrection`: older versions of Minecraft (1.12.2 and 1.8.9 were confirmed to be affected, while 1.16.3 was confirmed not to be; probably all versions until 1.13 are affected) assume that grayscale images are in a rather uncommon color space, instead of the more common sRGB space that is assumed for the rest of color types. Because PackSquash can compress full color images that only have gray pixels to actual grayscale format to save space, affected Minecraft versions display those images with colors that look "washed out". The workaround implemented for this quirk stops PackSquash from trying to reduce color images to grayscale format under any circumstances, which may hurt compression.
+If you know exactly what quirks affect your pack and do not want PackSquash to come up with its own set of quirks to work around, set this option to `false`, and configure [`work_around_minecraft_quirks`](#work_around_minecraft_quirks) accordingly. Otherwise, you can leave it set to `true`.
+
+Please note that the automatic Minecraft quirks detection may validate and process the contents of the `pack.mcmeta` file, even if [`validate_pack_metadata_file`](#validate_pack_metadata_file) is set to `false`. To prevent PackSquash from validating that file you should set both options to `false`.
 
 Example:
 
 ```toml
-work_around_minecraft_quirks = ['grayscale_textures_gamma_miscorrection']
+automatic_minecraft_quirks_detection = true
+```
+
+### `work_around_minecraft_quirks`
+**Type**: [Array](https://toml.io/en/v0.5.0#array) of [String](https://toml.io/en/v0.5.0#string)
+
+**Default value**: `[]` (empty array; no quirks worked around, unless [`automatic_minecraft_quirks_detection`](#automatic_minecraft_quirks_detection) is set to `true` and quirks were detected)
+
+Some Minecraft versions have some quirks that limit how some files can be compressed before they stop being interpreted correctly by the game. PackSquash can work around these quirks, but doing so may come at the cost of reduced space savings, increased processing times or other undesirable consequences, so such workarounds should only be done if a pack is affected by them. This option allows to manually specify a comma-separated list of quirks that will be worked around, if [`automatic_minecraft_quirks_detection`](#automatic_minecraft_quirks_detection) is set to `false`. The following quirks are supported:
+
+* `grayscale_images_gamma_miscorrection`: older versions of Minecraft (probably all versions since 1.6 until 1.13 are affected) assume that grayscale images are in a rather uncommon color space, instead of the more common sRGB space that is assumed for the rest of color types. Because PackSquash can compress full color images that only have gray pixels to actual grayscale format to save space, affected Minecraft versions display those images with colors that look "washed out". The workaround implemented for this quirk stops PackSquash from trying to reduce color images to grayscale format under any circumstances, which may hurt compression.
+* `java8_zip_parsing`: the latest Minecraft versions, from 1.17 onwards, are compiled for Java 16+, which means that they do not support older Java versions. On the other hand, Java 8 was used almost ubiquitously with older Minecraft clients, especially in modded environments. However, a lot of things have changed in newer Java versions, including low-level details of how ZIP files are parsed. When a ZIP specification conformance level that adds extraction protection is used, this workaround tells PackSquash to use obfuscation techniques that work fine with Java 8. This comes at the cost of a protection that is a bit different, but the small differences will extremely likely not matter in protection strength. Compressibility can be impacted negatively, though. This quirk does not have any effect if an affected ZIP specification conformance level is not used, or if the Minecraft client is run using newer Java versions.
+
+When [`automatic_minecraft_quirks_detection`](#automatic_minecraft_quirks_detection) is set to `true`, PackSquash will use an automatically detected set of quirks no matter what, ignoring the value of this option.
+
+Example:
+
+```toml
+work_around_minecraft_quirks = ['grayscale_images_gamma_miscorrection', 'java8_zip_parsing']
 ```
 
 ### `allow_mods`
@@ -165,6 +189,21 @@ Example:
 
 ```toml
 skip_pack_icon = true
+```
+
+### `validate_pack_metadata_file`
+**Type**: [Boolean](https://toml.io/en/v0.5.0#boolean)
+
+**Default value**: `true`
+
+This option controls whether the pack metadata file, `pack.mcmeta`, will be validated (`true`) or not (`false`). Validating this file is a good thing in most circumstances, and you should only disable this option if you are extremely concerned about performance, need to add a `pack.mcmeta` file to the generated ZIP file later on, want to use PackSquash with files that are not a Minecraft pack, or similar reasons.
+
+The `pack.mcmeta` may still be validated if the [`automatic_minecraft_quirks_detection`](#automatic_minecraft_quirks_detection) option is set to `true`, even if this option is set to `false`. To guarantee that file is not validated no matter what, both options should be set to `false`.
+
+Example:
+
+```toml
+validate_pack_metadata_file = true
 ```
 
 ### `ignore_system_and_hidden_files`
@@ -454,6 +493,21 @@ delete_bloat_keys = false
 ### PNG files
 You can customize how PackSquash optimizes the PNG files of a pack with the following [key and value pairs](https://toml.io/en/v0.5.0#keyvalue-pair).
 
+#### `image_data_compression_iterations`
+**Type**: [Integer](https://toml.io/en/v0.5.0#integer) in the [0, 255] interval
+
+**Default value**: `3`
+
+Sets the number of Zopfli compression iterations that PackSquash will do to compress raw pixel data that amounts to a magnitude of 1 MiB. This option is similar to [`zip_compression_iterations`](#zip_compression_iterations), and is used to feed the same linear model, but with different parameters better suited for image compression.
+
+When the number of compression iterations drops to zero, which happens when this option is set to zero or the texture is pretty big, a much more faster DEFLATE compression algorithm is used instead of Zopfli. This extra performance may come at the cost of file size. On the other side, the number of iterations is limited to a maximum of 15. Values greater than 15 are still useful for this setting, because they change the threshold where iterations start being reduced in order to keep acceptable performance levels.
+
+Example:
+
+```toml
+image_data_compression_iterations = 15
+```
+
 #### `color_quantization_target`
 **Type**: [String](https://toml.io/en/v0.5.0#string)
 
@@ -478,7 +532,7 @@ color_quantization_target = 'none'
 #### `maximum_width_and_height`
 **Type**: [Integer](https://toml.io/en/v0.5.0#integer) greater than or equal to zero
 
-**Default value**: `4096`
+**Default value**: `8192`
 
 Sets the maximum width and height of the images that PackSquash will accept without throwing an error. The rationale behind this option is that limiting the size of the images that PackSquash can deal with sets a high bound of memory usage and image processing time, helps authoring efficient packs, and may improve the compatibility of the pack with players whose GPUs only support smaller texture sizes.
 
@@ -489,7 +543,20 @@ It only makes sense to increase the default value if you know what you are doing
 Example:
 
 ```toml
-maximum_width_and_height = 2048
+maximum_width_and_height = 4096
+```
+
+#### `skip_alpha_optimizations`
+**Type**: [Boolean](https://toml.io/en/v0.5.0#boolean)
+
+**Default value**: `false`
+
+If set to `true`, this option prevents the color values of completely transparent pixels from being changed in order to achieve better compression. This optimization is visually lossless, because completely transparent pixels are invisible no matter their color, and does not affect images that lack an alpha channel. However, if the image is meant to be edited further or contains steganographic data, this optimization may have undesirable side effects. Disabling alpha optimizations also reduces the time it takes to optimize an image, at the cost of a maybe increased file size.
+
+Example:
+
+```toml
+skip_alpha_optimizations = true
 ```
 
 ### Shader files
@@ -560,16 +627,21 @@ pack_directory = 'C:\path\to\pack'
 output_file_path = 'C:\path\to\result\pack\zip\file\my_pack.zip'
 recompress_compressed_files = true
 zip_compression_iterations = 5
-work_around_minecraft_quirks = ['grayscale_textures_gamma_miscorrection']
+automatic_minecraft_quirks_detection = true
+# The value of this option is ignored due to automatic quirk detection
+# being enabled, but this usually does not matter
+work_around_minecraft_quirks = ['grayscale_images_gamma_miscorrection', 'java8_zip_parsing']
 allow_mods = ['OptiFine']
 skip_pack_icon = true
+validate_pack_metadata_file = true
 ignore_system_and_hidden_files = false
 zip_spec_conformance_level = 'high'
 # These two are actually ignored due to the ZIP spec conformance level
 size_increasing_zip_obfuscation = true
 percentage_of_zip_structures_tuned_for_obfuscation_discretion = 100
 never_store_squash_times = true
-# System dependent values
+# System dependent values. Use them as-is only if you have a good reason,
+# not just because you have copied and pasted this options file
 threads = 4
 spooling_buffers_size = 128 # MiB
 open_files_limit = 256
@@ -595,8 +667,10 @@ delete_bloat_keys = false
 
 # Compress textures losslessly no matter what. Keep them small
 ['**/*.png']
+image_data_compression_iterations = 15
 color_quantization_target = 'none'
 maximum_width_and_height = 2048
+skip_alpha_optimizations = true
 
 # Don't minify shaders
 ['**/*.{fsh,vsh}']
