@@ -595,13 +595,15 @@ minify_properties = false
 
 ## Examples
 
-You can run the examples proposed in this section by copying their contents to a text file, saving it wherever you like, and then launching PackSquash with the path to your settings file as the first parameter. To do so, you can use a command prompt or terminal, and type something like:
+You can run the examples proposed in this section by copying their contents to a text file, saving it wherever you like, and then launching PackSquash with the path to your options file as the first parameter. To do so, you can use a command prompt or terminal.
+
+On Windows, you can open a command prompt by following [these instructions](https://www.wikihow.com/Open-the-Command-Prompt-in-Windows), and then type a command like this (please remember to replace the example paths with the appropriate ones):
 
 ```
-packsquash C:\path\to\your\settings\file.toml
+"C:\path\to\your\packsquash\executable\packsquash.exe" "C:\path\to\your\settings\file.toml"
 ```
 
-Alternatively, if you don't like using ugly text-only interfaces and are on Windows, you can create a shortcut that does this for you, or drag and drop the file to the executable.
+Alternatively, if you don't like to type commands in the Windows command prompt, you can create a shortcut that does this for work for you, or drag and drop the file to the executable. Keep in mind that doing so might complicate troubleshooting, as the PackSquash window will be immediately closed if something goes wrong, and you won't be able to see the error messages that PackSquash has shown.
 
 Of course, you are free (and even encouraged!) to modify these examples to suit your needs better, or even create your own option files from scratch.
 
