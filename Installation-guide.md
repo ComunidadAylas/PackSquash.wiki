@@ -15,7 +15,7 @@ Moreover, macOS and Linux AArch64 support is limited to a best-effort: PackSquas
 
 PackSquash needs GStreamer libraries to function, and those will very likely not be installed on your system. Therefore, **it may not work properly the first time you use it on your computer, showing errors that point to missing libraries when you launch it or when it tries to process audio files**. Once these libraries are installed properly, you should be able to run PackSquash fine no matter where it is located on your filesystem.
 
-PackSquash also requires some explicit configuration to be done before running, to know what pack to optimize and how. This is done via [options files](https://github.com/ComunidadAylas/PackSquash/wiki/Options-files), which can be written in separate text files or be directly fed into the PackSquash standard input stream.
+PackSquash also requires some explicit configuration to be done it does anything, to know what pack to optimize and how. This is done via [options files](https://github.com/ComunidadAylas/PackSquash/wiki/Options-files), which can be written in separate text files or be directly fed into the PackSquash standard input stream.
 
 In order to get PackSquash running, please follow the instructions below for your operating system.
 
