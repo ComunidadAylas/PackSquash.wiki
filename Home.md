@@ -1,3 +1,3 @@
-This wiki documents relevant information about using PackSquash.
+This wiki documents relevant information about PackSquash and pack authoring.
 
-Use the "Pages" list on the right to select the topic you are interested in.
+Please select the topic you want to know more about in the side menu.
