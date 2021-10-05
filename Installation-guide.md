@@ -1,18 +1,23 @@
-You can install PackSquash on a device you have control of. Alternatively, if your pack lives in a GitHub repository and you only want to integrate PackSquash in a GitHub Actions workflow, you may use [its GitHub Action](#on-a-github-actions-workflow).
+You can install PackSquash on a device you have control of. The instructions to do so are detailed in the sections below.
 
-# On your device
+Alternatively, if your pack lives in a GitHub repository, you can use [the official PackSquash action](https://github.com/marketplace/actions/packsquash), which makes it much easier to squash your packs in a GitHub Actions workflow environment.
 
+# Prerrequisites
 Before you begin, please note that **the pre-built executables and packages only work with these platforms**:
 
-- **Windows** for x64 CPUs (64-bit PC edition).
+- **Windows** for x64 CPUs (64-bit PC).
 - **Linux** for x64 and AArch64/ARM64 CPUs.
 - **macOS** for Intel-based Macs (with a x64 CPU). Devices based on Apple Silicon, which use ARM CPUs, should be compatible via Rosetta 2 emulation.
 
 Moreover, macOS and Linux AArch64 support is limited to a best-effort: PackSquash is known to build successfully, and even passes all automated tests in the case of macOS, but those platforms lack hands-on testing on the computer of a repository maintainer. If you need support for other architectures (e.g. MIPS, 32-bit x86), operating systems (e.g. BSD variants, Android) or even less common standard C library implementations (e.g. musl) you will have to build PackSquash from source yourself. Fortunately, [Cargo](https://doc.rust-lang.org/cargo/index.html) should make this relatively easy if you have the know-how. If you think that your platform is relevant enough to be supported by PackSquash, feel free to submit a PR with GitHub Actions support for it.
 
-You should also be warned that PackSquash needs GStreamer libraries to function, and those will very likely not be installed on your system. Therefore, **PackSquash may not work properly the first time you use it on your computer, showing errors that point to missing libraries when you launch it or when it tries to process audio files**. Once these libraries are installed properly, you should be able to run PackSquash fine no matter where it is located on your filesystem.
+# Installation instructions
 
-In order to get PackSquash running fine, please follow the instructions below for your operating system.
+PackSquash needs GStreamer libraries to function, and those will very likely not be installed on your system. Therefore, **it may not work properly the first time you use it on your computer, showing errors that point to missing libraries when you launch it or when it tries to process audio files**. Once these libraries are installed properly, you should be able to run PackSquash fine no matter where it is located on your filesystem.
+
+PackSquash also requires some explicit configuration to be done before running, to know what pack to optimize and how. This is done via [options files](https://github.com/ComunidadAylas/PackSquash/wiki/Options-files), which can be written in separate text files or be directly fed into the PackSquash standard input stream.
+
+In order to get PackSquash running, please follow the instructions below for your operating system.
 
 ## Windows
 
@@ -23,7 +28,7 @@ In order to get PackSquash running fine, please follow the instructions below fo
 ```
 %GSTREAMER_1_0_ROOT_MINGW_X86_64%bin
 ```
-5. Now you can run the executable you downloaded on step 1 from a command prompt, shortcut, script or whatever you want.
+5. Now you can run the executable you downloaded on step 1. **However, for the executable to actually do something useful with your pack, it is necessary to pass it some options, which are usually contained in a separate text file**. Please check out the [options file documentation](https://github.com/ComunidadAylas/PackSquash/wiki/Options-files) for more details, which includes examples you can use as templates for your own configuration.
 
 If you are not sure how to do step 4, please follow these instructions:
 
@@ -77,7 +82,3 @@ If you're a user of a Linux distro that falls in this category, feel free to add
 $ brew install gstreamer gst-plugins-base gst-plugins-good gst-plugins-bad
 ```
 3. Now you should be ready to run PackSquash from a terminal. Remember that your user needs permission to run the PackSquash executable you downloaded in step 1 (you can give such permission with the `chmod +x (executable path)` command).
-
-# On a GitHub Actions workflow
-
-Please check out the [official PackSquash action](https://github.com/marketplace/actions/packsquash), which makes it much easier to squash your packs in this environment.
