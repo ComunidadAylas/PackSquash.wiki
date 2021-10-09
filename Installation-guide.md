@@ -23,7 +23,7 @@ In order to get PackSquash running, please follow the instructions below for you
 
 1. Download the pre-built executable for Windows from the [releases page](https://github.com/ComunidadAylas/PackSquash/releases) (or build one yourself, if you know what you are doing).
 2. Download the 1.18.0 GStreamer runtime installer (MinGW) from its official source, [here](https://gstreamer.freedesktop.org/data/pkg/windows/1.18.4/mingw/gstreamer-1.0-mingw-x86_64-1.18.4.msi). If Windows tells you that it doesn't recognize the installer as a trusted application, and you aren't sure of what you should do, disregard the warning (you may need to click on a text labeled _More Information_ or similar) and execute it anyway. If you understand what a hash is and don't trust HTTPS to validate that you've received the intended installer, you can compare the SHA256 hash of the installer you downloaded with the [official](https://gstreamer.freedesktop.org/data/pkg/windows/1.18.4/mingw/gstreamer-1.0-mingw-x86_64-1.18.4.msi.sha256sum).
-3. Run the installer, and select a **complete install** (this option installs libraries that PackSquash doesn't use, but it will definitely have you covered if a future version needs to use more libraries).
+3. Run the installer. Make sure to select a **complete install** when prompted (this option installs libraries that PackSquash doesn't use, but it will definitely have you covered if a future version needs to use more libraries).
 4. When the installation finishes, you will need to add the following text to the contents of your `Path` user variable, as it is:
 ```
 %GSTREAMER_1_0_ROOT_MINGW_X86_64%bin
