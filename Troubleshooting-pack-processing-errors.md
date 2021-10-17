@@ -1,37 +1,71 @@
-PackSquash strives to be correct and robust, handling every pack as it should according to technical standards and conventions. However, that doesn't mean that errors can't occur while processing pack files due to various reasons. This wiki page lists pack processing errors that, while not being caused by a defect in PackSquash, may nonetheless happen to you, along with their meaning, probable causes and possible solutions.
+PackSquash strives to be correct and robust, handling every pack as it should according to technical standards and conventions. However, that doesn't mean that errors can't occur while processing pack due to various reasons. This wiki page describes pack processing errors that, while not being caused by a defect in PackSquash, may nonetheless happen to you, along with their meaning, probable causes and possible solutions.
 
-When a pack file processing error happens, recent PackSquash versions (from v0.3.0 onwards) print a error message to the standard error stream that starts with an exclamation mark (!), in the following format, and halt the generation of the pack ZIP file with another error message (otherwise, if it did not halt, there would be missing assets that may break your pack):
+Of course, if you have found an error that you believe that may be common and is not in this list, or a defect in how PackSquash deals with valid packs, please open an issue so this list may be updated, or the PackSquash bug fixed.
+
+## Types and characteristics of pack processing errors
+
+In recent PackSquash versions (from v0.3.0 onwards), there are two types of pack processing errors: those that occur while processing a pack file, and those that occur while a pack file is not being processed (usually, when the result ZIP file is being generated). When such errors happen, PackSquash prints error messages to the standard error stream that start with an exclamation mark (!), and halts the generation of the pack ZIP file (otherwise, PackSquash would risk outputting a pack ZIP file in an inconsistent state).
+
+When a pack file processing error happens, an error message like this is shown. Note the relative pack file path at the beginning, followed by a textual description of what went wrong when processing that file:
 
 ```
 ! assets/minecraft/textures/blocks/block.png: PNG decode error: invalid signature
 ```
 
-Of course, if you have found an error that you believe that may be common and is not in this list, or a defect in how PackSquash deals with valid packs, please open an issue so this list may be updated, or the PackSquash bug fixed.
+The other type of pack processing errors output similar error messages, but they substitute the path shown above with a textual description of the phase where the error occurred.
 
-## `PNG decode error: invalid signature`
-### Meaning
+## Common pack processing errors
+
+### `PNG decode error: invalid signature`
+#### Meaning
 PackSquash couldn't find the signature bytes (i.e. data) that mark a PNG file as being encoded in the PNG format.
 
-### Probable causes
+#### Probable causes
 * The file is not an actual PNG image. For instance, the file could be a JPEG image, but with its extension changed to `.png`. Although many image viewers will automatically detect the image type and display it without problems, PackSquash and Minecraft are **only** able to deal with PNG files. You can check whether an image is encoded in PNG by opening it with a PNG file manipulation program, using a website like [checkfiletype.com](https://checkfiletype.com/), running the Unix `file` command on it, or any other method you prefer.
 * If the file is indeed a PNG image, it is corrupt, or encoded in a very unconventional way.
 
-### Possible solutions
+#### Possible solutions
 * Re-export the image to PNG with a program that generates known-good PNG files.
 
 
-## `Pack processing error: Error while performing a ZIP file operation: ZIP file timestamp error: Invalid stick parity bit. Did the system ID or PackSquash build change?`
+### `Pack processing error: Error while performing a ZIP file operation: ZIP file timestamp error: Invalid stick parity bit. Did the system ID or PackSquash build change?`
 ### Meaning
 The options allow PackSquash to reuse previously generated ZIP files, and while reading such a ZIP file to set up the cache it found that the some timestamp metadata it contains is invalid.
 
-### Probable causes
+#### Probable causes
 * As the error message points out, maybe the system identifier was changed, or you have updated or downgraded PackSquash. Any of these circumstances may end up generating a different encryption key for the timestamp metadata, and this renders the timestamps unreadable. The system identifier may change if you use PackSquash in different environments, or certain system changes are done. You can read the [system identifiers documentation](https://github.com/ComunidadAylas/PackSquash/wiki/Generated-ZIP-file-reuse-feature-design#system-identifiers) for more details.
 * Some ZIP obfuscation options were changed, and those changes rendered the ZIP file unable to be read back as expected.
 * The ZIP file has been modified by an external program, and the timestamp metadata can no longer be reliably used by PackSquash.
 
-### Possible solutions
+#### Possible solutions
 * Make sure that the system identifier is kept constant across executions: do not optimize a pack with the same ZIP file across different devices, do not perform any action that may change the system identifier of your device, and discard any generated ZIP files if you update or downgrade PackSquash. If you need to use the same pack across different devices, you will need to set the `PACKSQUASH_SYSTEM_ID` environment variable to a fixed value on all of them, so they share the same system identifier, providing the PackSquash version is the same. Please read the [system identifiers documentation](https://github.com/ComunidadAylas/PackSquash/wiki/Generated-ZIP-file-reuse-feature-design#system-identifiers) for more details.
 * If the ZIP file was modified by an external program, make sure it is no longer modified, and discard the ZIP file.
 * Revert any modifications to the options that may have changed how the ZIP file is generated.
 * Move, rename or delete the generated ZIP file, so PackSquash no longer can use it as a cache and will generate a ZIP file from scratch. This will not necessarily prevent this error from happening in the future, however. Changing the output ZIP file path to another value also has the same effect.
 * Avoid using the cache feature, by changing the appropriate options. This will trivially avoid this error, but the performance hit can be huge.
+
+### `GStreamer error message (more info with GST_DEBUG): Your GStreamer installation is missing a plug-in.`
+#### Meaning
+PackSquash tried to process an audio file using the GStreamer library, but the library notified that such operation could not continue because there are missing installation components.
+
+#### Probable causes
+* The GStreamer components PackSquash requires (more precisely, plugins) were not correctly installed.
+
+#### Possible solutions
+* Reinstall GStreamer following the [installation guide](https://github.com/ComunidadAylas/PackSquash/wiki/Installation-guide). Make sure you follow the instructions to the letter, especially the steps related to GStreamer installation.
+
+### `Pack processing error: Error while performing a ZIP file operation: I/O error: Access Denied Error. (os error 5)`
+#### Meaning
+While writing the result ZIP file to the filesystem, a Windows API call returned a [`ERROR_ACCESS_DENIED` error code](https://docs.microsoft.com/en-us/openspecs/windows_protocols/ms-erref/18d8fbe8-a967-4f1c-ae50-99ca8e491d2d). The precise error message might change depending on the operating system version, regional configuration and whether an external program is performing [DLL injection](https://en.wikipedia.org/wiki/DLL_injection) on the PackSquash process to [detour](https://github.com/microsoft/Detours) the API calls used (this is usually done by antivirus, DRM and anticheat software, and by malware).
+
+On POSIX-like operating systems (for example, Linux and macOS) the equivalent error has a [different numeric code](https://github.com/torvalds/linux/blob/d999ade1cc86cd2951d41c11ea769cb4452c8811/include/uapi/asm-generic/errno-base.h#L17), and software that intrusively modifies the operation of other software is different and much less prevalent. This means that on these platforms the last parts of the message will be radically different, and that information related to external software intrusions is less relevant.
+
+#### Probable causes
+* Your operating system user does not have enough permission in the folder where the output ZIP file would be to write and modify the folder itself and the files contained within it.
+* External software is modifying the usual operation of the OS API calls used. As mentioned above, the most likely culpirits are antivirus, DRM and anticheat software, and malware.
+
+#### Possible solutions
+* Make sure that your operating system user has enough permissions in the folder where you want to store the ZIP file generated by PackSquash.
+* Remove any malware from your device.
+* Temporarily disable or uninstall antivirus, DRM and/or anticheat software that is installed. If you manage to pinpoint the problem to a particular piece of external software, please contact its authors so they can fix this likely undesired effect of their detours. Alternatively, you can also contact the PackSquash developers, so they can initiate the corresponding due process for you, and at least document the problems with such software.
+* Repeatedly change the output file path in the PackSquash options file to another folder until you find one that works.
