@@ -54,7 +54,7 @@ PackSquash tried to process an audio file using the GStreamer library, but the l
 #### Possible solutions
 * Reinstall GStreamer following the [installation guide](https://github.com/ComunidadAylas/PackSquash/wiki/Installation-guide). Make sure you follow the instructions to the letter, especially the steps related to GStreamer installation.
 
-### `Pack processing error: Error while performing a ZIP file operation: I/O error: Access Denied Error. (os error 5)`
+### `Pack processing error: Error while performing a ZIP file operation: I/O error: Access is denied. (os error 5)`
 #### Meaning
 While writing the result ZIP file to the filesystem, a Windows API call returned a [`ERROR_ACCESS_DENIED` error code](https://docs.microsoft.com/en-us/openspecs/windows_protocols/ms-erref/18d8fbe8-a967-4f1c-ae50-99ca8e491d2d). The precise error message might change depending on the operating system version, regional configuration and whether an external program is performing [DLL injection](https://en.wikipedia.org/wiki/DLL_injection) on the PackSquash process to [detour](https://github.com/microsoft/Detours) the API calls used (this is usually done by antivirus, DRM and anticheat software, and by malware).
 
