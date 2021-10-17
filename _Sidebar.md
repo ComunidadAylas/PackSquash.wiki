@@ -4,6 +4,7 @@
 
 ### Using PackSquash effectively
 * [Troubleshooting pack processing errors](https://github.com/ComunidadAylas/PackSquash/wiki/Troubleshooting-pack-processing-errors)
+* [Tips and resources for pack authoring](https://github.com/ComunidadAylas/PackSquash/wiki/Tips-and-resources-for-pack-authoring)
 
 ### Advanced topics
 * [Integrating PackSquash with your application](https://github.com/ComunidadAylas/PackSquash/wiki/Integrating-PackSquash-with-your-application)
