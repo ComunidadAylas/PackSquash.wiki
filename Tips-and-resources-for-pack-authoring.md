@@ -1,4 +1,4 @@
-PackSquash strives to optimize your packs substantially, but it can't make packs for you. It's your responsibility to use it with packs that work with Minecraft in the first place, and also make them _correct_ according to what you want to achieve, as PackSquash can't read your mind.
+PackSquash strives to optimize your packs substantially, but it can't make packs for you. It's your responsibility to use it with packs that work with Minecraft in the first place, and also make them _correct_ according to what you want to achieve, as PackSquash can't read your mind (yet?).
 
 To assist you in that endeavor, this page contains helpful tidbits of information that are meant to improve your already existing pack authoring workflows and, in general, help you get the most out of your resources, your ideas, Minecraft and PackSquash.
 
