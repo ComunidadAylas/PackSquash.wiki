@@ -21,7 +21,7 @@ A good way to improve on this situation is to ask yourself the following questio
 - In what format should I write or do something?
 - What are the implications of choosing one way of doing something with this file over another ways?
 
-It is also helpful to approach the whole pack authoring process with [critical thinking](https://en.wikipedia.org/wiki/Critical_thinking). Avoid being _spoon-fed_ concrete solutions to what you want to achieve without understanding them, as understanding is eventually required to move forward in an efficient and satisfactory way.
+It is useful to approach the whole pack authoring process with [critical thinking](https://en.wikipedia.org/wiki/Critical_thinking). Avoid being _spoon-fed_ concrete solutions to what you want to achieve without understanding them, as understanding is eventually required to move forward in an efficient and satisfactory way.
 
 A good starting point to know more about Minecraft packs is the [Minecraft Wiki](https://minecraft.fandom.com/wiki/Minecraft_Wiki) and its articles about [resource packs](https://minecraft.fandom.com/wiki/Resource_Pack) and [data packs](https://minecraft.fandom.com/wiki/Data_pack).
 
