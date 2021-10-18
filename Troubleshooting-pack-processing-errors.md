@@ -64,7 +64,7 @@ PackSquash couldn't find the signature bytes (i.e. data) that mark a PNG file as
 A PNG image has a resolution too wide or high for PackSquash, according to the configured [`maximum_width_and_height`](https://github.com/ComunidadAylas/PackSquash/wiki/Options-files#maximum_width_and_height) option.
 
 #### Probable causes
-* The image exceeds the width and height limit configured in the options file.
+* The image exceeds the configured width and height limit.
 * The image is corrupt.
 
 #### Possible solutions
