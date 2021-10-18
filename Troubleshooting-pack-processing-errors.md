@@ -70,7 +70,7 @@ A PNG image has a resolution too wide or high for PackSquash, according to the c
 #### Possible solutions
 * Reduce the resolution of the affected image with a suitable image manipulation program, so that its width and height fall under the limit. Minecraft avoids referencing raw pixel coordinates and offsets in resource pack files, but be careful to also update files that do not and therefore might be sensitive to the resolution change, like a custom shader.
 * Increase the value of the [`maximum_width_and_height`](https://github.com/ComunidadAylas/PackSquash/wiki/Options-files#maximum_width_and_height) option for the affected file. However, you should be aware that doing so has some drawbacks, including potentially making your pack not work on certain devices. Please read the documentation of the referenced option for more information.
-* Check that other image manipulation programs can open the file.
+* Check that other image manipulation programs can open the file, and if not restore a known-good backup of the file.
 
 
 ### `Pack processing error: Error while performing a ZIP file operation: ZIP file timestamp error: Invalid stick parity bit. Did the system ID or PackSquash build change?`
