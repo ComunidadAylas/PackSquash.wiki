@@ -35,7 +35,7 @@ You can watch the Minecraft logs by opening the game output window as explained 
 
 ## 🗂️ Use a version control system, even if you work alone
 
-[Version control systems](https://betterexplained.com/articles/a-visual-guide-to-version-control/) (VCS) are prevalent in the software engineering industry, in part due to the complex nature of computer code and the need for automation and efficient software configuration management processes. However, such systems are also used in less technical applications, like cloud office suites (think in Google Docs), wikis and blogs.
+[Version control systems](https://betterexplained.com/articles/a-visual-guide-to-version-control/) (VCS) are prevalent in the software engineering industry, in part due to the complex nature of computer code and the need for automation in software configuration management processes. However, such systems are also used in less technical applications, like cloud office suites (think in Google Docs), wikis and blogs.
 
 Namely, using a version control system provides benefits for pack authoring such as the following:
 
