@@ -43,7 +43,7 @@ Namely, using a version control system provides benefits for pack authoring such
 - Ability to track what change caused a problem or effect in your pack.
 - Implicit backups: if you do something that breaks your pack, a VCS allows to easily restore a previous known-good version. Also, in the most common VCS deployments, the pack data is stored in several places and over different computers.
 - They associate textual descriptions to change sets, making it easier to dig into the rationale and thought process that motivated a certain change.
-- VCS are at the heart of other productivity software. For example, by using Git and GitHub, you can take advantage of GitHub Action workflows to automatically optimize your pack on the cloud via the [PackSquash GitHub action](https://github.com/ComunidadAylas/PackSquash-action).
+- VCS are at the heart of other productivity software. For example, by using Git and GitHub, you can take advantage of GitHub Actions workflows to automatically optimize your pack on the cloud via the [PackSquash GitHub action](https://github.com/ComunidadAylas/PackSquash-action).
 - They streamline processes that otherwise you would have to do manually, arguably in a worse, less consistent and less tidy way.
 
 In fact, due to these benefits, knowledgeable, professional and/or productivity-focused pack authors tend to use version control systems. They are also widely used in the game industry, with engines such as [Unity](https://docs.unity3d.com/Manual/VersionControl.html) or [Unreal](https://docs.unrealengine.com/4.27/en-US/Basics/SourceControl/) having built-in support for them.
