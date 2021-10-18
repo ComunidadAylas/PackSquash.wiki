@@ -61,7 +61,7 @@ PackSquash couldn't find the signature bytes (i.e. data) that mark a PNG file as
 ### `PNG decode error: image width exceeds user limit`
 ### `PNG decode error: image height exceeds user limit`
 #### Meaning
-A PNG image has a resolution too wide or high for PackSquash, according to the configured [`maximum_width_and_height`](https://github.com/ComunidadAylas/PackSquash/wiki/Options-files#maximum_width_and_height) option.
+A PNG image has a resolution too wide or high for PackSquash, according to the value of the [`maximum_width_and_height`](https://github.com/ComunidadAylas/PackSquash/wiki/Options-files#maximum_width_and_height) option.
 
 #### Probable causes
 * The image exceeds the configured width and height limit.
