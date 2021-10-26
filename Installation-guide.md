@@ -63,7 +63,7 @@ After the previous command completes successfully, installing PackSquash and its
 
 If everything goes fine, you can then run PackSquash by using the `packsquash` command.
 
-Otherwise, if some dependency can't be satisfied, check that you are not using a distribution that is too old (only distros whose system components are as old or newer than whatever comes with the latest stable Debian release are guaranteed to work), or has renamed some packages.
+Otherwise, if some dependency can't be satisfied, check that you are not using a distribution that is too old (the builds are targeted for the latest stable Debian release, and should work on distros that ship newer, but compatible versions of packages), or has renamed some packages.
 
 If the packages were renamed, or for some reason you don't want to use the APT repository, please proceed as if you were using [other distro](#other-distros).
 
