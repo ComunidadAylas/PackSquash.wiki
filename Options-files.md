@@ -166,7 +166,7 @@ work_around_minecraft_quirks = ['grayscale_images_gamma_miscorrection', 'java8_z
 
 PackSquash supports pack files that are only consumed by certain Minecraft mods, but, in the interest of optimizing packs as much as possible, by default it assumes that mod-specific files will not be used by the game, and as such discards (skips) them from the generated ZIP file. This will break your pack unless you tell PackSquash about the involved mods via this option, whose value is a comma-separated list of mod identifiers. The following mods are supported:
 
-* `OptiFine`: allows PackSquash to process Java properties files (`.properties`) and Custom Entity Model files (`.jem` and `.jpm`).
+* `OptiFine`: allows PackSquash to process the Java properties files used by several of its features (`.properties`), and Custom Entity Model files (`.jem` and `.jpm`).
 
 Example:
 
@@ -183,7 +183,7 @@ allow_mods = ['OptiFine']
 
 Under some circumstances, the `pack.png` pack icon won't be shown in the Minecraft UI, even if it is present. Therefore, skipping it will save space without any side effects if the pack is to be used only under these circumstances. If this option is set to  `true`, the `pack.png` file that contains the pack icon will not be added to the generated ZIP file.
 
-As of Minecraft 1.16.3, pack icons are not shown for server resource packs.
+In all Minecraft versions where this was tested, which include 1.16.3 and 1.17.1, pack icons are not shown for server resource packs.
 
 Example:
 
@@ -427,7 +427,7 @@ sampling_frequency = 44100
 
 Sets the in-game pitch shift coefficient that will result in the audio being played back at its original speed, affecting the perceived pitch and tempo. This coefficient is specified as an argument to the [`playsound`](https://minecraft.gamepedia.com/Commands/playsound#Arguments) command and in other places where Minecraft accepts a sound pitch number. For values smaller than 1, the audio stored in the generated ZIP file will be sped up, so it has less duration and the generated file is smaller. Conversely, for values larger than 1, the audio file will be slowed down, be longer and thus bigger. A value that is exactly one does not modify the audio.
 
-Changing the sampling frequency is a better way to save space than using this option, and the effect on audio quality and file size that this option has is similar to lowering or increasing the sampling rate by the same factor. However, because this option requires the playback to be pitch shifted to sound at the original speed, its value can be used as a shared secret, which can slown down ripping attempts. Nevertheless, the offered protection is weak: there is a theoretical maximum of 2<sup>30</sup> keys (i.e. 32-bit IEEE 754 floating point numbers in (0, 2], the interval accepted by Minecraft), which by itself is not difficult to brute force, and further practical considerations reduce the key space significantly. Also, for people who have the know-how, it is not difficult to get the exact value used and bypass brute force.
+Changing the sampling frequency is a better way to save space than using this option, and the effect on audio quality and file size that this option has is similar to lowering or increasing the sampling rate by the same factor. However, because this option enforces the sound playback to be pitch shifted for it to sound right, this coefficient can be used as a shared secret, which can slown down ripping attempts. Nevertheless, the offered protection is weak: there is a theoretical maximum of 2<sup>30</sup> keys (i.e. 32-bit IEEE 754 floating point numbers in (0, 2], the interval accepted by Minecraft), which by itself is not difficult to brute force, and further practical considerations reduce the key space significantly.
 
 Example:
 
