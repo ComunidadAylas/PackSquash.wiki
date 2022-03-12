@@ -116,4 +116,4 @@ On POSIX-like operating systems (for example, Linux and macOS) the equivalent er
 * Repeatedly change the value of the output file path option to another folder until you find one that works.
 * Remove any malware from your device.
 * Temporarily disable or uninstall antivirus, DRM and/or anticheat software that is installed. If you manage to pinpoint the problem to a particular piece of external software, please contact its authors so they can fix this likely undesired effect of their hooks. Alternatively, you can also contact the PackSquash developers, so they can initiate the corresponding due process for you, and at least document the problems with such software (but keep in mind that PackSquash will not fix other programs).
-    - An user reported that a certain version of the Avast antivirus caused this error. This incident is being investigated.
+    - An user reported that a certain version of the Avast antivirus caused this error.
