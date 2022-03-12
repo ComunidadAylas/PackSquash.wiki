@@ -77,6 +77,8 @@ A PNG image has a resolution too wide or high for PackSquash, according to the v
 #### Meaning
 The options allow PackSquash to reuse previously generated ZIP files, and while reading such a ZIP file to set up the cache, it found that some timestamp metadata it contains is invalid.
 
+From PackSquash v0.3.1 onwards, this error can no longer happen because its cause is automatically corrected, after showing the following warning: `The previous ZIP file could not be read. It will not be used to speed up processing. Was the file last modified by PackSquash? Cause: ZIP file timestamp error: Invalid stick parity bit. Did the system ID or PackSquash build change?`.
+
 #### Probable causes
 * As the error message points out, maybe the system identifier was changed, or you have updated or downgraded PackSquash. Any of these circumstances may end up generating a different encryption key for the timestamp metadata, and this renders the timestamps unreadable. The system identifier may change if you use PackSquash in different environments or certain system changes are done. You can read the [system identifiers documentation](https://github.com/ComunidadAylas/PackSquash/wiki/Generated-ZIP-file-reuse-feature-design#system-identifiers) for more details.
 * Some ZIP obfuscation options were changed, and those changes rendered the ZIP file unable to be read back as expected.
@@ -88,6 +90,7 @@ The options allow PackSquash to reuse previously generated ZIP files, and while 
 * Revert any modifications to the options that may have changed how the ZIP file is generated.
 * Move, rename or delete the generated ZIP file, so PackSquash no longer can use it as a cache and will generate a ZIP file from scratch. This will not necessarily prevent this error from happening in the future, however. Changing the output ZIP file path to another value also has the same effect.
 * Avoid using the cache feature by changing the appropriate options. This will trivially avoid this error, but the performance hit can be huge.
+* Update PackSquash to v0.3.1 or newer. More recent PackSquash versions handle this error by themselves, ignoring the previous ZIP file.
 
 
 ### `GStreamer error message (more info with GST_DEBUG): Your GStreamer installation is missing a plug-in.`
