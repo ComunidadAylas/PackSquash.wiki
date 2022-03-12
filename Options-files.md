@@ -195,7 +195,7 @@ automatic_asset_types_mask_detection = true
 PackSquash supports pack files that are only consumed by certain Minecraft mods, but, in the interest of optimizing packs as much as possible, it assumes that mod-specific files will not be used by the game by default and discards (skips) them from the generated ZIP file. This will break your pack unless you tell PackSquash about the involved mods via this option, whose value is a comma-separated list of mod identifiers. The following mods are supported:
 
 * `OptiFine`: adds support for Java properties files used by several of its features (`.properties`) and Custom Entity Model files (`.jem`, `.jemc`, `.jpm`, and `.jpmc`).
-* `Minecraft Transit Railway 3`: adds support for Blockbench modded entity model projects for custom train models (`.bbmodel` and `.bbmodelc`), in the `mtr` asset namespace.
+* `Minecraft Transit Railway 3`: adds support for Blockbench modded entity model projects for custom train models (`.bbmodel` and `.bbmodelc`) in the `mtr` asset namespace.
 
 Example:
 
@@ -406,6 +406,8 @@ Of course, different file types require different options. PackSquash will detec
 
 ### Audio files
 You can customize how PackSquash transcodes the audio files of a pack via the following [key and value pairs](https://toml.io/en/v0.5.0#keyvalue-pair).
+
+<sub><sup>These options are only supported if PackSquash was compiled with support for audio transcoding, which always is the case if you use a PackSquash build downloaded from this repository. When support for audio transcoding is compiled out, only Ogg files will be accepted, and they will just be copied over.</sup></sub>
 
 #### `transcode_ogg`
 **Type**: [Boolean](https://toml.io/en/v0.5.0#boolean)
