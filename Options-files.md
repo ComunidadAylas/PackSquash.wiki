@@ -489,7 +489,7 @@ minify_json = false
 
 **Default value**: `true`
 
-If this option is set to `true`, PackSquash will delete known-superfluous keys from JSON files, like credits added by pack authoring tools, that are completely ignored by Minecraft. This improves privacy and space savings. On the contrary, when set to `false`, those keys will be left as-is in the JSON file.
+If this option is set to `true`, PackSquash will delete known-superfluous keys from JSON files, like credits or metadata added by pack authoring tools, that are completely ignored by Minecraft. This improves privacy and space savings. On the contrary, when set to `false`, those keys will be left as-is in the JSON file.
 
 Example:
 
