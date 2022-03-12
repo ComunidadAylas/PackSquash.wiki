@@ -419,9 +419,9 @@ channels = 2
 
 **Default value**: `32000`
 
-Specifies the sampling frequency (i.e., number of samples per second) to which the input audio file will be resampled (in Hertz, Hz).
+Specifies the sampling frequency (i.e., number of samples per second) to which the input audio file will be resampled (in Hertz, Hz). If this frequency is higher than the sampling frequency of the input audio file, the resampling will be skipped to avoid wasting space with redundant samples.
 
-As per the [Nyquist-Shannon theorem](https://en.wikipedia.org/wiki/Nyquist%E2%80%93Shannon_sampling_theorem), for a given sampling frequency of 𝑥 Hz, only frequencies up to 𝑥 ÷ 2 Hz can be recreated without aliasing artifacts, in general. Human speech typically employs frequencies up to 6 kHz, so a sampling frequency of 12 kHz saves space while still providing acceptable audio quality. However, other sounds (e.g., music) have a broader frequency spectrum, up to 20 kHz (generally accepted upper limit of the human hearing range). Therefore, in any case, a frequency greater than 40 kHz (or 44.1 kHz, due to technical reasons) is wasteful for encoding audio that will be heard by humans and is not meant to be edited any further. The default value, 32000 Hz, is meant to sound faithful to original sounds that have a wide frequency spectrum while still sounding vanilla-like andproviding significant savings.
+As per the [Nyquist-Shannon theorem](https://en.wikipedia.org/wiki/Nyquist%E2%80%93Shannon_sampling_theorem), for a given sampling frequency of 𝑥 Hz, only frequencies up to 𝑥 ÷ 2 Hz can be recreated without aliasing artifacts, in general. Human speech typically employs frequencies up to 6 kHz, so a sampling frequency of 12 kHz saves space while still providing acceptable audio quality. However, other sounds (e.g., music) have a broader frequency spectrum, up to 20 kHz (the generally accepted upper limit of the human hearing range). Therefore, in any case, a frequency greater than 40 kHz (or 44.1 kHz, due to technical reasons) is wasteful for encoding audio that will be heard by humans and is not meant to be edited any further. The default value, 32000 Hz, is meant to sound faithful to vanilla sounds that have a wide frequency spectrum while still providing significant savings.
 
 Example:
 
