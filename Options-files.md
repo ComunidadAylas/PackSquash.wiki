@@ -48,6 +48,8 @@
 		- [`strip_legacy_language_bom`](#strip_legacy_language_bom)
 	- [Properties files](#properties-files)
 		- [`minify_properties`](#minify_properties)
+	- [Custom files](#custom-files)
+		- [`force_include`](#force_include)
 - [Examples](#examples)
 	- [Basic options file](#basic-options-file)
 	- [Complex options file](#complex-options-file)
@@ -629,6 +631,22 @@ Example:
 minify_properties = false
 ```
 
+### Custom files
+Any unknown pack file can be marked as a custom file with the following [key and value pairs](https://toml.io/en/v0.5.0#keyvalue-pair), making it possible to customize how PackSquash deals with files that would otherwise be inevitably skipped. Please be mindful that **this feature does not substitute proper support** for files that are read by the game: if you are using it to work around such a missing feature, please let us know by opening an issue or getting in touch over Discord. Custom file options are ignored for files that belong to any known type.
+
+#### `force_include`
+**Type**: [Boolean](https://toml.io/en/v0.5.0#boolean)
+
+**Default value**: `false`
+
+If `true`, the custom file will be copied to the generated ZIP file as-is, without any specific optimizations. A `false` value explicitly asks for the default behavior of skipping the file.
+
+Example:
+
+```toml
+force_include = true
+```
+
 ## Examples
 
 You can run the examples proposed in this section by copying their contents to a text file, saving it wherever you like, and then launching PackSquash with the path to your options file as the first parameter. To do so, you can use a command prompt or terminal.
@@ -722,4 +740,11 @@ strip_legacy_language_bom = false
 # Don't minify properties files
 ['**/*.properties']
 minify_properties = false
+
+# Include copyright and authorship information files in any directory.
+# More information:
+# https://www.gnu.org/prep/maintain/html_node/License-Notices.html
+# https://www.gnu.org/prep/maintain/html_node/Recording-Contributors.html
+['**/{COPYING,AUTHORS}']
+force_include = true
 ```
