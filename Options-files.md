@@ -43,6 +43,9 @@
 		- [`skip_alpha_optimizations`](#skip_alpha_optimizations)
 	- [Shader files](#shader-files)
 		- [`minify_shader`](#minify_shader)
+	- [Legacy language files](#legacy-language-files)
+		- [`minify_legacy_language`](#minify_legacy_language)
+		- [`strip_legacy_language_bom`](#strip_legacy_language_bom)
 	- [Properties files](#properties-files)
 		- [`minify_properties`](#minify_properties)
 - [Examples](#examples)
@@ -576,6 +579,37 @@ Example:
 minify_shader = false
 ```
 
+### Legacy language files
+You can customize how PackSquash optimizes the .lang files used in older resource packs with the following [key and value pairs](https://toml.io/en/v0.5.0#keyvalue-pair). Please note that these files are only optimized on resource packs that target Minecraft 1.12.2 or older versions unless you set [`automatic_asset_types_mask_detection`](#automatic_asset_types_mask_detection) to `false`.
+
+#### `minify_legacy_language`
+**Type**: [Boolean](https://toml.io/en/v0.5.0#boolean)
+
+**Default value**: `true`
+
+If `true`, the legacy language file will be minified: empty lines and comments will be removed. This saves space and improves parsing performance. If `false`, the file will still be validated for errors but left as-is. Line endings are normalized to Unix style (using a single LF character) no matter what.
+
+Example:
+
+```toml
+minify_legacy_language = false
+```
+
+#### `strip_legacy_language_bom`
+**Type**: [Boolean](https://toml.io/en/v0.5.0#boolean)
+
+**Default value**: `true`
+
+If `true`, the BOM in the first line of the file will be stripped. This usually saves space and avoids user confusion, as the BOM is normally introduced inadvertently, and Minecraft interprets the BOM as a part of the line. Therefore, the BOM may undesirably become part of the key of the first language string, causing it not to work or prevent a comment from being parsed as such.
+
+However, if a pack relies on the BOM being there because it refers to the first language string with a BOM, this behavior might have undesirable consequences. In such cases, set this option to `false` to leave the BOM alone.
+
+Example:
+
+```toml
+strip_legacy_language_bom = false
+```
+
 ### Properties files
 You can customize how PackSquash optimizes the .properties files of a pack with the following [key and value pairs](https://toml.io/en/v0.5.0#keyvalue-pair). Please note that these files only are processed if [`allow_mods`](#allow_mods) includes `OptiFine`.
 
@@ -678,6 +712,11 @@ skip_alpha_optimizations = true
 # Don't minify shaders
 ['**/*.{fsh,vsh}']
 minify_shader = false
+
+# Don't touch Minecraft 1.12.2 or older language files
+['**/*.lang']
+minify_legacy_language = false
+strip_legacy_language_bom = false
 
 # Don't minify properties files
 ['**/*.properties']
