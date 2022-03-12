@@ -25,10 +25,14 @@ Of course, if you find an error that you believe to be common and is not in this
 		- [Meaning](#meaning-3)
 		- [Probable causes](#probable-causes-3)
 		- [Possible solutions](#possible-solutions-3)
-	- [`Pack processing error: Error while performing a ZIP file operation: I/O error: Access is denied. (os error 5)`](#pack-processing-error-error-while-performing-a-zip-file-operation-io-error-access-is-denied-os-error-5)
+	- [`GStreamer error message (more info with GST_DEBUG): GStreamer error: negotiation problem.`](#gstreamer-error-message-more-info-with-gst_debug-gstreamer-error-negotiation-problem)
 		- [Meaning](#meaning-4)
 		- [Probable causes](#probable-causes-4)
 		- [Possible solutions](#possible-solutions-4)
+	- [`Pack processing error: Error while performing a ZIP file operation: I/O error: Access is denied. (os error 5)`](#pack-processing-error-error-while-performing-a-zip-file-operation-io-error-access-is-denied-os-error-5)
+		- [Meaning](#meaning-5)
+		- [Probable causes](#probable-causes-5)
+		- [Possible solutions](#possible-solutions-5)
 
 ## Types and characteristics of pack processing errors
 
@@ -102,6 +106,20 @@ PackSquash tried to process an audio file using the GStreamer library, but the l
 
 #### Possible solutions
 * Reinstall GStreamer following the [installation guide](https://github.com/ComunidadAylas/PackSquash/wiki/Installation-guide). Make sure you follow the instructions to the letter, especially the steps related to GStreamer installation.
+
+
+### `GStreamer error message (more info with GST_DEBUG): GStreamer error: negotiation problem.`
+#### Meaning
+The audio encoder used by PackSquash does not support the combination of channel count and sampling frequency an audio file is being transcoded to.
+
+#### Probable causes
+* An audio file is not Ogg Vorbis and was encoded with less common values for these parameters. Other audio formats might support less conventional values, but PackSquash has to convert them to Ogg Vorbis for Minecraft to read them.
+* You have recently updated PackSquash to v0.3.1, and some audio files in your pack are encoded with less common values for these parameters. Since v0.3.1, PackSquash does not change the sampling frequency of audio files whose resampling frequency is bigger than their original sampling frequency to save space. Previously, audio files were always resampled to the specified frequency, and the error was rarer because few people changed the default resampling frequency, which is well-supported by the audio encoder for mono and stereo audio.
+
+#### Possible solutions
+* Change the sampling frequency of the audio file, and maybe the `sampling_frequency` option too, until you find a combination that works well for you. Frequencies closer to the 32-48 kHz range tend to work better.
+* Upmix or downmix the audio by changing the `channels` option. Sometimes a sampling frequency is supported on stereo sounds but not on mono or vice versa. Upmixing or downmixing audio changes how Minecraft applies sound positioning effects, though.
+* If the audio file is already Ogg Vorbis, disable the `transcode_ogg` option. However, this approach might negatively affect the file size of the generated ZIP file.
 
 
 ### `Pack processing error: Error while performing a ZIP file operation: I/O error: Access is denied. (os error 5)`
