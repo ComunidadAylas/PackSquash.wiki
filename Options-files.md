@@ -46,6 +46,8 @@
 	- [Legacy language files](#legacy-language-files)
 		- [`minify_legacy_language`](#minify_legacy_language)
 		- [`strip_legacy_language_bom`](#strip_legacy_language_bom)
+	- [Command function files](#command-function-files)
+		- [`minify_command_function`](#minify_command_function)
 	- [Properties files](#properties-files)
 		- [`minify_properties`](#minify_properties)
 	- [Custom files](#custom-files)
@@ -613,6 +615,22 @@ Example:
 strip_legacy_language_bom = false
 ```
 
+### Command function files
+You can customize how PackSquash optimizes the .mcfunction files used in data packs with the following [key and value pairs](https://toml.io/en/v0.5.0#keyvalue-pair).
+
+#### `minify_command_function`
+**Type**: [Boolean](https://toml.io/en/v0.5.0#boolean)
+
+**Default value**: `true`
+
+If `true`, the command function file will be minified: empty lines and comments will be removed. This saves space and improves parsing performance. If `false`, the file will still be validated for errors but left as-is. Line endings are normalized to Unix style (using a single LF character) no matter what.
+
+Example:
+
+```toml
+minify_command_function = false
+```
+
 ### Properties files
 You can customize how PackSquash optimizes the .properties files of a pack with the following [key and value pairs](https://toml.io/en/v0.5.0#keyvalue-pair). Please note that these files only are processed if [`allow_mods`](#allow_mods) includes `OptiFine`.
 
@@ -740,6 +758,13 @@ strip_legacy_language_bom = false
 # Don't minify properties files
 ['**/*.properties']
 minify_properties = false
+
+# Don't minify an example command function.
+# Note that command functions are only accepted in data packs, and
+# data packs do not contain other file types shown throughout this
+# example file!
+['data/craftmine/functions/main.mcfunction']
+minify_command_function = false
 
 # Include copyright and authorship information files in any directory.
 # More information:
