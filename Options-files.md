@@ -735,28 +735,28 @@ minimum_bitrate = 64000
 maximum_bitrate = 128000
 
 # JSON files with comments get prettified and nothing is removed from them
-['**/*.jsonc']
+['**/*?.jsonc']
 minify_json = false
 delete_bloat_keys = false
 
 # Compress textures losslessly no matter what. Keep them small
-['**/*.png']
+['**/*?.png']
 image_data_compression_iterations = 15
 color_quantization_target = 'none'
 maximum_width_and_height = 2048
 skip_alpha_optimizations = true
 
 # Don't minify shaders
-['**/*.{fsh,vsh}']
+['**/*?.{fsh,vsh,glsl}']
 minify_shader = false
 
 # Don't touch Minecraft 1.12.2 or older language files
-['**/*.lang']
+['**/*?.lang']
 minify_legacy_language = false
 strip_legacy_language_bom = false
 
 # Don't minify properties files
-['**/*.properties']
+['**/*?.properties']
 minify_properties = false
 
 # Don't minify an example command function.
