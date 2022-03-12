@@ -14,6 +14,7 @@
 	- [`zip_compression_iterations`](#zip_compression_iterations)
 	- [`automatic_minecraft_quirks_detection`](#automatic_minecraft_quirks_detection)
 	- [`work_around_minecraft_quirks`](#work_around_minecraft_quirks)
+	- [`automatic_asset_types_mask_detection`](#automatic_asset_types_mask_detection)
 	- [`allow_mods`](#allow_mods)
 	- [`skip_pack_icon`](#skip_pack_icon)
 	- [`validate_pack_metadata_file`](#validate_pack_metadata_file)
@@ -140,7 +141,7 @@ When this option is set to `true`, PackSquash will try to automatically deduce a
 
 If you exactly know what quirks affect your pack and do not want PackSquash to come up with its own set of quirks to work around, set this option to `false`, and configure [`work_around_minecraft_quirks`](#work_around_minecraft_quirks) accordingly. Otherwise, you can leave it set to `true`.
 
-Please note that the automatic Minecraft quirks detection may validate and process the contents of the `pack.mcmeta` file, even if [`validate_pack_metadata_file`](#validate_pack_metadata_file) is set to `false`. To prevent PackSquash from validating that file, you should set both options to `false`.
+Please note that the automatic Minecraft quirks detection may validate and process the contents of the `pack.mcmeta` file, even if [`validate_pack_metadata_file`](#validate_pack_metadata_file) and [`automatic_asset_types_mask_detection`](#automatic_asset_types_mask_detection) are set to `false`. To prevent PackSquash from validating that file, these options should be all set to `false`.
 
 Example:
 
@@ -164,6 +165,23 @@ Example:
 
 ```toml
 work_around_minecraft_quirks = ['grayscale_images_gamma_miscorrection', 'java8_zip_parsing']
+```
+
+### `automatic_asset_types_mask_detection`
+**Type**: [Boolean](https://toml.io/en/v0.5.0#boolean)
+
+**Default value**: `true`
+
+By default, PackSquash will attempt to automatically deduce the appropriate set of pack files to include in the generated ZIP by checking what Minecraft versions it targets, according to the pack format version. This works fine in most circumstances and saves space if the pack contains legacy or too new files for the targeted Minecraft version, but it might be undesirable sometimes.
+
+If you want PackSquash to include every pack file it recognizes and is enabled in [`allow_mods`](#allow_mods) no matter what, set this option to `false`. Otherwise, leave it set to `true` to let it exclude files that are known to be not relevant.
+
+When this option is set to `true`, the `pack.mcmeta` file may be read and validated, even if [`validate_pack_metadata_file`](#validate_pack_metadata_file) and [`automatic_minecraft_quirks_detection`](#automatic_minecraft_quirks_detection) are set to `false`. To guarantee that file is not read no matter what, these options should be all set to `false`.
+
+Example:
+
+```toml
+automatic_asset_types_mask_detection = true
 ```
 
 ### `allow_mods`
@@ -206,7 +224,7 @@ skip_pack_icon = true
 
 This option controls whether the pack metadata file, `pack.mcmeta`, will be validated (`true`) or not (`false`). Validating this file is a good thing in most circumstances, and you should only disable this option if you are extremely concerned about performance, need to add a `pack.mcmeta` file to the generated ZIP file later, want to use PackSquash with folders that are not a Minecraft pack, or similar reasons.
 
-The `pack.mcmeta` may still be validated if the [`automatic_minecraft_quirks_detection`](#automatic_minecraft_quirks_detection) option is set to `true`, even if this option is set to `false`. To guarantee that file is not validated no matter what, both options should be set to `false`.
+Even if this option is set to `false`, the `pack.mcmeta` may still be validated if [`automatic_minecraft_quirks_detection`](#automatic_minecraft_quirks_detection) or [`automatic_asset_types_mask_detection`](#automatic_asset_types_mask_detection) are enabled. To guarantee that the pack metadata file is not validated no matter what, both options should be set to `false`.
 
 Example:
 
@@ -705,6 +723,7 @@ automatic_minecraft_quirks_detection = true
 # The value of this option is ignored due to automatic quirk detection
 # being enabled, but this usually does not matter
 work_around_minecraft_quirks = ['grayscale_images_gamma_miscorrection', 'java8_zip_parsing']
+automatic_asset_types_mask_detection = true
 allow_mods = ['OptiFine', 'Minecraft Transit Railway 3']
 skip_pack_icon = true
 validate_pack_metadata_file = true
