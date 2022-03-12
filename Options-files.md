@@ -37,6 +37,7 @@
 	- [JSON files](#json-files)
 		- [`minify_json`](#minify_json)
 		- [`delete_bloat_keys`](#delete_bloat_keys)
+		- [`always_allow_json_comments`](#always_allow_json_comments)
 	- [PNG files](#png-files)
 		- [`image_data_compression_iterations`](#image_data_compression_iterations)
 		- [`color_quantization_target`](#color_quantization_target)
@@ -191,8 +192,8 @@ automatic_asset_types_mask_detection = true
 
 PackSquash supports pack files that are only consumed by certain Minecraft mods, but, in the interest of optimizing packs as much as possible, it assumes that mod-specific files will not be used by the game by default and discards (skips) them from the generated ZIP file. This will break your pack unless you tell PackSquash about the involved mods via this option, whose value is a comma-separated list of mod identifiers. The following mods are supported:
 
-* `OptiFine`: adds support for Java properties files used by several of its features (`.properties`) and Custom Entity Model files (`.jem` and `.jpm`).
-* `Minecraft Transit Railway 3`: adds support for Blockbench modded entity model projects for custom train models (`.bbmodel`), in the `mtr` asset namespace.
+* `OptiFine`: adds support for Java properties files used by several of its features (`.properties`) and Custom Entity Model files (`.jem`, `.jemc`, `.jpm`, and `.jpmc`).
+* `Minecraft Transit Railway 3`: adds support for Blockbench modded entity model projects for custom train models (`.bbmodel` and `.bbmodelc`), in the `mtr` asset namespace.
 
 Example:
 
@@ -489,7 +490,7 @@ maximum_bitrate = 128000
 ```
 
 ### JSON files
-You can customize how PackSquash optimizes the .json, .jsonc (JSON with comments), and .mcmeta files of a pack with the following [key and value pairs](https://toml.io/en/v0.5.0#keyvalue-pair). If [`allow_mods`](#allow_mods) includes `OptiFine`, these options also apply to .jem and .jpm files. If [`allow_mods`](#allow_mods) includes `Minecraft Transit Railway 3`, these options also apply to custom model files with .bbmodel extension.
+You can customize how PackSquash optimizes the `.json`, `.jsonc` (JSON with comments), `.mcmeta` and `.mcmetac` files of a pack with the following [key and value pairs](https://toml.io/en/v0.5.0#keyvalue-pair). If [`allow_mods`](#allow_mods) includes `OptiFine`, these options also apply to `.jem`, `.jemc`, `.jpm`, and `.jpmc` files. If [`allow_mods`](#allow_mods) includes `Minecraft Transit Railway 3`, these options also apply to custom model files with `.bbmodel` and `.bbmodelc` extensions.
 
 #### `minify_json`
 **Type**: [Boolean](https://toml.io/en/v0.5.0#boolean)
@@ -515,6 +516,19 @@ Example:
 
 ```toml
 delete_bloat_keys = false
+```
+
+#### `always_allow_json_comments`
+**Type**: [Boolean](https://toml.io/en/v0.5.0#boolean)
+
+**Default value**: `true`
+
+If `true`, PackSquash will allow comments in JSON files whose usual extension does not end with an extra `c` letter, which explicitly marks the file as having an extended JSON format that may contain comments. If `false`, comments will only be allowed in JSON files with those specific extensions: `.jsonc`, `.mcmetac`, etc.
+
+Example:
+
+```toml
+always_allow_json_comments = false
 ```
 
 ### PNG files
@@ -587,7 +601,7 @@ skip_alpha_optimizations = true
 ```
 
 ### Shader files
-You can customize how PackSquash optimizes the .vsh and .fsh files of a pack with the following [key and value pairs](https://toml.io/en/v0.5.0#keyvalue-pair).
+You can customize how PackSquash optimizes the `.vsh`, `.fsh`, and `.glsl` files of a pack with the following [key and value pairs](https://toml.io/en/v0.5.0#keyvalue-pair).
 
 #### `minify_shader`
 **Type**: [Boolean](https://toml.io/en/v0.5.0#boolean)
@@ -603,7 +617,7 @@ minify_shader = false
 ```
 
 ### Legacy language files
-You can customize how PackSquash optimizes the .lang files used in older resource packs with the following [key and value pairs](https://toml.io/en/v0.5.0#keyvalue-pair). Please note that these files are only optimized on resource packs that target Minecraft 1.12.2 or older versions unless you set [`automatic_asset_types_mask_detection`](#automatic_asset_types_mask_detection) to `false`.
+You can customize how PackSquash optimizes the `.lang` files used in older resource packs with the following [key and value pairs](https://toml.io/en/v0.5.0#keyvalue-pair). Please note that these files are only optimized on resource packs that target Minecraft 1.12.2 or older versions unless you set [`automatic_asset_types_mask_detection`](#automatic_asset_types_mask_detection) to `false`.
 
 #### `minify_legacy_language`
 **Type**: [Boolean](https://toml.io/en/v0.5.0#boolean)
@@ -634,7 +648,7 @@ strip_legacy_language_bom = false
 ```
 
 ### Command function files
-You can customize how PackSquash optimizes the .mcfunction files used in data packs with the following [key and value pairs](https://toml.io/en/v0.5.0#keyvalue-pair).
+You can customize how PackSquash optimizes the `.mcfunction` files used in data packs with the following [key and value pairs](https://toml.io/en/v0.5.0#keyvalue-pair).
 
 #### `minify_command_function`
 **Type**: [Boolean](https://toml.io/en/v0.5.0#boolean)
@@ -650,7 +664,7 @@ minify_command_function = false
 ```
 
 ### Properties files
-You can customize how PackSquash optimizes the .properties files of a pack with the following [key and value pairs](https://toml.io/en/v0.5.0#keyvalue-pair). Please note that these files only are processed if [`allow_mods`](#allow_mods) includes `OptiFine`.
+You can customize how PackSquash optimizes the `.properties` files of a pack with the following [key and value pairs](https://toml.io/en/v0.5.0#keyvalue-pair). Please note that these files only are processed if [`allow_mods`](#allow_mods) includes `OptiFine`.
 
 <sub><sup>These options are only supported if PackSquash was compiled with support for the OptiFine mod, which always is the case if you use a PackSquash build downloaded from this repository.</sup></sub>
 
@@ -757,6 +771,13 @@ maximum_bitrate = 128000
 ['**/*?.jsonc']
 minify_json = false
 delete_bloat_keys = false
+
+# Do not allow comments in any JSON file.
+# Comments may be an useful JSON extension for documentation purposes, so
+# please avoid blindly copying and pasting this unless you really want to
+# limit their usage to .jsonc, .jemc, .jpmc, .mcmetac and .bbmodelc files!
+['**/*?.{json,jem,jpm,mcmeta,bbmodel}']
+always_allow_json_comments = false
 
 # Compress textures losslessly no matter what. Keep them small
 ['**/*?.png']
