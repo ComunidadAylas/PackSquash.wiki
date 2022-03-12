@@ -158,6 +158,8 @@ automatic_minecraft_quirks_detection = true
 Some Minecraft versions have some quirks that limit how some files can be compressed before they stop being interpreted correctly by the game. PackSquash can work around these quirks, but doing so may come at the cost of reduced space savings, increased processing times, or other undesirable consequences, so such workarounds should only be done if a pack is affected by them. This option allows to manually specify a comma-separated list of quirks that will be worked around if [`automatic_minecraft_quirks_detection`](#automatic_minecraft_quirks_detection) is set to `false`. The following quirks are supported:
 
 * `grayscale_images_gamma_miscorrection`: older versions of Minecraft (probably all versions since 1.6 until 1.13 are affected) assume that grayscale images are in a fairly uncommon color space instead of the more common sRGB space presumed for the rest of color types. Because PackSquash can compress full-color images that only have gray pixels to actual grayscale format to save space, affected Minecraft versions display those images with colors that look "washed out". The workaround implemented for this quirk stops PackSquash from trying to reduce color images to grayscale format under any circumstances, which may hurt compression.
+* `restrictive_banner_layer_texture_format_check`: older versions of Minecraft (probably all versions from 1.6 until 1.13 are affected) require banner and shield layer textures to be stored in RGBA format, or else the layers they represent won't be applied at all, even if the palette contains transparency data. PackSquash can convert images encoded in RGBA format to palette format to save space, triggering this quirky behavior in affected versions. This workaround stops PackSquash from changing the color format of the affected textures to a palette, which includes color quantization, as it is used to generate a palette. This incurs some space costs.
+* `bad_entity_eye_layer_texture_transparency_blending`: all currently known Minecraft versions overlay entity layer textures in a way that does not rightly account for transparency, taking into account their color and not only their transparency values as blending coefficients to use for overlying that texture (see [MC-235953](https://bugs.mojang.com/browse/MC-235953)). PackSquash can change the color of transparent pixels, triggering this behavior. This workaround stops PackSquash from changing the color of transparent pixels and quantizing the pixels to a palette to reduce texture file size, as both optimizations do not guarantee that the color of transparent pixels will stay the same.
 * `java8_zip_parsing`: the latest Minecraft versions, from 1.17 onwards, are compiled for Java 16+, which means that they do not support older Java versions. On the other hand, Java 8 was used almost ubiquitously with older Minecraft clients, especially in modded environments. However, a lot of things have changed in newer Java versions, including low-level details of how ZIP files are parsed. When a ZIP specification conformance level that adds extraction protection is used, this workaround tells PackSquash to use obfuscation techniques that work fine with Java 8. This comes at the cost of protection that is a bit different, but the small differences will extremely likely not matter in protection strength. Compressibility can be impacted negatively, though. This quirk does not have any effect if an affected ZIP specification conformance level is not chosen or if the Minecraft client is run using newer Java versions.
 
 When [`automatic_minecraft_quirks_detection`](#automatic_minecraft_quirks_detection) is set to `true`, PackSquash will use an automatically detected set of quirks no matter what, ignoring the value of this option.
@@ -165,7 +167,7 @@ When [`automatic_minecraft_quirks_detection`](#automatic_minecraft_quirks_detect
 Example:
 
 ```toml
-work_around_minecraft_quirks = ['grayscale_images_gamma_miscorrection', 'java8_zip_parsing']
+work_around_minecraft_quirks = ['grayscale_images_gamma_miscorrection', 'restrictive_banner_layer_texture_format_check', 'bad_entity_eye_layer_texture_transparency_blending', 'java8_zip_parsing']
 ```
 
 ### `automatic_asset_types_mask_detection`
@@ -736,7 +738,7 @@ zip_compression_iterations = 5
 automatic_minecraft_quirks_detection = true
 # The value of this option is ignored due to automatic quirk detection
 # being enabled, but this usually does not matter
-work_around_minecraft_quirks = ['grayscale_images_gamma_miscorrection', 'java8_zip_parsing']
+work_around_minecraft_quirks = ['grayscale_images_gamma_miscorrection', 'restrictive_banner_layer_texture_format_check', 'bad_entity_eye_layer_texture_transparency_blending', 'java8_zip_parsing']
 automatic_asset_types_mask_detection = true
 allow_mods = ['OptiFine', 'Minecraft Transit Railway 3']
 skip_pack_icon = true
