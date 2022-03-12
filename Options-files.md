@@ -169,12 +169,13 @@ work_around_minecraft_quirks = ['grayscale_images_gamma_miscorrection', 'java8_z
 
 PackSquash supports pack files that are only consumed by certain Minecraft mods, but, in the interest of optimizing packs as much as possible, it assumes that mod-specific files will not be used by the game by default and discards (skips) them from the generated ZIP file. This will break your pack unless you tell PackSquash about the involved mods via this option, whose value is a comma-separated list of mod identifiers. The following mods are supported:
 
-* `OptiFine`: allows PackSquash to process the Java properties files used by several of its features (`.properties`) and Custom Entity Model files (`.jem` and `.jpm`).
+* `OptiFine`: adds support for Java properties files used by several of its features (`.properties`) and Custom Entity Model files (`.jem` and `.jpm`).
+* `Minecraft Transit Railway 3`: adds support for Blockbench modded entity model projects for custom train models (`.bbmodel`), in the `mtr` asset namespace.
 
 Example:
 
 ```toml
-allow_mods = ['OptiFine']
+allow_mods = ['OptiFine', 'Minecraft Transit Railway 3']
 ```
 
 <sub><sup>This option is only supported if PackSquash was compiled with support for mods, which always is the case if you use a PackSquash build downloaded from this repository.</sup></sub>
@@ -466,7 +467,7 @@ maximum_bitrate = 128000
 ```
 
 ### JSON files
-You can customize how PackSquash optimizes the .json, .jsonc (JSON with comments) and .mcmeta files of a pack with the following [key and value pairs](https://toml.io/en/v0.5.0#keyvalue-pair). If [`allow_mods`](#allow_mods) includes `OptiFine`, these options also apply to .jem and .jpm files.
+You can customize how PackSquash optimizes the .json, .jsonc (JSON with comments), and .mcmeta files of a pack with the following [key and value pairs](https://toml.io/en/v0.5.0#keyvalue-pair). If [`allow_mods`](#allow_mods) includes `OptiFine`, these options also apply to .jem and .jpm files. If [`allow_mods`](#allow_mods) includes `Minecraft Transit Railway 3`, these options also apply to custom model files with .bbmodel extension.
 
 #### `minify_json`
 **Type**: [Boolean](https://toml.io/en/v0.5.0#boolean)
@@ -668,7 +669,7 @@ automatic_minecraft_quirks_detection = true
 # The value of this option is ignored due to automatic quirk detection
 # being enabled, but this usually does not matter
 work_around_minecraft_quirks = ['grayscale_images_gamma_miscorrection', 'java8_zip_parsing']
-allow_mods = ['OptiFine']
+allow_mods = ['OptiFine', 'Minecraft Transit Railway 3']
 skip_pack_icon = true
 validate_pack_metadata_file = true
 ignore_system_and_hidden_files = false
