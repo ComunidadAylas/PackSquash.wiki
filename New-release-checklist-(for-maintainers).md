@@ -3,7 +3,7 @@ Authorized maintainers must complete the following steps when making a new relea
 - [x] Ensure that the version information in every `Cargo.toml` file is correct. For example, when publishing v0.3.1, the version of every PackSquash package must be v0.3.1.
 - [x] Make sure that the Debian package has the appropriate contents and metadata. Pay special attention to its version and dependencies.
 - [x] Write the changelog and release notes in a draft GitHub release.
-- [ ] Write the necessary wiki changes to document the changes in the new release. Don't publish them yet.
+- [x] Write the necessary wiki changes to document the changes in the new release. Don't publish them yet.
 - [ ] Thoroughly test the new release with real packs in the game.
 ***
 - [ ] Make sure that the mainline passes every CI check and builds correctly shortly before publishing the release.
