@@ -57,15 +57,19 @@
 		- [`force_include`](#force_include)
 - [Examples](#examples)
 	- [Basic options file](#basic-options-file)
+	- [Basic options file with extraction protection](#basic-options-file-with-extraction-protection)
 	- [Complex options file](#complex-options-file)
 
 ## Introduction
 
-The options files accepted by PackSquash are [TOML v0.5.0](https://toml.io/en/v0.5.0) documents that contain specific [keys](https://toml.io/en/v0.5.0#keys) and [tables](https://toml.io/en/v0.5.0#table). TOML is expected to be easy for humans to read and easy for programs to parse and generate. It shares some similarities with the well-known format INI, but TOML has an authoritative specification and is more expressive.
+PackSquash requires options to be explicitly configured to function. These options are read from [TOML v0.5.0](https://toml.io/en/v0.5.0) documents that contain specific [keys](https://toml.io/en/v0.5.0#keys) and [tables](https://toml.io/en/v0.5.0#table). TOML is expected to be easy for humans to read and easy for programs to parse and generate. It shares some similarities with the well-known format INI, but TOML has an authoritative specification and is more expressive.
 
-The only required element in an options file is [`pack_directory`](#pack_directory). The following sections describe in detail all the options you can customize.
+PackSquash can parse these TOML documents from two sources:
 
-If they are too dense for you, or you aren't sure how an option works, you may find the [examples](#examples) at the end of this document useful to get started.
+- From a file. The TOML document with options thus becomes the so-called options file. The path of the options file to read is passed as a command-line parameter. Options files are the recommended way for end-users to store, exchange, and make PackSquash use a set of options.
+- From its standard input stream (usually, the user keyboard or pipe). This source is used if PackSquash is not passed a path in its command line parameters or if the path is a hyphen ("-"). Reading options from the standard input is suitable for making PackSquash consume the output of another program (piping) or advanced interactive usage.
+
+The only required option is [`pack_directory`](#pack_directory). The following sections describe in detail all the options you can customize. If they are too dense for you, or you aren't sure how an option works, you may find the [examples](#examples) at the end of this document useful to get started.
 
 ## Global options
 The global options are [key and value pairs](https://toml.io/en/v0.5.0#keyvalue-pair) that control what pack is processed and how. They belong outside of any table (i.e., before any table begins). PackSquash rejects options files that contain global options not described in this section to improve extensibility. This section describes such available options.
@@ -714,14 +718,23 @@ On Windows, you can open a command prompt by following [these instructions](http
 
 Alternatively, if you don't like to type commands in the Windows command prompt, you can create a shortcut that does this for work for you or drag-and-drop the file to the executable. Keep in mind that doing so might complicate troubleshooting, as the PackSquash window will be immediately closed if something goes wrong, and you won't be able to see the error messages that PackSquash has shown.
 
-Of course, you are free (and even encouraged!) to modify these examples to suit your needs better or even create your options files from scratch.
+Of course, you are free to modify these examples to suit your needs better or even create your options files from scratch.
 
 ### Basic options file
 
-This is a minimal valid options file, useful to get started with PackSquash. It only specifies the pack directory and leaves the rest of the options set to their defaults. The generated ZIP file will be saved at `pack.zip` in the current directory.
+This is a minimal valid options file. It only specifies the pack directory and leaves the rest of the options set to their defaults. The generated ZIP file will be saved at `pack.zip` in the current directory. We suggest starting with a minimal options file and adding options to it as needed to keep the file smaller, more readable, and easier to upgrade to future PackSquash versions.
 
 ```toml
 pack_directory = 'C:\path\to\pack'
+```
+
+### Basic options file with extraction protection
+
+This example is like [Basic options file](#basic-options-file), but it enables PackSquash to do more aggressive ZIP file optimizations, including extraction protection, described in the [`zip_spec_conformance_level` option documentation](#zip_spec_conformance_level). However, it might be a bad idea to do these optimizations blindly: they make the ZIP file more cumbersome to work with, the extraction protection is not unbreakable, and they change how PackSquash reuses previously generated ZIP files. Check out the mentioned option documentation for more information.
+
+```toml
+pack_directory = 'C:\path\to\pack'
+zip_spec_conformance_level = 'disregard'
 ```
 
 ### Complex options file
