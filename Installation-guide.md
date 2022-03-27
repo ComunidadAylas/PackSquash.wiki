@@ -1,52 +1,60 @@
-You can install PackSquash on a device you have control of. The instructions to do so are detailed in the sections below.
+Each PackSquash release is officially available for a plethora of platforms and is distributed in several ways. This document explains how to get started with PackSquash in any supported platform.
 
-Alternatively, if your pack lives in a GitHub repository, you can use [the official PackSquash action](https://github.com/marketplace/actions/packsquash), which makes it much easier to squash your packs in a GitHub Actions workflow environment.
+# Table of contents
+- [🤔 Choosing a PackSquash distribution flavor](#-choosing-a-packsquash-distribution-flavor)
+- [▶️ PackSquash GitHub action](#️-packsquash-github-action)
+- [🪟 Windows installation](#-windows-installation)
+- [🐧 Linux installation](#-linux-installation)
+	- [Via APT packages](#via-apt-packages)
+	- [Via the PackSquash AppImage](#via-the-packsquash-appimage)
+- [🍎 macOS installation](#-macos-installation)
+- [🔨 Building PackSquash from source](#-building-packsquash-from-source)
+- [✨ Unstable PackSquash builds](#-unstable-packsquash-builds)
 
-# Prerrequisites
-Before you begin, please note that **the pre-built executables and packages only work with these platforms**:
+# 🤔 Choosing a PackSquash distribution flavor
 
-- **Windows** for x64 CPUs (64-bit PC).
-- **Linux** for x64 and AArch64/ARM64 CPUs.
-- **macOS** for Intel-based Macs (with a x64 CPU). Devices based on Apple Silicon, which use ARM CPUs, should be compatible via Rosetta 2 emulation.
+Each PackSquash distribution is more suitable than others for a particular scenario. The following flowchart suggests how to decide the most convenient way to get and use a PackSquash release.
 
-Moreover, macOS and Linux AArch64 support is limited to a best-effort: PackSquash is known to build successfully, and even passes all automated tests in the case of macOS, but those platforms lack hands-on testing on the computer of a repository maintainer. If you need support for other architectures (e.g. MIPS, 32-bit x86), operating systems (e.g. BSD variants, Android) or even less common standard C library implementations (e.g. musl) you will have to build PackSquash from source yourself, and tests whether it works. Fortunately, [Cargo](https://doc.rust-lang.org/cargo/index.html) should make this relatively easy if you have the know-how. If you think that your platform is relevant enough to be supported by PackSquash, feel free to submit a PR with GitHub Actions support for it.
+<p align="center"><img src="https://svgshare.com/i/fPC.svg" alt="PackSquash distribution flavor selection flowchart"></p>
 
-# Installation instructions
+# ▶️ PackSquash GitHub action
 
-PackSquash needs GStreamer libraries to function, and those will very likely not be installed on your system. Therefore, **it may not work properly the first time you use it on your computer, showing errors that point to missing libraries when you launch it or when it tries to process audio files**. Once these libraries are installed properly, you should be able to run PackSquash fine no matter where it is located on your filesystem.
+If your pack lives on a GitHub repository, [the official PackSquash action](https://github.com/marketplace/actions/packsquash) makes it easier and more convenient to validate, optimize and deploy your pack. You can set up any necessary repositories and workflows without leaving your web browser, too. Check out the previous link to start using the action.
 
-PackSquash also requires some explicit configuration to be done before it does anything, to know what pack to optimize and how. This is done via [options files](https://github.com/ComunidadAylas/PackSquash/wiki/Options-files), which can be separate plain text files, written in programs like Notepad, or be directly fed into the PackSquash standard input stream.
+# 🪟 Windows installation
 
-In order to get PackSquash running, please follow the instructions below for your operating system.
+Currently, for Windows platforms, PackSquash is distributed as an executable for x64 CPUs (64-bit PCs), which relies on an existing installation of the GStreamer libraries. Thus, if GStreamer was not previously installed, PackSquash will not execute correctly, showing errors pointing to missing libraries or when trying to process audio files.
 
-## Windows
+The following steps describe how to get PackSquash, set up GStreamer, and start optimizing packs on a compatible Windows computer:
 
-1. Download the pre-built executable for Windows from the [releases page](https://github.com/ComunidadAylas/PackSquash/releases) (or build one yourself, if you know what you are doing).
-2. Download the 1.18.0 GStreamer runtime installer (MinGW) from its official source, [here](https://gstreamer.freedesktop.org/data/pkg/windows/1.18.4/mingw/gstreamer-1.0-mingw-x86_64-1.18.4.msi). If Windows tells you that it doesn't recognize the installer as a trusted application, and you aren't sure of what you should do, disregard the warning (you may need to click on a text labeled _More Information_ or similar) and execute it anyway. If you understand what a hash is and don't trust HTTPS to validate that you've received the intended installer, you can compare the SHA256 hash of the installer you downloaded with the [official](https://gstreamer.freedesktop.org/data/pkg/windows/1.18.4/mingw/gstreamer-1.0-mingw-x86_64-1.18.4.msi.sha256sum).
-3. Run the installer. Make sure to select a **complete install** when prompted (this option installs libraries that PackSquash doesn't use, but it will definitely have you covered if a future version needs to use more libraries).
-4. When the installation finishes, you will need to add the following text to the contents of your `Path` user variable, as it is:
+1. Download the pre-built executable for Windows from the [releases page](https://github.com/ComunidadAylas/PackSquash/releases).
+2. Download the 1.18.6 GStreamer runtime installer (MinGW) from its official source, [here](https://gstreamer.freedesktop.org/data/pkg/windows/1.18.6/mingw/gstreamer-1.0-mingw-x86_64-1.18.6.msi). Disregard any Windows warnings about it not recognizing the installer as a trusted application. You may need to click on a text labeled _More Information_ or similar to execute it anyway. If you are not satisfied with disregarding that warning and have the know-how, you might want to check that the SHA256 hash of the installer you downloaded matches the [well-known one](https://gstreamer.freedesktop.org/data/pkg/windows/1.18.6/mingw/gstreamer-1.0-mingw-x86_64-1.18.6.msi.sha256sum).
+3. Run the GStreamer installer. Select a **complete install** when prompted. This option installs libraries that PackSquash does not use, but it is more error and future-proof.
+4. After the installation finishes, add the following text, exactly as it is, to the contents of your `Path` user variable:
 ```
 %GSTREAMER_1_0_ROOT_MINGW_X86_64%bin
 ```
-5. Now you can run the executable you downloaded on step 1. **However, for the executable to actually do something useful with your pack, it is necessary to pass it some options, which are usually contained in a separate text file**. Please check out the [options file documentation](https://github.com/ComunidadAylas/PackSquash/wiki/Options-files) for more details, which includes examples you can use as templates for your own configuration.
+5. Now, you can run the executable you downloaded on step 1. **However, for the executable to actually do something useful with your pack, it is necessary to pass it some options, which are usually contained in a separate text file**. Please check out the [options file documentation](https://github.com/ComunidadAylas/PackSquash/wiki/Options-files) for more details, which includes examples you can use as templates for your configuration.
 
 If you are not sure how to do step 4, please follow these instructions:
 
-1. Open a Run prompt with the Windows key + R key combination, and type `%windir%\System32\SystemPropertiesAdvanced.exe`. Then press Enter or click the accept button.
+1. Open a Run prompt with the Windows key + R combination, and type `%windir%\System32\SystemPropertiesAdvanced.exe`. Then press Enter or click the accept button.
 2. In the _System Properties_ window that has just opened, click the _Environment variables..._ button.
-3. You should see a window with two lists: the top one is for user variables, and the other for system variables. Click the _Path_ variable (or _PATH_; the case may vary) in the user variables list, and then click the _Edit..._ button.
-4. Now click on _New_ and type the previously mentioned text.
-5. Click the accept button in the three windows that were just opened to save the changes.
+3. You should see a window with two lists: the top one is for user variables, and the other for system variables. Click the _Path_ variable (or _PATH_; the case may vary) in the user variables list. Then click the _Edit..._ button.
+4. Click on _New_ and type the previously mentioned text.
+5. Click the accept button in the three windows opened in the previous steps to save the changes.
 
-If you've installed GStreamer, double checked that you followed the above instructions to the letter and PackSquash still does not work, showing an error about missing DLLs, try moving the PackSquash executable to `%GSTREAMER_1_0_ROOT_MINGW_X86_64%bin` (usually `C:\gstreamer\1.0\mingw_x86_64\bin`), and launching it from there. **You may need administrator privileges to do this, so this is not the recommended fix. Use it only as a last resort if all else fails.**
+If you have installed GStreamer, double-checked the above instructions were followed to the letter, and PackSquash still does not work, showing an error about missing DLLs, try moving the PackSquash executable to `%GSTREAMER_1_0_ROOT_MINGW_X86_64%bin` (usually `C:\gstreamer\1.0\mingw_x86_64\bin`), and launching it from there. **You may need administrator privileges, so this is not the recommended fix. Use it only as a last resort if all else fails**.
 
-## Linux
+# 🐧 Linux installation
 
-### Debian, Ubuntu and probably most derivatives
+On Linux, the official PackSquash binaries are available for x64 (64-bit PC) and AArch64/ARM64 CPU architectures. You may choose between the binary packages described below depending on the particular Linux userspace flavor you use and your needs.
 
-The recommended way to get PackSquash in these distros is to use the official PackSquash APT repository, because integrating this repository with the package management infrastructure of your distro makes it easier to install PackSquash with whatever APT frontend you like most, set up its dependencies on GStreamer and system components correctly, and stay updated at your convenience.
+## Via APT packages
 
-To add the official PackSquash APT repository to the list of package sources of your system, run the following composite command as root, which you can copy and paste in a root shell:
+APT packages are the recommended means of installing PackSquash on Debian-based GNU/Linux distros because they integrate with the operating system and its package management infrastructure, facilitating efficient installation, uninstallation, and updates. However, the PackSquash APT packages are distributed in a separate APT repository that must be added to the system list of package sources.
+
+To add the PackSquash APT repository to the system list of package sources, run the following composite command as root, which you can copy and paste in a root shell:
 
 ```
 mkdir -p /usr/local/share/keyrings && \
@@ -54,31 +62,68 @@ wget -O /usr/local/share/keyrings/packsquash.key https://comunidadaylas.github.i
 echo 'deb [signed-by=/usr/local/share/keyrings/packsquash.key] https://comunidadaylas.github.io/PackSquash-apt-repo/debian stable main' > /etc/apt/sources.list.d/packsquash.list
 ```
 
-After the previous command completes successfully, installing PackSquash and its dependencies should be as easy as running the following commands as root:
+After the previous command completes successfully, installing PackSquash is as easy as running the following commands as root. The APT package manager will take care of satisfying any dependencies:
 
 ```
 # apt update
 # apt install packsquash
 ```
 
-If everything goes fine, you can then run PackSquash by using the `packsquash` command.
+If everything goes fine, then PackSquash can be run using the `packsquash` command. Otherwise, if some dependency can't be satisfied, check that you are not using a too old or incompatible distro. Currently, PackSquash APT packages target Debian Bullseye, so they work on any distro that is binary and package-compatible with it, such as:
 
-Otherwise, if some dependency can't be satisfied, check that you are not using a distribution that is too old (PackSquash builds target the latest stable Debian release, and work on distros that ship newer, but compatible versions of packages), or has renamed some packages.
+- Debian Bullseye (11) itself and newer versions.
+- Ubuntu Focal Fossa (20.04) and newer versions.
+- Linux Mint Ulyana (20) and newer versions.
+- Pop_OS! 20.04 and newer versions.
+- Raspberry Pi OS 2021-10-30 (Bullseye-based) and newer versions.
+- Armbian v20.02.2 and newer versions.
+- Other distros based on a compatible version of the listed distros (Devuan, Kubuntu, Xubuntu, Lubuntu, Trisquel, Kali Linux...).
 
-If the packages were renamed, or for some reason you don't want to use the APT repository, please proceed as if you were using [other distro](#other-distros).
+The `packsquash` command will read options from its standard input stream, or, if a path to an options file was passed as a parameter, from that file. The [options file documentation](https://github.com/ComunidadAylas/PackSquash/wiki/Options-files) describes the options format.
 
-### Other distros
+## Via the PackSquash AppImage
 
-1. Download the pre-built executable for Linux from the [releases page](https://github.com/ComunidadAylas/PackSquash/releases) (or build one yourself, if you know what you are doing).
-2. Make sure that you have installed the packages PackSquash depends on. You can get the list of Debian/Ubuntu packages PackSquash depends on [here](https://raw.githubusercontent.com/ComunidadAylas/PackSquash-apt-repo/apt-repo/debian/dists/stable/main/binary-amd64/Packages) (look for the line that starts with `Depends`). You will likely need to search the names for the equivalent packages in your distribution.
-3. Now you should be ready to run PackSquash. Remember that your user needs permission to run the PackSquash executable you downloaded in step 1 (you can give such permission with the `chmod +x (executable path)` command).
+PackSquash is also distributed as an [AppImage](https://appimage.org/), a portable, self-contained, and single-file Linux application package format that can run on any modern Linux environment. No installation or system changes are required to use an AppImage. However, distro-native packages usually provide better system integration and greater storage space efficiency.
 
-If you're a user of a Linux distro that falls in this category, feel free to add a section to this page with concrete instructions for your distribution.
+To start using PackSquash via this method, download the corresponding AppImage for your CPU architecture from the [releases page](https://github.com/ComunidadAylas/PackSquash/releases). Then make the file executable and run it:
 
-## macOS
-1. Download the pre-built executable for macOS from the [releases page](https://github.com/ComunidadAylas/PackSquash/releases) (or build one yourself, if you know what you are doing).
+```
+$ chmod +x ./PackSquash-*.AppImage
+$ ./PackSquash-*.AppImage
+```
+
+The last command should greet you with PackSquash output. The AppImage file effectively becomes the PackSquash executable, accepting the usual parameters and [options](https://github.com/ComunidadAylas/PackSquash/wiki/Options-files). Any modern glibc-based distro with the FUSE library installed works right off the bat, irrespectively of package managers. Some compatible distros include:
+
+- Arch Linux.
+- Fedora and RedHat Enterprise Linux.
+- Gentoo.
+- openSUSE.
+
+Environments not based on a modern GNU C library (glibc) version or with the FUSE library unavailable, such as Alpine Linux and Docker containers, will not be able to execute the AppImage out of the box, as those components are required for automatically mounting it. In such cases, it is still possible to extract the AppImage contents beforehand in a supported environment, copy them to the unsupported one, and then run the extracted PackSquash executable directly.
+
+For more information about using AppImages, please refer to the ["Running AppImages" page of the AppImage documentation](https://docs.appimage.org/user-guide/run-appimages.html).
+
+# 🍎 macOS installation
+
+PackSquash distributes binaries for Intel-based (x64 CPU) macOS on a best-effort basis only, as this port lacks any regular hands-on testing by the head developer. However, some users and contributors reported that PackSquash runs well on older Intel-based Macs. Newer Macs based on Apple Silicon (ARM CPUs) should be compatible via Rosetta 2 emulation, but performance may be worse, and there might be unforeseen complications getting them to run PackSquash.
+
+To try out PackSquash on macOS, please follow these steps:
+
+1. Download the macOS executable from the [releases page](https://github.com/ComunidadAylas/PackSquash/releases).
 2. Use [Homebrew](https://brew.sh) to install GStreamer packages, by running the following command:
 ```
 $ brew install gstreamer gst-plugins-base gst-plugins-good gst-plugins-bad
 ```
-3. Now you should be ready to run PackSquash from a terminal. Remember that your user needs permission to run the PackSquash executable you downloaded in step 1 (you can give such permission with the `chmod +x (executable path)` command).
+3. If all goes according to plan, you are ready to run PackSquash from a terminal. Remember that your user needs the execute permission on the file you downloaded in step 1 to run it. You can give that permission with the `chmod +x` command.
+
+Like on the Windows and Linux versions, you will need to pass options to PackSquash to make it do something useful. How to do this is described in the [options files](https://github.com/ComunidadAylas/PackSquash/wiki/Options-files) page.
+
+# 🔨 Building PackSquash from source
+
+Generating a PackSquash executable yourself for your system can be a good way to tailor it to your needs or get it running in an otherwise unsupported environment, but this is not for the fainthearted or unfamiliar with software development. The [contributing guidelines](https://github.com/ComunidadAylas/PackSquash/blob/master/CONTRIBUTING.md) explain the technologies used by the project and how to build it.
+
+# ✨ Unstable PackSquash builds
+
+As dictated by good software engineering practices, a CI service builds each revision of the PackSquash source code, generating the distribution artifacts for that revision. So, if you want to try out the latest PackSquash changes without waiting for a new release, you can go to the [GitHub Actions build workflow page](https://github.com/ComunidadAylas/PackSquash/actions/workflows/build.yml) and download distribution artifacts for any recent commit (you need to be logged in to GitHub to do so). These artifacts are drop-in replacements for those downloaded from the release page, so they have an identical installation procedure.
+
+Please consider that the unstable PackSquash builds are so-called and not yet released for a reason: they may contain undocumented, untested, experimental, or breaking changes, unsuitable for production usage. However, they are great for trying out the latest features, checking if an issue was fixed, and giving feedback to developers.
