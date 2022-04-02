@@ -1,4 +1,4 @@
-Each PackSquash release is officially available for a plethora of platforms and is distributed in several ways. This document explains how to get started with PackSquash in any supported platform.
+Each PackSquash release is officially available for a plethora of platforms and is distributed in several ways. This document explains how to get started with PackSquash on any supported platform.
 
 # Table of contents
 - [🤔 Choosing a PackSquash distribution flavor](#-choosing-a-packsquash-distribution-flavor)
@@ -79,7 +79,7 @@ If everything goes fine, then PackSquash can be run using the `packsquash` comma
 - Armbian v20.02.2 and newer versions.
 - Other distros based on a compatible version of the listed distros (Devuan, Kubuntu, Xubuntu, Lubuntu, Trisquel, Kali Linux...).
 
-The `packsquash` command will read options from its standard input stream, or, if a path to an options file was passed as a parameter, from that file. The [options file documentation](https://github.com/ComunidadAylas/PackSquash/wiki/Options-files) describes the options format.
+The `packsquash` command will read options from its standard input stream or, if a path to an options file was passed as a parameter, from that file. The [options file documentation](https://github.com/ComunidadAylas/PackSquash/wiki/Options-files) describes the options format.
 
 ## Via the PackSquash AppImage
 
@@ -121,7 +121,7 @@ Like on the Windows and Linux versions, you will need to pass options to PackSqu
 
 # 🔨 Building PackSquash from source
 
-Generating a PackSquash executable yourself for your system can be a good way to tailor it to your needs or get it running in an otherwise unsupported environment, but this is not for the fainthearted or unfamiliar with software development. The [contributing guidelines](https://github.com/ComunidadAylas/PackSquash/blob/master/CONTRIBUTING.md) explain the technologies used by the project and how to build it.
+Generating a PackSquash executable yourself for your system can be an adequate way to tailor it to your needs or get it running in an unsupported environment, but this is not for the fainthearted or unfamiliar with software development. The [contributing guidelines](https://github.com/ComunidadAylas/PackSquash/blob/master/CONTRIBUTING.md) explain the technologies used by the project and how to build it.
 
 # ✨ Unstable PackSquash builds
 
