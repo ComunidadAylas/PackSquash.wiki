@@ -28,13 +28,13 @@ Currently, for Windows platforms, PackSquash is distributed as an executable for
 The following steps describe how to get PackSquash, set up GStreamer, and start optimizing packs on a compatible Windows computer:
 
 1. Download the pre-built executable for Windows from the [releases page](https://github.com/ComunidadAylas/PackSquash/releases).
-2. Download the 1.18.6 GStreamer runtime installer (MinGW) from its official source, [here](https://gstreamer.freedesktop.org/data/pkg/windows/1.18.6/mingw/gstreamer-1.0-mingw-x86_64-1.18.6.msi). Disregard any Windows warnings about it not recognizing the installer as a trusted application. You may need to click on a text labeled _More Information_ or similar to execute it anyway. If you are not satisfied with disregarding that warning and have the know-how, you might want to check that the SHA256 hash of the installer you downloaded matches the [well-known one](https://gstreamer.freedesktop.org/data/pkg/windows/1.18.6/mingw/gstreamer-1.0-mingw-x86_64-1.18.6.msi.sha256sum).
+2. Download the 1.20.1 GStreamer runtime installer (MinGW) from its official source, [here](https://gstreamer.freedesktop.org/data/pkg/windows/1.20.1/mingw/gstreamer-1.0-mingw-x86_64-1.20.1.msi). Disregard any Windows warnings about it not recognizing the installer as a trusted application. You may need to click on a text labeled _More Information_ or similar to execute it anyway. If you are not satisfied with disregarding that warning and have the know-how, you might want to check that the SHA256 hash of the installer you downloaded matches the [well-known one](https://gstreamer.freedesktop.org/data/pkg/windows/1.20.1/mingw/gstreamer-1.0-mingw-x86_64-1.20.1.msi.sha256sum).
 3. Run the GStreamer installer. Select a **complete install** when prompted. This option installs libraries that PackSquash does not use, but it is more error and future-proof.
 4. After the installation finishes, add the following text, exactly as it is, to the contents of your `Path` user variable:
 ```
 %GSTREAMER_1_0_ROOT_MINGW_X86_64%bin
 ```
-5. Now, you can run the executable you downloaded on step 1. **However, for the executable to actually do something useful with your pack, it is necessary to pass it some options, which are usually contained in a separate text file**. Please check out the [options file documentation](https://github.com/ComunidadAylas/PackSquash/wiki/Options-files) for more details, which includes examples you can use as templates for your configuration.
+5. Now, you can run the executable you downloaded in step 1. **However, for the executable to actually do something useful with your pack, it is necessary to pass it some options, which are usually contained in a separate text file**. Please check out the [options file documentation](https://github.com/ComunidadAylas/PackSquash/wiki/Options-files) for more details, which includes examples you can use as templates for your configuration.
 
 If you are not sure how to do step 4, please follow these instructions:
 
@@ -110,11 +110,12 @@ PackSquash distributes binaries for Intel-based (x64 CPU) macOS on a best-effort
 To try out PackSquash on macOS, please follow these steps:
 
 1. Download the macOS executable from the [releases page](https://github.com/ComunidadAylas/PackSquash/releases).
-2. Use [Homebrew](https://brew.sh) to install GStreamer packages, by running the following command:
+2. Download the 1.20.1 GStreamer runtime package from its official source, [here](https://gstreamer.freedesktop.org/data/pkg/osx/1.20.1/gstreamer-1.0-1.20.1-universal.pkg).
+3. Install the GStreamer package downloaded in the previous step. You can do that by clicking on it or running `installer` on a terminal:
 ```
-$ brew install gstreamer gst-plugins-base gst-plugins-good gst-plugins-bad
+$ sudo installer -pkg gstreamer-1.0-1.20.1-universal.pkg -target /
 ```
-3. If all goes according to plan, you are ready to run PackSquash from a terminal. Remember that your user needs the execute permission on the file you downloaded in step 1 to run it. You can give that permission with the `chmod +x` command.
+4. If all goes according to plan, you are ready to run PackSquash from a terminal. Remember that your user needs the execute permission on the file you downloaded in step 1 to run it. You can give that permission with the `chmod +x` command.
 
 Like on the Windows and Linux versions, you will need to pass options to PackSquash to make it do something useful. How to do this is described in the [options files](https://github.com/ComunidadAylas/PackSquash/wiki/Options-files) page.
 
