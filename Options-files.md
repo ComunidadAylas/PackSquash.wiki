@@ -42,6 +42,7 @@
 	- [PNG files](#png-files)
 		- [`image_data_compression_iterations`](#image_data_compression_iterations)
 		- [`color_quantization_target`](#color_quantization_target)
+		- [`color_quantization_dithering_level`](#color_quantization_dithering_level)
 		- [`maximum_width_and_height`](#maximum_width_and_height)
 		- [`skip_alpha_optimizations`](#skip_alpha_optimizations)
 	- [Shader files](#shader-files)
@@ -580,6 +581,21 @@ Example:
 color_quantization_target = 'none'
 ```
 
+#### `color_quantization_dithering_level`
+**Type**: [Float](https://toml.io/en/v0.5.0#float)
+
+**Default value**: `0.85`
+
+The level of dithering that will be applied when quantizing colors in the 0 to 1 range. This option has no effect if `color_quantization_target` is not set to perform color quantization.
+
+Dithering is a technique that improves the perceived color depth of color-quantized images by diffusing the reduced number of available colors in areas that lost color information. The dithered areas appear more as if they had their original colors preserved, reducing color banding artifacts. However, dithering can introduce noisy, hard-to-compress diffusion patterns.
+
+In most images, especially natural-looking ones, color quantization saves enough space to compensate for the decreased dithered areas compressibility, so lots of dithering is a good idea because it gives better-looking results and still reduces file sizes. Extreme counterexamples are big images composed of big constant color blocks whose color is not in the quantized palette: here, dithering would reduce compressibility a lot while yielding a worse look than just completely replacing the color of the blocks, so reducing the dithering level is warranted.
+
+```toml
+color_quantization_dithering_level = 1
+```
+
 #### `maximum_width_and_height`
 **Type**: [Integer](https://toml.io/en/v0.5.0#integer) greater than or equal to zero
 
@@ -798,7 +814,12 @@ delete_bloat_keys = false
 ['**/*?.{json,jem,jpm,mcmeta,bbmodel}']
 always_allow_json_comments = false
 
-# Compress textures losslessly no matter what. Keep them small
+# Quantize big natural-looking image, doing the highest quality dither
+['assets/craftmine/textures/landscape.png']
+color_quantization_target = 'eight_bit_depth'
+color_quantization_dithering_level = 1
+
+# Compress other textures losslessly no matter what. Keep them small
 ['**/*?.png']
 image_data_compression_iterations = 15
 color_quantization_target = 'none'
