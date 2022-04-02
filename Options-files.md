@@ -561,17 +561,18 @@ image_data_compression_iterations = 15
 #### `color_quantization_target`
 **Type**: [String](https://toml.io/en/v0.5.0#string)
 
-**Default value**: `eight_bit_depth`
+**Default value**: `auto`
 
-Sets the color quantization target for an image, which affects whether the lossy color quantization process is performed and how. Quantization is useful because it guarantees that every color in the image can fit in a certain bit depth, which helps save space considerably. Higher bit depths can represent more color variety but take more space. Lower bit depths are more space-efficient but may reduce color fidelity because fewer different colors can be represented. The supported color quantization targets are as follows:
+Sets the color quantization target for an image, which affects whether the lossy color quantization process is performed and how. Quantization is useful because it replaces the colors in the image with those in a palette that can fit in a certain bit depth, which helps save space considerably. Higher bit depths can represent more color variety but take more space. Lower bit depths are more space-efficient but may reduce color fidelity because fewer different colors can be represented. The supported color quantization targets are as follows:
 
-* `none`: no color quantization will be done at all. This means that PackSquash will only apply lossless optimizations to the image, not changing any colors in any way.
+* `none`: no color quantization will be done at all. This means that PackSquash will only apply lossless optimizations to the image, not changing any visible colors in any way.
+* `auto`: like `eight_bit_depth`, but the image will not be color-quantized if PackSquash determines that not doing so is more space-efficient.
 * `eight_bit_depth`: the image will be reduced to at most 256 colors, which fit in 8 bits. This can only effectively be a lossy process if the input texture is more than 16x16 pixels because 16x16 pixels images contain at most 256 colors.
 * `four_bit_depth`: the image will be reduced to at most 16 colors, which fit in 4 bits. This halves the per-color storage requirements compared with 8 bits. However, there is only so much you can do with just 16 colors. Textures that are bigger than 4x4 pixels and have color variety will be susceptible to quality loss.
 * `two_bit_depth`: the image will be reduced to at most four colors, which fit in 2 bits. This halves the per-color storage requirements compared with 4 bits. This quantization target is only practical for extremely simple textures or if you find posterization effects artistically fitting.
 * `one_bit_depth`: the image will be reduced to at most two colors, which fit in 1 bit. This quantization target is only practical for extremely simple textures or if you find posterization effects artistically fitting.
 
-With the exception of `none`, all of the above targets use [dithering](https://en.wikipedia.org/wiki/Dither) and an image-specific palette, so quality will normally be reasonably good, given the constraints. In fact, `eight_bit_depth` usually provides excellent results for textures that are pretty big and have plenty of color variety.
+With the exception of `none`, all of the targets above use an image-specific palette, and a configurable amount of [dithering](https://en.wikipedia.org/wiki/Dither) (see the [`color_quantization_dithering_level`](#color_quantization_dithering_level) option). `auto` and `eight_bit_depth` provide a reasonably good quality while yielding high space savings, even for big textures with plenty of color variety.
 
 Example:
 
