@@ -64,6 +64,7 @@ PackSquash couldn't find the signature bytes (i.e., data) that mark a PNG file a
 ### `PNG decode error: invalid image height`
 ### `PNG decode error: image width exceeds user limit`
 ### `PNG decode error: image height exceeds user limit`
+### `Invalid PNG: The texture width or height exceeds the configured maximum size`
 #### Meaning
 A PNG image has a resolution too wide or high for PackSquash, according to the value of the [`maximum_width_and_height`](https://github.com/ComunidadAylas/PackSquash/wiki/Options-files#maximum_width_and_height) option.
 
