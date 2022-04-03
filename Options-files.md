@@ -582,11 +582,11 @@ color_quantization_target = 'none'
 ```
 
 #### `color_quantization_dithering_level`
-**Type**: [Float](https://toml.io/en/v0.5.0#float)
+**Type**: [Float](https://toml.io/en/v0.5.0#float) in the [0, 1] interval
 
 **Default value**: `0.85`
 
-The level of dithering that will be applied when quantizing colors in the 0 to 1 range. This option has no effect if `color_quantization_target` is not set to perform color quantization.
+The level of dithering that will be applied when quantizing colors. This option has no effect if `color_quantization_target` is not set to perform color quantization.
 
 Dithering is a technique that improves the perceived color depth of color-quantized images by diffusing the reduced number of available colors in areas that lost color information. The dithered areas appear more as if they had their original colors preserved, reducing color banding artifacts. However, dithering can introduce noisy, hard-to-compress diffusion patterns.
 
