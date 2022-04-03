@@ -547,9 +547,9 @@ You can customize how PackSquash optimizes the PNG files of a pack with the foll
 #### `image_data_compression_iterations`
 **Type**: [Integer](https://toml.io/en/v0.5.0#integer) in the [0, 255] interval
 
-**Default value**: `3`
+**Default value**: `5`
 
-Sets the number of Zopfli compression iterations that PackSquash will do to compress raw pixel data that amounts to a magnitude of 1 MiB. This option is similar to [`zip_compression_iterations`](#zip_compression_iterations), and is used to feed the same linear model, but with different parameters better suited for image compression.
+Sets the number of Zopfli compression iterations that PackSquash will do to compress raw pixel data that amounts to a magnitude of 1 MiB. This option is similar to [`zip_compression_iterations`](#zip_compression_iterations) and is used to feed the same linear model but with different parameters better suited for image compression.
 
 When the number of compression iterations drops to zero, which happens when this option is set to zero or the texture is pretty big, a much faster DEFLATE compression algorithm is used instead of Zopfli. This extra performance may come at the cost of file size. On the other side, the number of iterations is limited to a maximum of 15. Values greater than 15 are still useful for this setting because they change the threshold where iterations start being reduced in order to keep acceptable performance levels.
 
