@@ -200,7 +200,7 @@ automatic_asset_types_mask_detection = true
 
 PackSquash supports pack files that are only consumed by certain Minecraft mods, but, in the interest of optimizing packs as much as possible, it assumes that mod-specific files will not be used by the game by default and discards (skips) them from the generated ZIP file. This will break your pack unless you tell PackSquash about the involved mods via this option, whose value is a comma-separated list of mod identifiers. The following mods are supported:
 
-* `OptiFine`: adds support for Java properties files used by several of its features (`.properties`) and Custom Entity Model files (`.jem`, `.jemc`, `.jpm`, and `.jpmc`).
+* `OptiFine`: adds support for Java properties files used by several of its features (`.properties`) and Custom Entity Model files (`.jem`, `.jemc`, `.jpm`, and `.jpmc`). It also accepts and optimizes vanilla models in the custom item feature files directory.
 * `Minecraft Transit Railway 3`: adds support for Blockbench modded entity model projects for custom train models (`.bbmodel` and `.bbmodelc`) in the `mtr` asset namespace.
 
 Example:
