@@ -8,6 +8,7 @@ To assist you in that endeavor, this page contains helpful tidbits of informatio
 - [🗒️ Keep an eye on the Minecraft logs](#️-keep-an-eye-on-the-minecraft-logs)
 - [🗂️ Use a version control system, even if you work alone](#️-use-a-version-control-system-even-if-you-work-alone)
 - [🌎 If you need to add or replace language strings for every Minecraft language, use a script like this one](#-if-you-need-to-add-or-replace-language-strings-for-every-minecraft-language-use-a-script-like-this-one)
+- [🔁 Big item model files due to lots of overrides? Use this `jq` filter to merge smaller override files into an item model file!](#-big-item-model-files-due-to-lots-of-overrides-use-this-jq-filter-to-merge-smaller-override-files-into-an-item-model-file)
 
 ## 💡 Educate yourself about how packs work
 
@@ -84,3 +85,83 @@ for code in language_codes:
 ```
 ---
 Source: https://gist.github.com/Derkades/e6aab6ffb311208c7a6f10eb9d56788b
+
+## 🔁 Big item model files due to lots of overrides? Use this `jq` filter to merge smaller override files into an item model file!
+
+When using the custom item models feature of Minecraft, the list of overrides in an item model may get unwieldy and hard to read. Splitting the custom item models over several items might not be a good solution if you desire all of the custom items to share the same properties.
+
+However, it is a false dichotomy that more custom items mean harder-to-read item model files. You can keep each override in a separate JSON file and merge them to a single model file before running PackSquash with the [`jq`](https://stedolan.github.io/jq/) command-line tool:
+
+```shell
+$ jq -s '.[0] + { overrides: [ .[1:][].overrides[] ] }' paper.json *_paper_part.json
+```
+
+That `jq` filter works by:
+
+- Keeping the first input JSON file as-is (`.[0]`).
+- Adding or replacing its `overrides` key (`+ { overrides: ... }`) with an array that is generated from concatenating together the values of the `overrides` array in the second and next JSON files (`[ .[1:][].overrides[] ]`).
+
+As an example, given the following files:
+
+### `paper.json` file contents
+```json
+{
+  "parent": "item/generated",
+  "textures": {
+    "layer0": "item/paper"
+  }
+}
+```
+
+### `*_paper_part.json` files contents
+```json
+{
+  "overrides": [
+    {
+      "predicate": {
+        "custom_model_data": 1
+      },
+      "model": "custom/ui/buttons/play_button"
+    }
+  ]
+}
+```
+```json
+{
+  "overrides": [
+    {
+      "predicate": {
+        "custom_model_data": 12000
+      },
+      "model": "custom/npc/bank_piglin"
+    }
+  ]
+}
+```
+
+It will generate the following valid item model file that can be included in your pack as usual:
+
+```json
+{
+  "parent": "item/generated",
+  "textures": {
+    "layer0": "item/paper"
+  },
+  "overrides": [
+    {
+      "predicate": {
+        "custom_model_data": 1
+      },
+      "model": "custom/ui/buttons/play_button"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 12000
+      },
+      "model": "custom/npc/bank_piglin"
+    }
+  ]
+}
+```
+
+For more information and context about this filter, check out this [GitHub issue](https://github.com/ComunidadAylas/PackSquash/issues/96#issuecomment-1096556922).
