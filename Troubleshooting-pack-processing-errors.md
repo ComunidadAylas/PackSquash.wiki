@@ -14,6 +14,7 @@ Of course, if you find an error that you believe to be common and is not in this
 	- [`PNG decode error: invalid image height`](#png-decode-error-invalid-image-height)
 	- [`PNG decode error: image width exceeds user limit`](#png-decode-error-image-width-exceeds-user-limit)
 	- [`PNG decode error: image height exceeds user limit`](#png-decode-error-image-height-exceeds-user-limit)
+	- [`Invalid PNG: The texture width or height exceeds the configured maximum size`](#invalid-png-the-texture-width-or-height-exceeds-the-configured-maximum-size)
 		- [Meaning](#meaning-1)
 		- [Probable causes](#probable-causes-1)
 		- [Possible solutions](#possible-solutions-1)
@@ -29,10 +30,14 @@ Of course, if you find an error that you believe to be common and is not in this
 		- [Meaning](#meaning-4)
 		- [Probable causes](#probable-causes-4)
 		- [Possible solutions](#possible-solutions-4)
-	- [`Pack processing error: Error while performing a ZIP file operation: I/O error: Access is denied. (os error 5)`](#pack-processing-error-error-while-performing-a-zip-file-operation-io-error-access-is-denied-os-error-5)
+	- [`Invalid PNG: The file is smaller than expected. Is it invalid or corrupt?`](#invalid-png-the-file-is-smaller-than-expected-is-it-invalid-or-corrupt)
 		- [Meaning](#meaning-5)
 		- [Probable causes](#probable-causes-5)
 		- [Possible solutions](#possible-solutions-5)
+	- [`Pack processing error: Error while performing a ZIP file operation: I/O error: Access is denied. (os error 5)`](#pack-processing-error-error-while-performing-a-zip-file-operation-io-error-access-is-denied-os-error-5)
+		- [Meaning](#meaning-6)
+		- [Probable causes](#probable-causes-6)
+		- [Possible solutions](#possible-solutions-6)
 
 ## Types and characteristics of pack processing errors
 
@@ -121,6 +126,19 @@ The audio encoder used by PackSquash does not support the combination of channel
 * Change the sampling frequency of the audio file, and maybe the `sampling_frequency` option too, until you find a combination that works well for you. Frequencies closer to the 32-48 kHz range tend to work better.
 * Upmix or downmix the audio by changing the `channels` option. Sometimes a sampling frequency is supported on stereo sounds but not on mono or vice versa. Upmixing or downmixing audio changes how Minecraft applies sound positioning effects, though.
 * If the audio file is already Ogg Vorbis, disable the `transcode_ogg` option. However, this approach might negatively affect the file size of the generated ZIP file.
+
+
+### `Invalid PNG: The file is smaller than expected. Is it invalid or corrupt?`
+#### Meaning
+A PNG file is corrupt or not fully standards-compliant, and PackSquash could not find or guarantee the absence of data it expected.
+
+#### Probable causes
+* The PNG file is internally corrupt and can't be opened by other PNG manipulation programs.
+* There are trailing bytes at the end of the PNG file that are not part of the image data. This is a violation of the PNG format standard, which increases file sizes for no reason. Most PNG manipulation programs will ignore those extra bytes, but a few do not.
+
+#### Possible solutions
+* Re-export the image to PNG with a program that generates known-good PNG files.
+* If you have the know-how, use tools like `pngcheck` and hexadecimal editors to fix the underlying cause directly. This is an advanced procedure that might corrupt the PNG file even more if done incorrectly.
 
 
 ### `Pack processing error: Error while performing a ZIP file operation: I/O error: Access is denied. (os error 5)`
