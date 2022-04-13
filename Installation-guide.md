@@ -41,7 +41,7 @@ If you are not sure how to do step 4, please follow these instructions:
 1. Open a Run prompt with the Windows key + R combination, and type `%windir%\System32\SystemPropertiesAdvanced.exe`. Then press Enter or click the accept button.
 2. In the _System Properties_ window that has just opened, click the _Environment variables..._ button.
 3. You should see a window with two lists: the top one is for user variables, and the other for system variables. Click the _Path_ variable (or _PATH_; the case may vary) in the user variables list. Then click the _Edit..._ button.
-4. Click on _New_ and type the previously mentioned text.
+4. Click on _New_ and type the appropriate content of the `Path` user variable, `%GSTREAMER_1_0_ROOT_MINGW_X86_64%bin`.
 5. Click the accept button in the three windows opened in the previous steps to save the changes.
 
 If you have installed GStreamer, double-checked the above instructions were followed to the letter, and PackSquash still does not work, showing an error about missing DLLs, try moving the PackSquash executable to `%GSTREAMER_1_0_ROOT_MINGW_X86_64%bin` (usually `C:\gstreamer\1.0\mingw_x86_64\bin`), and launching it from there. **You may need administrator privileges, so this is not the recommended fix. Use it only as a last resort if all else fails**.
