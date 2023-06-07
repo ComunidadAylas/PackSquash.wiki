@@ -57,9 +57,9 @@ APT packages are the recommended means of installing PackSquash on Debian-based 
 To add the PackSquash APT repository to the system list of package sources, run the following composite command as root, which you can copy and paste in a root shell:
 
 ```
-mkdir -p /usr/local/share/keyrings && \
-wget -O /usr/local/share/keyrings/packsquash.key https://deb.packages.packsquash.aylas.org/public.key && \
-echo 'deb [signed-by=/usr/local/share/keyrings/packsquash.key] https://deb.packages.packsquash.aylas.org/debian stable main' > /etc/apt/sources.list.d/packsquash.list
+mkdir -p /etc/apt/keyrings && \
+wget -O /etc/apt/keyrings/packsquash.key https://deb.packages.packsquash.aylas.org/public.key && \
+echo 'deb [signed-by=/etc/apt/keyrings/packsquash.key] https://deb.packages.packsquash.aylas.org/debian stable main' > /etc/apt/sources.list.d/packsquash.list
 ```
 
 After the previous command completes successfully, installing PackSquash is as easy as running the following commands as root. The APT package manager will take care of satisfying any dependencies:
