@@ -58,8 +58,8 @@ To add the PackSquash APT repository to the system list of package sources, run 
 
 ```
 mkdir -p /usr/local/share/keyrings && \
-wget -O /usr/local/share/keyrings/packsquash.key https://comunidadaylas.github.io/PackSquash-apt-repo/public.key && \
-echo 'deb [signed-by=/usr/local/share/keyrings/packsquash.key] https://comunidadaylas.github.io/PackSquash-apt-repo/debian stable main' > /etc/apt/sources.list.d/packsquash.list
+wget -O /usr/local/share/keyrings/packsquash.key https://deb.packages.packsquash.aylas.org/public.key && \
+echo 'deb [signed-by=/usr/local/share/keyrings/packsquash.key] https://deb.packages.packsquash.aylas.org/debian stable main' > /etc/apt/sources.list.d/packsquash.list
 ```
 
 After the previous command completes successfully, installing PackSquash is as easy as running the following commands as root. The APT package manager will take care of satisfying any dependencies:
