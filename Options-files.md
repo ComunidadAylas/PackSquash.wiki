@@ -408,8 +408,8 @@ without any side effects if the pack is to be used only under these
 circumstances. If this option is set to `true`, the `pack.png` file that
 contains the pack icon will not be added to the generated ZIP file.
 
-In all Minecraft versions where this was tested, which include 1.16.3 and
-1.17.1, pack icons are not shown for server resource packs.
+In most older Minecraft versions, which include 1.16.3 and 1.17.1, pack icons
+are not shown for server resource packs.
 
 Example:
 
