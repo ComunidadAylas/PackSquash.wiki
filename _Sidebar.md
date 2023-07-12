@@ -11,4 +11,5 @@
 ### Advanced topics
 
 * [Integrating PackSquash with your application](https://github.com/ComunidadAylas/PackSquash/wiki/Integrating-PackSquash-with-your-application)
+* [Integrating PackSquash with ItemsAdder](https://github.com/ComunidadAylas/PackSquash/wiki/Integrating-PackSquash-with-ItemsAdder)
 * [Generated ZIP file reuse feature design](https://github.com/ComunidadAylas/PackSquash/wiki/Generated-ZIP-file-reuse-feature-design)
