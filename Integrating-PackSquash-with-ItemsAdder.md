@@ -1,4 +1,4 @@
-ItemsAdder is a popular server resource pack generation plugin, so some users
+ItemsAdder is a popular plugin that generates resource packs, so some users
 wonder how to get it to work with PackSquash.
 
 To address these questions, [`@.efina`](https://github.com/xMikux) has
