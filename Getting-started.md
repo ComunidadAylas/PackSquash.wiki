@@ -113,7 +113,7 @@ Static binaries are less optimized for specific environments than more
 specialized distribution methods, but they will run on almost any Linux machine
 with a compatible CPU with no setup required, making them an effective fallback
 option. Unlike APT packages, they are guaranteed to work on non-Debian-based
-distros, such as:
+environments with a recent enough kernel, such as:
 
 - Arch Linux.
 - Fedora.
@@ -121,6 +121,7 @@ distros, such as:
 - Gentoo.
 - openSUSE.
 - NixOS.
+- Android.
 
 These binaries can be downloaded from the [releases
 page](https://github.com/ComunidadAylas/PackSquash/releases). Note that on
