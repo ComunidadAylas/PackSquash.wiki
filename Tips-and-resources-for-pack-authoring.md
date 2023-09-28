@@ -52,9 +52,9 @@ them, as understanding is eventually required to move forward in an efficient
 and satisfactory way.
 
 A good starting point to know more about Minecraft packs is the [Minecraft
-Wiki](https://minecraft.fandom.com/wiki/Minecraft_Wiki) and its articles about
-[resource packs](https://minecraft.fandom.com/wiki/Resource_Pack) and [data
-packs](https://minecraft.fandom.com/wiki/Data_pack).
+Wiki](https://minecraft.wiki/w/Minecraft_Wiki) and its articles about [resource
+packs](https://minecraft.wiki/w/Resource_Pack) and [data
+packs](https://minecraft.wiki/w/Data_pack).
 
 ## 🗒️ Keep an eye on the Minecraft logs
 
@@ -74,7 +74,7 @@ slower due to it having to write all those extra messages.
 You can watch the Minecraft logs by opening the game output window as explained
 [here](https://minecrafthopper.net/help/guides/getting-minecraft-game-output-log/),
 or reading the `latest.log` file in the `logs` subfolder at the
-[`.minecraft`](https://minecraft.fandom.com/wiki/.minecraft) folder.
+[`.minecraft`](https://minecraft.wiki/w/.minecraft) folder.
 
 ## 🗂️ Use a version control system, even if you work alone
 
