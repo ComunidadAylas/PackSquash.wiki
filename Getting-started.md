@@ -6,6 +6,7 @@ the supported platforms.
 
 - [▶️ GitHub action](#️-github-action)
 - [🪟 Windows](#-windows)
+  - [Tutorial video](#tutorial-video)
 - [🐧 Linux](#-linux)
   - [APT packages](#apt-packages)
   - [Static binaries](#static-binaries)
@@ -49,6 +50,23 @@ file**. Please refer to the [options files
 documentation](https://github.com/ComunidadAylas/PackSquash/wiki/Options-files)
 for more details, which includes helpful examples you can use as templates for
 your configuration.
+
+### Tutorial video
+
+Do you find the above documentation too dauting, or do you just feel like a
+video guide would get you up to speed faster? Good news: the Discord user
+`@n0smoke` has kindly uploaded a tutorial on how to use PackSquash and its ZIP
+file protection feature on Windows to YouTube. You can check it out by clicking
+on the image below!
+
+<div align="center">
+<a href="https://www.youtube.com/watch?v=N7X0qX3Ci9Q" alt="@n0smoke's PackSquash tutorial YouTube video"><img src="https://github.com/ComunidadAylas/PackSquash/assets/7822554/42b49a58-41d8-4b40-a76b-d516a0894417" alt="@n0smoke's PackSquash tutorial YouTube video thumbnail"></a>
+</div>
+
+Please note that `@n0smoke` created this video independently and they are not
+affiliated with the PackSquash project. We cannot vouch for the accuracy and
+appropriateness of its content over time, but we recognize its helpfulness and
+wish to visibilize it to those who may benefit from it.
 
 ## 🐧 Linux
 
