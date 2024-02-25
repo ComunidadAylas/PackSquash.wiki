@@ -14,7 +14,7 @@ First, set up ItemsAdder's `config.yml` to disable unzip protection. This file
 is under the `plugins/ItemsAdder` folder.
 
 <div align="center">
-<img src="https://media.discordapp.net/attachments/1128386945802850334/1128612243966275645/image.png?width=512&height=390" alt="ItemsAdder configuration screenshot">
+<img src="https://i.imgur.com/qvhbRYK.png" alt="ItemsAdder configuration screenshot">
 </div>
 
 > 💡 It is recommended, but not required, to disable `compress-png-files` and
@@ -41,7 +41,7 @@ Go to the server console and type `/iareload` to reload the configuration
 changes. Then use `/iazip` to create a resource pack ZIP file.
 
 <div align="center">
-<img src="https://media.discordapp.net/attachments/1128386945802850334/1128613782986436710/image.png?width=512&height=457" alt="ItemsAdder iazip and iareload output">
+<img src="https://i.imgur.com/KH7weis.png" alt="ItemsAdder iazip and iareload output">
 </div>
 
 ### 3. Unzip & PackSquash!
@@ -60,7 +60,7 @@ Assuming that the working directory matches the directory where IA's
 `generated.zip` file is, it can be unzipped as shown below.
 
 <div align="center">
-<img src="https://media.discordapp.net/attachments/1128386945802850334/1128616497237987429/image.png?width=512&height=114" alt="Unzipping IA's zip file">
+<img src="https://i.imgur.com/X8kfeAS.png" alt="Unzipping IA's zip file">
 </div>
 
 > **📘 Command help**
@@ -72,7 +72,7 @@ After the extraction, PackSquash can be run as usual. Please note that a
 suitable options file is required.
 
 <div align="center">
-<img src="https://media.discordapp.net/attachments/1128386945802850334/1128619537525391360/image.png?width=512&height=248" alt="Running PackSquash">
+<img src="https://i.imgur.com/ECutY5w.png" alt="Running PackSquash">
 </div>
 
 > **📘 Command help**
