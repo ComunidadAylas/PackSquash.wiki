@@ -9,6 +9,7 @@ appropriate for that version:
 
 ## Table of contents
 
+- [Table of contents](#table-of-contents)
 - [Introduction](#introduction)
 - [How to pass options](#how-to-pass-options)
 - [Global options](#global-options)
@@ -558,16 +559,16 @@ users are outlined below:
   unaffected.
 - Security software that scans ZIP files may flag such pack files as suspicious
   because the protection techniques used by PackSquash can also be exploited by
-  malicious actors to bypass security controls. Depending on the software
-  configuration, the pack file may be deleted or made unreadable, causing issues
-  with pack transfer and/or loading. While this typically isn't a problem for
-  most users, who generally connect to the Internet through residential ISP
-  gateways and at most run Windows Defender, some users may have stricter
-  antivirus software, be connected to networks with enhanced security measures
-  (such as those in academic or corporate environments, where DPI firewalls,
-  proxies, and IDS/IPS systems are common), or use services that perform these
-  checks (e.g., attach the pack to an email whose mail servers scan attachments
-  with an affected antivirus solution). See also [issue
+  malicious actors in other programs to bypass security controls. Depending on
+  the software configuration, the pack file may be deleted or made unreadable,
+  causing issues with pack transfer and/or loading. While this typically isn't a
+  problem for most users, who generally connect to the Internet through
+  residential ISP gateways and at most run Windows Defender, some users may have
+  stricter antivirus software, be connected to networks with enhanced security
+  measures (such as those in academic or corporate environments, where DPI
+  firewalls, proxies, and IDS/IPS systems are common), or use services that
+  perform these checks (e.g., attach the pack to an email whose mail servers
+  scan attachments with an affected antivirus solution). See also [issue
   #317](https://github.com/ComunidadAylas/PackSquash/issues/317) for more on
   this.
 - Different Minecraft clients handle ZIP specification non-conformances
