@@ -520,9 +520,10 @@ level offers.
 | Identical file deduplication                                             |       ✘       |               ✘               |          ✔          |      ✔      |
 | Extraction protection<sup>*2</sup>                                       |       ✘       |               ✘               |          ✘          |      ✔      |
 | Improved internal ZIP file structures compressibility<sup>*3</sup>       |       ✘       |               ✘               |          ✘          |      ✔      |
-| Programs that can manipulate the output ZIP file                         |      Any      | The vast majority of programs |   Select programs   | As few as possible |
-| Levels whose output ZIP files can be reused with this level<sup>*4</sup> |       —       | `high`, `balanced`  | `high`, `balanced`  | `disregard` |
-| Appropriate for | Using PackSquash for the first time, doing backups, permissively licensed packs, trusting the users of your pack, and fostering collaboration and innovation | Similar use cases as `pedantic`, but you want to take advantage of reusing previous ZIP files | Similar use cases as `high`, but you want file deduplication too | Proprietary packs whose usage you want to limit, especially for public server resource packs; just getting the best optimization possible |
+| Programs that can safely manipulate the output ZIP file                  |      Any      | The vast majority of programs |   Select programs   | As few as possible |
+| Potential distribution and storage issues<sup>*4</sup>                   |      None     |              None             |         Some        |  Some more  |
+| Levels whose output ZIP files can be reused with this level<sup>*5</sup> |       —       | `high`, `balanced`  | `high`, `balanced`  | `disregard` |
+| Appropriate for | Using PackSquash for the first time, pack archival and backup, permissively licensed packs, trusting the users of your pack, fostering collaboration and innovation | Similar use cases as `pedantic`, but you want to take advantage of reusing previous ZIP files | Similar use cases as `high`, but you want file deduplication too | Proprietary packs whose usage you want to limit, especially for public server resource packs; just getting the best optimization possible |
 
 <sup>*1</sup> Metadata removal includes non-critical PNG headers, Vorbis
 comments and ID3 tags, and filesystem metadata such as creation time,
@@ -537,13 +538,57 @@ words, it is not reasonable to expect strong security guarantees from this
 protection.
 
 <sup>*3</sup> Compressibility improvements do not reduce the actual size of the
-generated ZIP files. However, they allow for higher savings if the generated ZIP
-files are compressed again. This is useful when serving packs over an HTTP
+generated ZIP files. However, they may allow for higher savings if the generated
+ZIP files are compressed again. This is useful when serving packs over an HTTP
 server with static compression enabled because it reduces bandwidth
 requirements, transparently compressing and decompressing the pack while it is
 being downloaded.
 
-<sup>*4</sup> In general, **you should be careful when you try to reuse a
+<sup>*4</sup> **While using progressively higher levels of ZIP specification
+non-conformance can be effective for optimizing a pack's size and protection,
+the possibly desirable fact that such generated files are not as easily readable
+by other programs can backfire in several ways**. Some ways that happened to
+users are outlined below:
+
+- Some hosting services attempt to read uploaded ZIP files for validation, and
+  if they cannot do so because the ZIP file is unreadable, the pack may be
+  rejected. For instance, [mc-packs.net](http://mc-packs.net) is a
+  known-affected hosting service, whereas Dropbox, AWS S3, Azure Blob Storage,
+  Cloudflare R2, and most other generic web and file hosting services are
+  unaffected.
+- Security software that scans ZIP files may flag such pack files as suspicious
+  because the protection techniques used by PackSquash can also be exploited by
+  malicious actors to bypass security controls. Depending on the software
+  configuration, the pack file may be deleted or made unreadable, causing issues
+  with pack transfer and/or loading. While this typically isn't a problem for
+  most users, who generally connect to the Internet through residential ISP
+  gateways and at most run Windows Defender, some users may have stricter
+  antivirus software, be connected to networks with enhanced security measures
+  (such as those in academic or corporate environments, where DPI firewalls,
+  proxies, and IDS/IPS systems are common), or use services that perform these
+  checks (e.g., attach the pack to an email whose mail servers scan attachments
+  with an affected antivirus solution). See also [issue
+  #317](https://github.com/ComunidadAylas/PackSquash/issues/317) for more on
+  this.
+- Different Minecraft clients handle ZIP specification non-conformances
+  differently, meaning a pack that works fine on one client may be rejected by
+  another that is modded, configured differently, or of a different game
+  version. While PackSquash usually hides such differences effectively, and no
+  known Minecraft mods alter the game decompression routines, there's no
+  guarantee that this will remain the case in the future.
+- If the original pack files are lost and no backups are available, recovering
+  the optimized files may be more challenging due to the difficulty in
+  extracting them reliably.
+
+In light of these potential drawbacks, we recommend thoroughly testing and
+analyzing how lower ZIP specification conformance levels might affect you and
+your users before deploying packs to production or a wider audience. It's also
+important to ensure you have the capacity to troubleshoot and address the
+consequences of the decision you make. For what it's worth, the authors of
+PackSquash have not found evidence of these negative effects causing widespread
+problems on several established servers.
+
+<sup>*5</sup> In general, **you should be careful when you try to reuse a
 generated ZIP file to speed up the optimization of a pack if you do any
 modification to the options file, update PackSquash, move that file between
 devices, modify it outside of PackSquash, or the set of Minecraft quirks to work
