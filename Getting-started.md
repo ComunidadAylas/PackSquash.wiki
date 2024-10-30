@@ -225,18 +225,19 @@ guide and their code contribution!
 
 ## 🍎 macOS
 
-PackSquash supports macOS on a best-effort basis, as no maintainer does hands-on
-testing of builds generated for this platform. Nevertheless, there are official
-universal binaries available (i.e., for both Apple Silicon and Intel-based
-Macs), macOS is a POSIX-compliant operating system that shares many technical
-design choices with Linux, and several users and contributors have reported that
-PackSquash worked well for them on their Macs, so it's likely that it will work
-well for you.
+PackSquash also supports updated macOS environments via official universal
+binaries (i.e., for both Apple Silicon and Intel-based Macs).
 
-You can get the PackSquash macOS executable from the [releases
+You can download the PackSquash macOS executable from the [releases
 page](https://github.com/ComunidadAylas/PackSquash/releases). After downloading
-and extracting it to a directory of your liking, make it executable for your
-user with the `chmod +x` command.
+and extracting it to a directory of your liking, make the file executable for
+your user by running the `chmod +x` command on a terminal.
+
+Since PackSquash binaries aren't notarized, you may also need to mark them as
+safe to run, depending on the software you used to download them and your
+[Gatekeeper](https://support.apple.com/en-us/102445) settings. To do this from a
+terminal and without requiring administrator privileges use the `xattr -d
+com.apple.quarantine` command on the executable.
 
 As with the Windows and Linux ports, you have to pass options to PackSquash to
 make it do something useful. How to do this is described on the [options
