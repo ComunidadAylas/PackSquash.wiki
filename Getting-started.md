@@ -257,7 +257,7 @@ As dictated by good software engineering practices, a CI service builds each
 revision of the PackSquash source code, generating distribution artifacts for
 that revision. So, if you want to try out the latest changes without waiting for
 a new release, you can go to the [GitHub Actions build workflow
-page](https://github.com/ComunidadAylas/PackSquash/actions/workflows/build.yml)
+page](https://github.com/ComunidadAylas/PackSquash/actions/workflows/ci.yml)
 and download distribution artifacts for any recent commit. These artifacts are
 drop-in replacements for those downloaded from the release page. Note that you
 need to be logged in to GitHub to download these artifacts.
