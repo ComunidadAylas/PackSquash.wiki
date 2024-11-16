@@ -73,7 +73,7 @@ The following flowchart shows how these items relate to each other in a
 high-level overview of the pack file processing algorithm, focusing on the
 aspects relevant to the feature at hand.
 
-<p align="center"><img src="https://svgshare.com/i/ZgV.svg" alt="Flowchart for the pack file processing algorithm"></p>
+<p align="center"><img src="https://gist.githubusercontent.com/AlexTMjugador/6e2f61832f512d2536eafa4fed8f8d8e/raw/1f39138db08800b9439ce130cb226a2e5e7906e9/PackSquash%2520design%2520outline.svg" alt="Flowchart for the pack file processing algorithm"></p>
 
 This design satisfies the requirements stated above for the following reasons:
 
@@ -243,19 +243,15 @@ timestamps are modified.
 Squash Times are the count of half-seconds since Monday, 22 December 2014
 0:00:00 (UTC), excluding leap seconds, until a file was optimized by PackSquash.
 
-Mathematically, a Squash Time is defined as follows. Let
-![U](https://render.githubusercontent.com/render/math?math=U) be the [POSIX
+Mathematically, a Squash Time is defined as follows. Let $U$ be the [POSIX
 time](https://pubs.opengroup.org/onlinepubs/9699919799/xrat/V4_xbd_chap04.html#tag_21_04_16)
 that represents the instant when a file was optimized and is to be converted to
 a Squash Time, with millisecond precision (but not necessarily accuracy). Let
-![E](https://render.githubusercontent.com/render/math?math=E) be the POSIX time
-value with millisecond precision for the Squash Time epoch, which is a constant
-whose value is
-![1419206400000](https://render.githubusercontent.com/render/math?math=1419206400000).
-The Squash Time ![T](https://render.githubusercontent.com/render/math?math=T)
+$E$ be the POSIX time value with millisecond precision for the Squash Time
+epoch, which is a constant whose value is $1419206400000$. The Squash Time $T$
 is:
 
-<p align="center"><img src="https://render.githubusercontent.com/render/math?math=T%20=%20\frac{U%20-%20E}{500}" alt="T = (U - E) / 500"></p>
+$$T = \frac{U - E}{500}$$
 
 Squash Times are always stored as unsigned 32-bit integers. However, the most
 significant bit is a stick parity bit that is always set to zero, whose purpose
