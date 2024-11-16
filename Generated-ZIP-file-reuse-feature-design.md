@@ -73,7 +73,7 @@ The following flowchart shows how these items relate to each other in a
 high-level overview of the pack file processing algorithm, focusing on the
 aspects relevant to the feature at hand.
 
-<p align="center"><img src="https://gist.githubusercontent.com/AlexTMjugador/6e2f61832f512d2536eafa4fed8f8d8e/raw/1f39138db08800b9439ce130cb226a2e5e7906e9/PackSquash%2520design%2520outline.svg" alt="Flowchart for the pack file processing algorithm"></p>
+<p align="center"><img src="https://github.com/user-attachments/assets/2364edda-ef3b-4644-9808-e808fb230b22" alt="Flowchart for the pack file processing algorithm"></p>
 
 This design satisfies the requirements stated above for the following reasons:
 
