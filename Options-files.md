@@ -1,15 +1,15 @@
-**This document is for PackSquash version v0.4.0**. Different versions may use
-incompatible sets of options. If you have to use an older version, something
-that we don't recommend or support, please refer to the documentation
-appropriate for that version:
-
-- [v0.3.1](https://github.com/ComunidadAylas/PackSquash/wiki/Options-files/0237e66d78cebfa2c3d131612eb2dcc5bf89d2ec).
-- [v0.3.0](https://github.com/ComunidadAylas/PackSquash/wiki/Options-files/1bf83590c971446817ca4a1ba718c98036a9f1b8).
-- [v0.2.1](https://github.com/ComunidadAylas/PackSquash/wiki/Options-files/ba9eb71a23ba0e446f8aec7ba0e2aa092641b6b0).
+> [!IMPORTANT]
+> **This document is for PackSquash version v0.4.0**. Different versions may use
+> incompatible sets of options. If you have to use an older version, something
+> that we don't recommend or support, please refer to the documentation
+> appropriate for that version:
+>
+> - [v0.3.1](https://github.com/ComunidadAylas/PackSquash/wiki/Options-files/0237e66d78cebfa2c3d131612eb2dcc5bf89d2ec).
+> - [v0.3.0](https://github.com/ComunidadAylas/PackSquash/wiki/Options-files/1bf83590c971446817ca4a1ba718c98036a9f1b8).
+> - [v0.2.1](https://github.com/ComunidadAylas/PackSquash/wiki/Options-files/ba9eb71a23ba0e446f8aec7ba0e2aa092641b6b0).
 
 ## Table of contents
 
-- [Table of contents](#table-of-contents)
 - [Introduction](#introduction)
 - [How to pass options](#how-to-pass-options)
 - [Global options](#global-options)
@@ -531,12 +531,14 @@ comments and ID3 tags, and filesystem metadata such as creation time,
 modification time, permissions, and proprietary user. This improves privacy and
 reduces file sizes.
 
-<sup>*2</sup> Due to Minecraft limitations, extraction protection is done using
-techniques that are not considered secure by modern information security
-standards (more specifically, they do not hold the [Kerckhoffs's
-principle](https://en.wikipedia.org/wiki/Kerckhoffs%27s_principle)). In order
-words, it is not reasonable to expect strong security guarantees from this
-protection.
+<sup>*2</sup>
+> [!IMPORTANT]
+> Due to Minecraft limitations, extraction protection is done using techniques
+> that are not considered secure by modern information security standards (more
+> specifically, they do not hold the [Kerckhoffs's
+> principle](https://en.wikipedia.org/wiki/Kerckhoffs%27s_principle)). In order
+> words, it is not reasonable to expect strong security guarantees from this
+> protection.
 
 <sup>*3</sup> Compressibility improvements do not reduce the actual size of the
 generated ZIP files. However, they may allow for higher savings if the generated
@@ -545,96 +547,104 @@ server with static compression enabled because it reduces bandwidth
 requirements, transparently compressing and decompressing the pack while it is
 being downloaded.
 
-<sup>*4</sup> **While using progressively higher levels of ZIP specification
-non-conformance can be effective for optimizing a pack's size and protection,
-the possibly desirable fact that such generated files are not as easily readable
-by other programs can backfire in several ways**. Some ways that happened to
-users are outlined below:
+<sup>*4</sup>
+> [!WARNING]
+> *While using progressively higher levels of ZIP specification non-conformance
+> can be effective for optimizing a pack's size and protection, the possibly
+> desirable fact that such generated files are not as easily readable by other
+> programs can backfire in several ways*.
+>
+> Some ways that happened to users are outlined below:
+>
+> - Some hosting services attempt to read uploaded ZIP files for validation, and
+>   if they cannot do so because the ZIP file is unreadable, the pack may be
+>   rejected. For instance, [mc-packs.net](http://mc-packs.net) is a
+>   known-affected hosting service, whereas Dropbox, AWS S3, Azure Blob Storage,
+>   Cloudflare R2, and most other generic web and file hosting services are
+>   unaffected.
+> - Security software that scans ZIP files may flag such packs as suspicious
+>   because the protection techniques used by PackSquash can also be exploited
+>   by malicious actors in other programs to bypass security controls. Depending
+>   on the security software configuration, the pack file may be deleted or made
+>   unreadable, causing issues with pack transfer and/or loading. While this
+>   typically isn't a problem for most users, who generally connect to the
+>   Internet through residential ISP gateways and at most run Windows Defender,
+>   some users may have stricter antivirus software, be connected to networks
+>   with enhanced security measures (such as those in academic or corporate
+>   environments, where DPI firewalls, proxies, and IDS/IPS systems are common),
+>   or use services that perform these checks (e.g., attach the pack to an email
+>   whose mail servers scan attachments with an affected antivirus solution).
+>   See also [issue
+>   #317](https://github.com/ComunidadAylas/PackSquash/issues/317) for more on
+>   this.
+> - Different Minecraft clients handle ZIP specification non-conformances
+>   differently, meaning a pack that works fine on one client may be rejected by
+>   another that has different mods, is configured differently, or is of a
+>   different game version. While PackSquash usually hides such differences
+>   effectively, and no known Minecraft mods alter the game decompression
+>   routines, there's no guarantee that this will remain the case in the future.
+> - If the original pack files are lost and no backups are available, recovering
+>   the optimized files may be more challenging due to the difficulty in
+>   extracting them reliably.
+>
+> In light of these potential drawbacks, we recommend thoroughly testing and
+> analyzing how lower ZIP specification conformance levels might affect you and
+> your users before deploying packs to production or a wider audience. It's also
+> important to ensure you have the capacity to troubleshoot and address the
+> consequences of the decision you make. For what it's worth, the authors of
+> PackSquash have not found evidence of these negative effects causing
+> widespread problems on several established servers.
 
-- Some hosting services attempt to read uploaded ZIP files for validation, and
-  if they cannot do so because the ZIP file is unreadable, the pack may be
-  rejected. For instance, [mc-packs.net](http://mc-packs.net) is a
-  known-affected hosting service, whereas Dropbox, AWS S3, Azure Blob Storage,
-  Cloudflare R2, and most other generic web and file hosting services are
-  unaffected.
-- Security software that scans ZIP files may flag such pack files as suspicious
-  because the protection techniques used by PackSquash can also be exploited by
-  malicious actors in other programs to bypass security controls. Depending on
-  the software configuration, the pack file may be deleted or made unreadable,
-  causing issues with pack transfer and/or loading. While this typically isn't a
-  problem for most users, who generally connect to the Internet through
-  residential ISP gateways and at most run Windows Defender, some users may have
-  stricter antivirus software, be connected to networks with enhanced security
-  measures (such as those in academic or corporate environments, where DPI
-  firewalls, proxies, and IDS/IPS systems are common), or use services that
-  perform these checks (e.g., attach the pack to an email whose mail servers
-  scan attachments with an affected antivirus solution). See also [issue
-  #317](https://github.com/ComunidadAylas/PackSquash/issues/317) for more on
-  this.
-- Different Minecraft clients handle ZIP specification non-conformances
-  differently, meaning a pack that works fine on one client may be rejected by
-  another that is modded, configured differently, or of a different game
-  version. While PackSquash usually hides such differences effectively, and no
-  known Minecraft mods alter the game decompression routines, there's no
-  guarantee that this will remain the case in the future.
-- If the original pack files are lost and no backups are available, recovering
-  the optimized files may be more challenging due to the difficulty in
-  extracting them reliably.
-
-In light of these potential drawbacks, we recommend thoroughly testing and
-analyzing how lower ZIP specification conformance levels might affect you and
-your users before deploying packs to production or a wider audience. It's also
-important to ensure you have the capacity to troubleshoot and address the
-consequences of the decision you make. For what it's worth, the authors of
-PackSquash have not found evidence of these negative effects causing widespread
-problems on several established servers.
-
-<sup>*5</sup> In general, **you should be careful when you try to reuse a
-generated ZIP file to speed up the optimization of a pack if you do any
-modification to the options file, update PackSquash, move that file between
-devices, modify it outside of PackSquash, or the set of Minecraft quirks to work
-around changes**. Failure to follow this advice may lead to the generation of
-incorrect ZIP files in ways that may not be immediately obvious. Just changing
-the conformance level to another that is compatible with the level used in the
-previous run is fine, however. It is also okay to reuse a generated ZIP file as
-many times as desired if you don't change anything. These are the catches you
-should keep in mind:
-- First of all, you may set the
-  [`never_store_squash_times`](#never_store_squash_times) option to a value that
-  does not save the metadata needed to reuse ZIP files, independently of the
-  conformance level. You should not reuse ZIP files that were generated with
-  this option enabled (i.e., set to `true`) after you disable it (i.e., set it
-  to `false`). Doing the opposite thing (i.e., from `false` to `true`) is fine,
-  but that will end up not reusing the ZIP file.
-- Any change to an option that affects how files are compressed or optimized
-  will not be applied for non-modified files because they will not be processed
-  again.
-- If the set of [Minecraft quirks](#work_around_minecraft_quirks) to work around
-  changes, either because PackSquash detects that the pack was upgraded or
-  downgraded to work with another Minecraft version or you've explicitly set
-  them to a different value, the change will not be applied for non-modified
-  files.
-- PackSquash quickly detects whether a file was modified or not by looking at
-  the modification timestamp provided by the filesystem and comparing it with an
-  encrypted timestamp stored in the ZIP file. The encryption key used is
-  device-specific (see the documentation on [system
-  identifiers](https://github.com/ComunidadAylas/PackSquash/wiki/Generated-ZIP-file-reuse-feature-design#system-identifiers)
-  for more information). If modification timestamps are not available or
-  reliable, this detection may not work as expected (this usually is not the
-  case unless you copy files between partitions or devices, though).
-- You should not modify otherwise reusable generated ZIP files outside of
-  PackSquash. Doing so may change the file structure or timestamp metadata in
-  ways that PackSquash doesn't expect. You can copy the generated file around
-  and read or extract files from it.
-- Some effort is made to make ZIP files generated in the current version of
-  PackSquash compatible with future versions, but this compatibility is by no
-  means guaranteed. It is best to start from scratch after updating PackSquash
-  unless you validate that the versions are compatible.
-- Reusing ZIP files that were generated with
-  [`size_increasing_zip_obfuscation`](#size_increasing_zip_obfuscation) set to
-  `false` after it is changed to `true`, and vice versa, is not safe. Trying to
-  do so will, in the best-case scenario, end up not reusing the ZIP file at all,
-  and in the worst-case scenario, corrupting data.
+<sup>*5</sup>
+> [!IMPORTANT]
+> In general, *you should be careful when you try to reuse a generated ZIP file
+> to speed up the optimization of a pack if you do any modification to the
+> options file, update PackSquash, move that file between devices, modify it
+> outside of PackSquash, or the set of Minecraft quirks to work around changes*.
+>
+> Failure to follow this advice may lead to the generation of incorrect ZIP
+> files in ways that may not be immediately obvious. Just changing the
+> conformance level to another that is compatible with the level used in the
+> previous run is fine, however. It is also okay to reuse a generated ZIP file
+> as many times as desired if you don't change anything.
+>
+> These are the catches you should keep in mind:
+> - First of all, you may set the
+>   [`never_store_squash_times`](#never_store_squash_times) option to a value
+>   that does not save the metadata needed to reuse ZIP files, independently of
+>   the conformance level. You should not reuse ZIP files that were generated
+>   with this option enabled (i.e., set to `true`) after you disable it (i.e.,
+>   set it to `false`). Doing the opposite thing (i.e., from `false` to `true`)
+>   is fine, but that will end up not reusing the ZIP file.
+> - Any change to an option that affects how files are compressed or optimized
+>   will not be applied for non-modified files because they will not be
+>   processed again.
+> - If the set of [Minecraft quirks](#work_around_minecraft_quirks) to work
+>   around changes, either because PackSquash detects that the pack was upgraded
+>   or downgraded to work with another Minecraft version or you've explicitly
+>   set them to a different value, the change will not be applied for
+>   non-modified files.
+> - PackSquash quickly detects whether a file was modified or not by looking at
+>   the modification timestamp provided by the filesystem and comparing it with
+>   an encrypted timestamp stored in the ZIP file. The encryption key used is
+>   device-specific (see the documentation on [system
+>   identifiers](https://github.com/ComunidadAylas/PackSquash/wiki/Generated-ZIP-file-reuse-feature-design#system-identifiers)
+>   for more information). If modification timestamps are not available or
+>   reliable, this detection may not work as expected (this usually is not the
+>   case unless you copy files between partitions or devices, though).
+> - You should not modify otherwise reusable generated ZIP files outside of
+>   PackSquash. Doing so may change the file structure or timestamp metadata in
+>   ways that PackSquash doesn't expect. You can copy the generated file around
+>   and read or extract files from it.
+> - Some effort is made to make ZIP files generated in the current version of
+>   PackSquash compatible with future versions, but this compatibility is by no
+>   means guaranteed. It is best to start from scratch after updating PackSquash
+>   unless you validate that the versions are compatible.
+> - Reusing ZIP files that were generated with
+>   [`size_increasing_zip_obfuscation`](#size_increasing_zip_obfuscation) set to
+>   `false` after it is changed to `true`, and vice versa, is not safe. Trying
+>   to do so will, in the best-case scenario, end up not reusing the ZIP file at
+>   all, and in the worst-case scenario, corrupting data.
 
 With these gotchas out of the way, to reuse a ZIP file that was previously
 generated by PackSquash, it suffices to set
@@ -876,9 +886,7 @@ side effects.
 It should be noted that, although mono files contain half the audio data than
 stereo ones, this does not necessarily translate to half the space savings. The
 Vorbis codec used in Ogg files employs [joint
-encoding](https://en.wikipedia.org/wiki/Joint_encoding), which encodes several
-audio signals as the data needed to reconstruct them from one main signal, and
-that is pretty efficient for common sounds.
+encoding](https://en.wikipedia.org/wiki/Joint_encoding), which is pretty space-efficient for common sounds.
 
 Example:
 
@@ -1534,11 +1542,14 @@ minify_properties = false
 Any unknown pack file can be marked as a custom file with the following [key and
 value pairs](https://toml.io/en/v1.0.0#keyvalue-pair), making it possible to
 customize how PackSquash deals with files that would otherwise be inevitably
-skipped. Please be mindful that **this feature does not substitute proper
-support** for files that are read by the game: if you are using it to work
-around such a missing feature, please let us know by opening an issue or getting
-in touch over Discord. Custom file options are ignored for files that belong to
-any known type.
+skipped. Custom file options are ignored for files that belong to any known
+type.
+
+> [!NOTE]
+> Be mindful that *this feature does not substitute proper support for files
+> that are read by the game*: if you are using it to work around such a missing
+> feature, please let us know by opening an issue or getting in touch over
+> Discord.
 
 #### `force_include`
 
@@ -1586,9 +1597,12 @@ even create your options files from scratch.
 
 This is a minimal valid options file. It only specifies the pack directory and
 leaves the rest of the options set to their defaults. The generated ZIP file
-will be saved at `pack.zip` in the current directory. **We suggest starting with a
-minimal options file and adding options to it as needed to keep the file
-smaller, more readable, and easier to upgrade to future PackSquash versions**.
+will be saved at `pack.zip` in the current directory.
+
+> [!TIP]
+> We recommend starting with a minimal options file like this and adding options
+> to it on an as-needed basis to keep the file smaller, more readable, and
+> easier to upgrade to future PackSquash versions.
 
 ```toml
 pack_directory = 'C:\path\to\pack'
@@ -1635,10 +1649,11 @@ the sake of doing so. You will probably not need to do this in practice, and
 some values may be outright inappropriate for you, but this is useful to see how
 everything is grouped together.
 
+> [!CAUTION]
+> Careless copying and pasting of this example is a bad idea and makes troubleshooting harder than you may realize at first sight. Please only use this example if you have a good reason to do so.
+
 <details>
-<summary>Careless copying and pasting of this example is a bad idea and makes
-troubleshooting harder than you may realize. Please only click on this text to
-view it if you have a good reason to do so</summary>
+<summary>Click here to view this example</summary>
 
 ```toml
 # Lines that start with # are comments, and PackSquash ignores them.

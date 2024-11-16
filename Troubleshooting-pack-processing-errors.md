@@ -59,7 +59,8 @@ the error occurred.
 
 #### Meaning
 
-PackSquash couldn't find the signature bytes (i.e., data) that mark a PNG file as being encoded in the PNG format.
+PackSquash couldn't find the signature bytes (i.e., data) that mark a PNG file
+as being encoded in the PNG format.
 
 #### Probable causes
 

@@ -1,5 +1,6 @@
-> **Warning** 🔧 This wiki article contains design specifications intended for a
-> technical audience 🔧
+> [!WARNING]
+> 🔧 **This wiki article contains design specifications intended for a technical
+> audience** 🔧
 >
 > If you are just an end user, please consider that you probably are better off
 > reading other documentation that uses simpler terms unless you really want to
