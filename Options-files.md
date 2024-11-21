@@ -1650,7 +1650,13 @@ some values may be outright inappropriate for you, but this is useful to see how
 everything is grouped together.
 
 > [!CAUTION]
-> Careless copying and pasting of this example is a bad idea and makes troubleshooting harder than you may realize at first sight. Please only use this example if you have a good reason to do so.
+> **Carelessly copying and pasting this example is a bad idea** and makes
+> troubleshooting harder than you may realize at first sight: newer versions of
+> PackSquash may adjust default values to be more optimal or introduce breaking
+> changes to the available options, so by explicitly setting options without a
+> valid reason, you increase the workload required to verify their relevance
+> when switching PackSquash versions for no benefit. Please use this example
+> only if you have a clear and justified reason to do so.
 
 <details>
 <summary>Click here to view this example</summary>
