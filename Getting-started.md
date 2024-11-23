@@ -29,11 +29,8 @@ The official Windows executables are portable (i.e., require no installation or
 system configuration) and target computers that run Windows 10 or newer on
 modern x64 CPUs.
 
-Windows 8.1 and Windows 7 should work but have not been tested and are [no
-longer supported by
-Microsoft](https://learn.microsoft.com/en-us/lifecycle/faq/windows). For
-compatibility purposes, the precise definition of a "modern x64 CPU" is any CPU
-that supports the [x86-64-v2 microarchitecture
+For compatibility purposes, the precise definition of a "modern x64 CPU" is any
+CPU that supports the [x86-64-v2 microarchitecture
 level](https://en.wikipedia.org/wiki/X86-64#Microarchitecture_levels). The vast
 majority of CPUs released in the early 2010s or later support this
 microarchitecture level. Windows computers sporting ARM CPUs, such as some
