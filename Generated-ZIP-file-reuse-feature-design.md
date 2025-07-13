@@ -13,14 +13,13 @@
 
 ## Table of contents
 
-- [Introduction and software
-  requirements](#introduction-and-software-requirements)
+- [Table of contents](#table-of-contents)
+- [Introduction and software requirements](#introduction-and-software-requirements)
 - [Design overview](#design-overview)
 - [Description of key design elements](#description-of-key-design-elements)
   - [System identifiers](#system-identifiers)
   - [Application salt](#application-salt)
-  - [Filesystem-provided file modification
-    timestamps](#filesystem-provided-file-modification-timestamps)
+  - [Filesystem-provided file modification timestamps](#filesystem-provided-file-modification-timestamps)
   - [Squash Times](#squash-times)
   - [Format-preserving encryption](#format-preserving-encryption)
 
@@ -206,9 +205,9 @@ support use cases where it is necessary to use a fixed system identifier, be it
 because PackSquash is not capable of getting a suitable one or because it is
 expected to be used across environments that may have different identifiers.
 Suitable values for this environment variable can be generated [in this web
-page](https://comunidadaylas.github.io/PackSquash/system_id_generator), which is
-provided by the PackSquash authors as an example of a good and convenient way to
-generate such UUIDs.
+page](https://packsquash.aylas.org/tools/system-id-generator), which is provided
+by the PackSquash authors as an example of a good and convenient way to generate
+such UUIDs.
 
 Finally, it should be noted that PackSquash will not attempt to get a system ID
 unless it is necessary. So, if the storage of Squash Times is disabled, no
