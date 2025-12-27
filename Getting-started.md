@@ -2,6 +2,7 @@ PackSquash is officially available for a variety of platforms and is distributed
 in several ways. This document explains how to get started with PackSquash on
 the supported platforms.
 
+<!-- omit from toc -->
 ## Table of contents
 
 - [▶️ GitHub action](#️-github-action)
@@ -182,7 +183,7 @@ following lines to the `[runners.docker]` section of your GitLab runner
 configuration file:
 
 ```toml
-priveleged = true
+privileged = true
 volumes = ["/certs/client", "/cache"]
 ```
 
@@ -199,7 +200,7 @@ build-job:
     DOCKER_TLS_CERTDIR: ""
   services:
     - docker:20.10.16-dind
-  before_script: 
+  before_script:
     - docker info
   script: |
     docker run -v "$(pwd)":"$(pwd)" --workdir "$(pwd)" \
